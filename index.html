@@ -1,0 +1,1455 @@
+[index.html.html](https://github.com/user-attachments/files/28679977/index.html.html)
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLO Assessment Dashboard | วพบ.สระบุรี</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700;800&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef2f8; --panel:#ffffff; --ink:#0f1a36; --muted:#586585; --line:#dbe2ef;
+    --primary:#1d4ed8; --primary-d:#14296b; --strategic:#1e3a8a;
+    --analytic:#0e7490; --analytic-2:#6d28d9;
+    --tier1:#dc2626; --tier2:#f59e0b; --tier3:#16a34a;
+    --threshold:#15803d; --threshold-ink:#ffffff;
+    --target:#bbf7d0;   --target-ink:#14532d;
+    --excellence:#ffffff; --excellence-ink:#1f3a2e; --excellence-bd:#cfe0d4;
+    --k:#1d4ed8; --s:#0e7490; --a:#7c3aed;
+    --shadow:0 1px 2px rgba(15,26,54,.05),0 10px 30px rgba(20,41,107,.10);
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'IBM Plex Sans Thai',sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px 80px}
+  header.top{background:linear-gradient(120deg,var(--primary-d) 0%,var(--strategic) 55%,var(--primary) 100%);color:#fff;padding:30px 0 26px;position:relative;overflow:hidden}
+  header.top::after{content:"";position:absolute;right:-60px;top:-60px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.06)}
+  header.top::before{content:"+";position:absolute;right:40px;bottom:-30px;font-size:160px;color:rgba(255,255,255,.07);font-weight:700;line-height:1}
+  .top .wrap{position:relative;z-index:2}
+  .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-weight:500}
+  header.top h1{font-size:clamp(22px,3.4vw,34px);font-weight:700;margin:6px 0 4px;letter-spacing:-.01em}
+  header.top p{opacity:.9;font-size:15px;max-width:760px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .badges span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.2);padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:500}
+  nav.tabs{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(16,40,48,.04)}
+  .tabs .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 18px}
+  .tab{flex:0 0 auto;border:none;background:none;font-family:inherit;font-size:14.5px;font-weight:500;color:var(--muted);padding:16px 16px 13px;cursor:pointer;border-bottom:3px solid transparent;transition:.18s;white-space:nowrap}
+  .tab:hover{color:var(--ink)}
+  .tab.active{color:var(--primary);border-bottom-color:var(--primary);font-weight:600}
+  section.view{display:none;animation:fade .35s ease}
+  section.view.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  h2.sec{font-size:20px;font-weight:700;margin:30px 0 4px;display:flex;align-items:center;gap:10px}
+  h2.sec .dot{width:9px;height:22px;border-radius:4px;background:var(--primary)}
+  .sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--primary);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .kpi .n{font-size:30px;font-weight:700;color:var(--primary);font-family:'Sarabun',sans-serif;line-height:1}
+  .kpi .l{font-size:13px;color:var(--muted);margin-top:6px}
+  .kpi .ic{font-size:18px;float:right;opacity:.5}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .plo-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;cursor:pointer;transition:.2s;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .plo-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--accent,var(--primary))}
+  .plo-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(16,40,48,.13);border-color:var(--accent,var(--primary))}
+  .plo-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .plo-id{font-weight:700;font-size:17px;color:var(--accent,var(--primary));font-family:'Sarabun',sans-serif}
+  .ksa{font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;color:#fff}
+  .plo-name{font-weight:600;font-size:15px;margin-bottom:4px}
+  .plo-desc{font-size:12.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px}
+  .plo-foot{display:flex;gap:6px;margin-top:12px;font-size:11px}
+  .crit{flex:1;text-align:center;padding:6px 2px;border-radius:8px;font-weight:600}
+  .crit small{display:block;font-size:9px;font-weight:500;opacity:.8}
+  .c-t{background:var(--threshold);color:var(--threshold-ink)}
+  .c-g{background:var(--target);color:var(--target-ink)}
+  .c-e{background:var(--excellence);color:var(--excellence-ink);border:1px solid var(--excellence-bd)}
+  .plo-levels{display:flex;gap:4px;margin-top:10px}
+  .plo-levels span{flex:1;text-align:center;font-size:10px;font-weight:600;padding:3px 0;border-radius:6px;background:#f0f4f8;color:var(--muted)}
+  .plo-levels span b{display:block;font-size:12px;font-family:'Sarabun',sans-serif}
+  .lev-I{color:#2563eb!important}.lev-R{color:#0891b2!important}.lev-M{color:#1e3a8a!important}.lev-na{color:#b6c0c4!important}
+  .open-hint{font-size:11px;color:var(--muted);margin-top:10px;text-align:right}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:16px 0;font-size:13px}
+  .legend b{display:inline-flex;align-items:center;gap:7px;font-weight:500;color:var(--muted)}
+  .sw{width:14px;height:14px;border-radius:4px;display:inline-block;border:1px solid var(--line)}
+  .dom-wrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .dom-row{display:flex;align-items:center;gap:14px;margin:12px 0}
+  .dom-lbl{width:230px;font-size:13.5px;font-weight:500;flex-shrink:0}
+  .bar{flex:1;height:26px;background:#f0f4f5;border-radius:8px;overflow:hidden;position:relative}
+  .bar i{display:block;height:100%;border-radius:8px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+  .bar span{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:12px;font-weight:600;color:#fff}
+  .hm{width:100%;border-collapse:separate;border-spacing:5px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
+  .hm th{font-size:12px;font-weight:600;color:var(--muted);padding:8px 6px;text-align:center;vertical-align:bottom}
+  .hm th small{display:block;font-weight:400;font-size:10px;opacity:.8;margin-top:2px}
+  .hm th.rowh{text-align:left}
+  .hm td{text-align:center;padding:0;vertical-align:top}
+  .hm th.grp{color:#ffffff;font-size:20px;font-weight:800;border-radius:10px;padding:13px 12px;letter-spacing:.01em;line-height:1.2}
+  .grp-ylo{background:#db2777}
+  .grp-plo{background:#1d4ed8}
+  .hm .ploname{position:sticky;left:0;z-index:3;text-align:left;font-size:12.5px;font-weight:500;padding:9px 10px;background:var(--panel);min-width:140px;max-width:165px;white-space:normal;box-shadow:3px 0 6px -3px rgba(15,31,61,.18);border-radius:9px;cursor:pointer}
+  .hm .ploname b{color:var(--primary);font-family:'Sarabun',sans-serif;font-size:14px}
+  .cell{display:flex;flex-direction:column;gap:4px;min-width:92px}
+  .ylo-lvl{font-size:11px;font-weight:700;font-family:'Sarabun',sans-serif;padding:2px 0;border-radius:5px;margin-bottom:1px}
+  .crit-row{border-radius:7px;padding:5px 8px;font-size:12px;font-family:'Sarabun',sans-serif;display:flex;justify-content:space-between;align-items:center;line-height:1}
+  .crit-row span{font-weight:500;opacity:.9}
+  .crit-row b{font-weight:700;font-size:13px}
+  .r-t{background:var(--threshold);color:var(--threshold-ink)}
+  .r-g{background:var(--target);color:var(--target-ink)}
+  .r-e{background:var(--excellence);color:var(--excellence-ink);border:1px solid var(--excellence-bd)}
+  .pbox{border-radius:7px;padding:9px 8px;font-size:12px;font-weight:600;font-family:'Sarabun',sans-serif;line-height:1.35;min-width:120px;text-align:center;height:100%}
+  .pbox.t{background:var(--threshold);color:var(--threshold-ink)}
+  .pbox.g{background:var(--target);color:var(--target-ink)}
+  .pbox.e{background:var(--excellence);color:var(--excellence-ink);border:1px solid var(--excellence-bd)}
+  .txtcell{font-size:11.5px;font-weight:400;color:var(--ink);text-align:left;line-height:1.5;padding:9px 10px;background:#f4f7fc;border-radius:7px;min-width:150px;max-width:210px}
+  .txtcell.strong{font-weight:600;color:var(--analytic);text-align:center;min-width:80px}
+  .txtcell.dom{min-width:120px;max-width:150px;color:var(--muted)}
+  .ksa-cell{display:inline-block;font-size:13px;padding:7px 14px;border-radius:999px;color:#fff;font-weight:700}
+  .na-box{background:#eef2f7;color:#9aa7bd;border-radius:9px;padding:24px 6px;font-size:12.5px;font-weight:400}
+  .back{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 15px;font-size:13.5px;font-weight:500;cursor:pointer;font-family:inherit;color:var(--ink);margin:24px 0 18px}
+  .back:hover{border-color:var(--primary);color:var(--primary)}
+  .detail-hd{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--accent,var(--primary));border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  .detail-hd .top-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+  .detail-hd h3{font-size:24px;color:var(--accent,var(--primary));font-family:'Sarabun',sans-serif}
+  .detail-hd .full{font-size:15.5px;font-weight:500;line-height:1.6}
+  .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .meta .pill{font-size:12.5px;background:#f0f4f5;padding:6px 13px;border-radius:999px;color:var(--muted)}
+  .meta .pill b{color:var(--ink)}
+  .panels{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .panel.full-w{grid-column:1/-1}
+  .panel h4{font-size:15px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .panel h4 .tag{font-size:11px;color:#fff;padding:3px 9px;border-radius:6px}
+  .lvl{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line)}
+  .lvl:last-child{border:none}
+  .lvl .badge{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff;font-weight:700;flex-shrink:0;font-size:15px}
+  .lvl .badge.b-t{background:var(--threshold);color:var(--threshold-ink)}
+  .lvl .badge.b-g{background:var(--target);color:var(--target-ink)}
+  .lvl .badge.b-e{background:var(--excellence);color:var(--excellence-ink);border:1px solid var(--excellence-bd)}
+  .lvl .txt{flex:1;font-size:13.5px}
+  .lvl .txt b{display:block;font-size:12px;color:var(--muted);font-weight:500}
+  /* Milestone detail track w/ 3 levels */
+  .ms-track{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+  .ms-step{flex:1;min-width:150px;text-align:center;background:#f6f9fa;border:1px solid var(--line);border-radius:12px;padding:12px 8px;cursor:pointer;transition:.18s}
+  .ms-step:hover{border-color:var(--primary);box-shadow:0 4px 14px rgba(20,41,107,.12);transform:translateY(-2px)}
+  .ms-step.na{cursor:default;opacity:.7}
+  .ms-step.na:hover{transform:none;box-shadow:none;border-color:var(--line)}
+  .ms-step .yr{font-size:11px;color:var(--muted)}
+  .ms-step .lev{font-size:20px;font-weight:700;margin:2px 0;font-family:'Sarabun',sans-serif}
+  .ms-3{display:flex;flex-direction:column;gap:3px;margin-top:6px}
+  .ms-3 .mrow{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-family:'Sarabun',sans-serif;border-radius:5px;padding:3px 7px;line-height:1}
+  .ms-3 .mrow b{font-weight:700;font-size:12.5px}
+  .ms-tap{font-size:9.5px;color:var(--muted);margin-top:6px;opacity:.8}
+  .lev.I{color:#2563eb}.lev.R{color:#0891b2}.lev.M{color:#1e3a8a}.lev.na{color:#b6c0c4}
+  /* YLO detail expand box */
+  .ylo-detail{background:#f4f7fc;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px;display:none;animation:fade .3s}
+  .ylo-detail.show{display:block}
+  .ylo-detail h5{font-size:14px;color:var(--primary);font-family:'Sarabun',sans-serif;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  .ylo-detail .lvbadge{font-size:11px;color:#fff;padding:2px 9px;border-radius:6px}
+  .ylo-detail .ent{font-size:12.5px;margin:7px 0;line-height:1.55}
+  .ylo-detail .ent b{color:var(--muted);font-weight:600;display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:1px}
+  .ylo-crit{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .ylo-crit .cc{font-size:11px;padding:5px 10px;border-radius:7px;font-family:'Sarabun',sans-serif;font-weight:600}
+  .tier-note{background:#fff;border-left:3px solid var(--tier1);border-radius:7px;padding:8px 11px;font-size:12px;margin-top:8px;color:var(--ink);line-height:1.5}
+  .assess-txt{font-size:13.5px;color:var(--ink);line-height:1.6}
+  .assess-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-top:10px}
+  .assess-grid .ag{font-size:12.5px}
+  .assess-grid .ag b{display:block;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-weight:600;margin-bottom:1px}
+  .indiv-crit{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .indiv-crit .ic2{flex:1;min-width:120px;background:#f6f9fa;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:12px}
+  .indiv-crit .ic2 b{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;margin-bottom:2px}
+  .scorer{background:linear-gradient(135deg,#f0fbfc,#eef6f0);border:1px dashed var(--primary);border-radius:var(--radius);padding:18px;margin-top:18px}
+  .scorer label{font-size:13px;font-weight:500;color:var(--muted)}
+  .scorer .row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:10px}
+  .scorer input[type=range]{flex:1;min-width:180px;accent-color:var(--primary)}
+  .scorer .out{font-size:34px;font-weight:700;font-family:'Sarabun',sans-serif;min-width:90px;text-align:center}
+  .verdict{padding:9px 16px;border-radius:10px;font-weight:600;font-size:14px;color:#fff}
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+  .tier{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .tier .th{padding:16px 18px;color:#fff}
+  .tier .th .t{font-size:18px;font-weight:700}
+  .tier .th .c{font-size:12.5px;opacity:.92;margin-top:3px}
+  .tier .bd{padding:16px 18px}
+  .tier .bd .lab{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:12px;display:block}
+  .tier .bd ul{margin:5px 0 0 0;padding-left:18px;font-size:13px}
+  .tier .bd li{margin:3px 0}
+  .tier .bd p{font-size:13px;margin-top:3px}
+  .timeline{position:relative;padding-left:34px;margin-top:10px}
+  .timeline::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .tl-item{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+  .tl-item::before{content:"";position:absolute;left:-29px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--primary);border:3px solid #fff;box-shadow:0 0 0 2px var(--primary)}
+  .tl-item .when{font-size:12px;color:var(--primary);font-weight:600}
+  .tl-item h4{font-size:16px;font-weight:700;margin:2px 0 6px}
+  .tl-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;font-size:13px;margin-top:8px}
+  .tl-grid b{color:var(--muted);font-weight:500}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+  /* Actual-results components */
+  .yr-seg{display:inline-flex;background:#e7eef0;border-radius:12px;padding:4px;gap:2px;flex-wrap:wrap}
+  .yr-seg button{border:none;background:none;font-family:inherit;font-size:13.5px;font-weight:500;padding:9px 18px;border-radius:9px;cursor:pointer;color:var(--muted);transition:.15s}
+  .yr-seg button.on{background:#fff;color:var(--primary);box-shadow:0 1px 5px rgba(0,0,0,.1);font-weight:700}
+  .verdict-badge{display:inline-block;font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;font-family:'Sarabun',sans-serif}
+  .vb-stretch{background:#dcfce7;color:#15803d}
+  .vb-target{background:#bbf7d0;color:#14532d}
+  .vb-min{background:#fef9c3;color:#854d0e}
+  .vb-below{background:#fee2e2;color:#b91c1c}
+  .rtbl{width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);font-size:13px}
+  .rtbl th{background:#f4f7fc;font-size:11.5px;font-weight:700;color:var(--muted);padding:11px 10px;text-align:center;border-bottom:2px solid var(--line);white-space:nowrap}
+  .rtbl th.l,.rtbl td.l{text-align:left}
+  .rtbl td{padding:9px 10px;text-align:center;border-bottom:1px solid #eef2f7;font-family:'Sarabun',sans-serif}
+  .rtbl tr:last-child td{border-bottom:none}
+  .rtbl tr.zebra{background:#fafcfe}
+  .rtbl .plo-tag{font-weight:700;font-family:'Sarabun',sans-serif}
+  .mini-bar{height:8px;background:#eef2f7;border-radius:99px;overflow:hidden;position:relative;min-width:90px}
+  .mini-bar i{display:block;height:100%;border-radius:99px}
+  .warn-pills{display:flex;gap:8px;flex-wrap:wrap}
+  .warn-pills .wp{font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px}
+  .wp-t1{background:#fee2e2;color:#b91c1c}.wp-t2{background:#fef3c7;color:#92400e}.wp-ok{background:#dcfce7;color:#15803d}
+  .wtbl{width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);font-size:12.5px}
+  .wtbl th{background:#f4f7fc;font-size:10.5px;font-weight:700;color:var(--muted);padding:9px 7px;text-align:center;border-bottom:2px solid var(--line)}
+  .wtbl th.l,.wtbl td.l{text-align:left;white-space:nowrap}
+  .wtbl td{padding:7px;text-align:center;border-bottom:1px solid #eef2f7;font-family:'Sarabun',sans-serif;font-weight:600;cursor:pointer}
+  .wtbl tr:hover td{background:#eff6ff}
+  .cell-below{background:#fef2f2;color:#dc2626;font-weight:700}
+  .cell-low{background:#fffbeb;color:#d97706;font-weight:700}
+  .tchip{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px}
+  .tchip-1{background:#fee2e2;color:#dc2626}.tchip-2{background:#fef3c7;color:#d97706}.tchip-3{background:#dcfce7;color:#16a34a}
+  .stu-detail{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--primary);border-radius:var(--radius);padding:18px;margin-top:16px;box-shadow:var(--shadow);animation:fade .3s}
+  .stu-detail h4{font-size:18px;font-family:'Sarabun',sans-serif;margin-bottom:4px}
+  .stu-detail .sid{font-size:12px;color:var(--muted)}
+  .stu-plos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:14px}
+  .stu-plo{background:#f6f9fa;border:1px solid var(--line);border-radius:9px;padding:9px 11px}
+  .stu-plo .pn{font-size:11px;color:var(--muted)}
+  .stu-plo .pv{font-size:17px;font-weight:700;font-family:'Sarabun',sans-serif}
+  .irm-course{display:inline-block;font-size:10.5px;font-weight:600;font-family:'Sarabun',sans-serif;padding:2px 8px;border-radius:6px;margin:2px}
+  .irm-lvl{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;font-size:13px;font-weight:700;font-family:'Sarabun',sans-serif;color:#fff}
+  @media(max-width:760px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .panels{grid-template-columns:1fr}
+    .tiers{grid-template-columns:1fr}
+    .tl-grid{grid-template-columns:1fr}
+    .dom-lbl{width:140px}
+    .assess-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">PLO Assessment Plan · AUN-QA Version 4</div>
+    <h1>BCNS PLOs Journey and Assessment Dashboard</h1>
+    <p>หลักสูตรพยาบาลศาสตรบัณฑิต (หลักสูตรปรับปรุง พ.ศ. 2565) · วิทยาลัยพยาบาลบรมราชชนนี สระบุรี</p>
+    <div class="badges">
+      <span>★ 10 PLOs</span><span>เกณฑ์ 3 ระดับ</span><span>Milestone I→R→M</span>
+      <span>ระบบช่วยเหลือ 3 Tier</span><span>AUN-QA Criterion 1.5 / 8.4</span>
+    </div>
+  </div>
+</header>
+<nav class="tabs">
+  <div class="wrap" id="tabbar">
+    <button class="tab active" data-v="overview">ภาพรวม</button>
+    <button class="tab" data-v="milestone">Milestone รายชั้นปี</button>
+    <button class="tab" data-v="detail">รายละเอียด PLO</button>
+    <button class="tab" data-v="tier">ระบบช่วยเหลือ 3 Tier</button>
+    <button class="tab" data-v="cycle">วงรอบติดตาม</button>
+    <button class="tab" data-v="results">📊 ผลจริงรายรุ่น</button>
+    <button class="tab" data-v="warning">🚨 Early Warning</button>
+    <button class="tab" data-v="irm">📐 IRM Matrix</button>
+  </div>
+</nav>
+<div class="wrap">
+  <section class="view active" id="overview">
+    <div class="kpis">
+      <div class="kpi"><span class="ic">🎯</span><div class="n">10</div><div class="l">ผลลัพธ์การเรียนรู้ (PLOs)</div></div>
+      <div class="kpi"><span class="ic">🧠</span><div class="n">3</div><div class="l">Domain (K · S · A)</div></div>
+      <div class="kpi"><span class="ic">📈</span><div class="n">4</div><div class="l">ชั้นปี (I→R→M)</div></div>
+      <div class="kpi"><span class="ic">🩺</span><div class="n">3</div><div class="l">ระดับช่วยเหลือ (Tier)</div></div>
+    </div>
+    <h2 class="sec"><span class="dot"></span>ผลลัพธ์การเรียนรู้ทั้ง 10 ด้าน</h2>
+    <div class="sub">คลิกการ์ด PLO เพื่อเจาะดูรายละเอียดเกณฑ์ 3 ระดับ, Milestone รายชั้นปี (พร้อมสาระ/รายวิชา/เกณฑ์รายบุคคล/แผน Tier) และวิธีการประเมินแบบเชื่อมโยง</div>
+    <div class="legend">
+      <b><span class="sw" style="background:var(--threshold)"></span>① ขั้นต่ำ (Threshold)</b>
+      <b><span class="sw" style="background:var(--target)"></span>② เป้าหมาย (Target)</b>
+      <b><span class="sw" style="background:var(--excellence)"></span>③ ท้าทาย (Excellence)</b>
+      <b><span class="sw" style="background:var(--k)"></span>K · พุทธิพิสัย</b>
+      <b><span class="sw" style="background:var(--s)"></span>S · ทักษะพิสัย</b>
+      <b><span class="sw" style="background:var(--a)"></span>A · จิตพิสัย</b>
+    </div>
+    <div class="grid" id="ploGrid"></div>
+    <h2 class="sec"><span class="dot"></span>การกระจายตาม Domain การเรียนรู้</h2>
+    <div class="sub">จำนวน PLO จำแนกตามองค์ประกอบ KSA (นับซ้ำได้กรณี PLO บูรณาการหลาย Domain)</div>
+    <div class="dom-wrap" id="domWrap"></div>
+  </section>
+  <section class="view" id="milestone">
+    <h2 class="sec"><span class="dot"></span>Milestone การบรรลุ PLO รายชั้นปี</h2>
+    <div class="sub">กลุ่ม <b>YLOs</b> = เกณฑ์กลุ่มรายชั้นปี แสดงครบ ①②③ พร้อม Level (I/R/M) · กลุ่ม <b>PLOs</b> = ระดับหลักสูตร (วิธีวัด · Direct · Indirect · เกณฑ์ ①②③ · Domain · KSA) — เลื่อนแนวนอนเพื่อดูคอลัมน์ PLO-Level · คลิกชื่อ PLO เพื่อเจาะรายละเอียด</div>
+    <div style="overflow-x:auto"><table class="hm" id="heatmap"></table></div>
+    <div class="legend" style="margin-top:14px">
+      <b><span class="sw" style="background:var(--threshold)"></span>① ขั้นต่ำ · Threshold</b>
+      <b><span class="sw" style="background:var(--target)"></span>② เป้าหมาย · Target</b>
+      <b><span class="sw" style="background:var(--excellence);border-color:var(--excellence-bd)"></span>③ ท้าทาย · Excellence</b>
+      <b><span class="sw" style="background:#eef2f7"></span>– ไม่มีการประเมินในชั้นปีนี้</b>
+    </div>
+  </section>
+  <section class="view" id="detail">
+    <button class="back" id="backBtn">← กลับไปภาพรวม</button>
+    <div id="detailBody"></div>
+  </section>
+  <section class="view" id="tier">
+    <h2 class="sec"><span class="dot"></span>ระบบกำกับ ติดตาม และช่วยเหลือนักศึกษา 3 ระดับ</h2>
+    <div class="sub">โครงสร้างระบบ Tier กลางใช้กับทุก PLO · เกณฑ์ Tier เฉพาะของแต่ละ PLO รายชั้นปีดูได้ในหน้า "รายละเอียด PLO"</div>
+    <div class="tiers" id="tierWrap"></div>
+    <h2 class="sec" style="margin-top:34px"><span class="dot"></span>ตารางสรุปเกณฑ์ Tier รายชั้นปี (เชื่อมจากไฟล์ PLO)</h2>
+    <div class="sub">แต่ละ PLO มีเกณฑ์ตัดสิน Tier 1 / Tier 2 เฉพาะของตนเองในแต่ละชั้นปี — เลือก PLO เพื่อดู</div>
+    <div style="margin-bottom:14px"><select id="tierPloSel" style="font-family:inherit;font-size:14px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer"></select></div>
+    <div id="tierTable"></div>
+  </section>
+  <section class="view" id="cycle">
+    <h2 class="sec"><span class="dot"></span>วงรอบการกำกับติดตาม (Monitoring Cycle)</h2>
+    <div class="sub">4 รอบต่อปีการศึกษา · เชื่อมข้อมูล YLO → รายงาน → CQI ปรับปรุงหลักสูตรต่อเนื่อง</div>
+    <div class="timeline" id="cycleWrap"></div>
+  </section>
+
+  <section class="view" id="results">
+    <h2 class="sec"><span class="dot"></span>ผลการประเมิน PLO จริง รายชั้นปี (Direct Assessment)</h2>
+    <div class="sub">ข้อมูลคะแนนจริงนักศึกษา 485 คน · เทียบเกณฑ์กลุ่มรายชั้นปี (Milestone 4.5-5) · เลือกชั้นปีเพื่อดู verdict การบรรลุ PLO สำหรับ SAR Req 8.4</div>
+    <div class="yr-seg" id="resultYrSeg"></div>
+    <div class="kpis" id="resultKpis" style="margin-top:16px"></div>
+    <div id="resultTable"></div>
+  </section>
+
+  <section class="view" id="warning">
+    <h2 class="sec"><span class="dot"></span>Early Warning — นักศึกษากลุ่มเสี่ยง</h2>
+    <div class="sub">นักศึกษาที่มี PLO ต่ำกว่าเกณฑ์ขั้นต่ำ (Tier 1) หรือต่ำกว่าเป้าหมาย (Tier 2) ของชั้นปี · เรียงตามความเร่งด่วน · คลิกแถวเพื่อดูรายละเอียด</div>
+    <div class="yr-seg" id="warnYrSeg"></div>
+    <div id="warnSummary" style="margin:14px 0"></div>
+    <div id="warnTable"></div>
+    <div id="warnDetail"></div>
+  </section>
+
+  <section class="view" id="irm">
+    <h2 class="sec"><span class="dot"></span>IRM Weight Matrix — น้ำหนัก PLO รายวิชา (AUN-QA 1.2)</h2>
+    <div class="sub">น้ำหนัก PLO ระดับหลักสูตร และระดับ I/R/M/P ในแต่ละรายวิชา ตามแผน 1.2.2 และ 1.2.3 · เลือกชั้นปีเพื่อดู Curriculum Mapping</div>
+    <div class="yr-seg" id="irmYrSeg"></div>
+    <div id="irmTable" style="margin-top:14px"></div>
+  </section>
+
+</div>
+<footer>
+  แดชบอร์ด PLO Assessment Plan · ข้อมูลสกัดตรงจากไฟล์ Excel ต้นฉบับทั้ง 10 PLO (Direct/Indirect · YLO รายชั้นปี · เกณฑ์รายบุคคล/กลุ่ม · แผน Tier) · วพบ.สระบุรี
+</footer>
+
+<script>
+/* ===== CRITERIA DATA ===== */
+const PLOS=[
+ {
+  "id": "PLO1",
+  "name": "ความรู้พยาบาล/ผดุงครรภ์",
+  "ksa": "K",
+  "domain": "Cognitive Domain (ด้านพุทธิพิสัย)",
+  "full": "ประยุกต์ใช้ความรู้ทางการพยาบาลและการผดุงครรภ์ และบูรณาการศาสตร์ที่เกี่ยวข้องในการให้บริการสุขภาพทุกช่วงวัย ในภาวะปกติและเจ็บป่วย",
+  "ms": [
+   {
+    "l": "I",
+    "t": 70,
+    "g": 75,
+    "e": 80,
+    "it": "≥ ร้อยละ 55",
+    "ig": "≥ ร้อยละ 65",
+    "content": "ความรู้พื้นฐานวิทยาศาสตร์การแพทย์ที่จำเป็นต่อวิชาชีพพยาบาล สอบรวบยอดวิชาพื้นฐานวิชาชีพ (จุลชีววิทยา, กายวิภาค, ชีวเคมี, จิตวิทยา)",
+    "method": "สอบรวบยอดวิชาพื้นฐานวิชาชีพ ชั้นปีที่ 1",
+    "tier": "Tier 1 (<55%): พบอาจารย์ที่ปรึกษา + ทบทวนเนื้อหา Tier 2 (55-64%): กิจกรรมเสริมทักษะ"
+   },
+   {
+    "l": "R",
+    "t": 70,
+    "g": 75,
+    "e": 80,
+    "it": "≥ ร้อยละ 60",
+    "ig": "≥ ร้อยละ 70",
+    "content": "ความรู้ทางการพยาบาลเบื้องต้นในวิชาชีพ 5 รายวิชา สอบรวบยอดวิชาชีพ ชั้นปีที่ 2 (กฎหมาย, มโนมติ, พยาบาลผู้ใหญ่ 1, พยาบาลเด็ก, พยาบาลผู้สูงอายุ)",
+    "method": "สอบรวบยอดวิชาชีพ ชั้นปีที่ 2",
+    "tier": "Tier 1 (<60%): ทบทวนรายวิชา + ทดสอบซ้ำ Tier 2 (60-69%): ชี้แนะแหล่งเรียนรู้เพิ่มเติม"
+   },
+   {
+    "l": "R",
+    "t": 70,
+    "g": 75,
+    "e": 80,
+    "it": "≥ ร้อยละ 60",
+    "ig": "≥ ร้อยละ 70",
+    "content": "ความรู้ทางการพยาบาลระดับกลางใน 5 สาขาหลัก สอบรวบยอดวิชาชีพ ชั้นปีที่ 3 (พยาบาลผู้ใหญ่ 2, ชุมชน, วิจัย, มารดาทารก 1, สุขภาพจิต)",
+    "method": "สอบรวบยอดวิชาชีพ ชั้นปีที่ 3",
+    "tier": "Tier 1 (<60%): แผนพัฒนาเฉพาะบุคคล (IDP) Tier 2 (60-69%): Workshop เสริมทักษะ"
+   },
+   {
+    "l": "M",
+    "t": 80,
+    "g": 85,
+    "e": 90,
+    "it": "≥ ร้อยละ 50 ทุกสาขา",
+    "ig": "≥ ร้อยละ 60",
+    "content": "ความรู้ครบ 8 สาขา ตามมาตรฐานการพยาบาลสากล สอบรวบยอดคณะพยาบาลศาสตร์ สบช. (PBRI Comprehensive Exam 500 ข้อ)",
+    "method": "สอบรวบยอดคณะพยาบาลศาสตร์ สบช. + PBRI Test",
+    "tier": "Tier 1 (<50%): ห้ามสอบขึ้นทะเบียน → ทบทวนและสอบซ้ำ Tier 2 (50-59%): ติวเสริมก่อนสอบขึ้นทะเบียนวิชาชีพ"
+   }
+  ],
+  "prog": {
+   "t": "≥ ร้อยละ 80 ของนักศึกษาผ่านเกณฑ์ขั้นต่ำ",
+   "g": "≥ ร้อยละ 85 ของนักศึกษาผ่านเกณฑ์ขั้นต่ำ",
+   "e": "≥ ร้อยละ 90 ผ่านขั้นต่ำ และ ≥ ร้อยละ 50 ผ่านระดับเป้าหมาย"
+  },
+  "direct": "1.  สอบรวบยอด คณะพยาบาลศาสตร์ สถาบันพระบรมราชชนก (100%) : 1) การผดุงครรภ์ (14%) 2) การพยาบาลมารดาและทารก (14%) 3)  การพยาบาลเด็กและวัยรุ่น (14%) 4) การพยาบาลผู้ใหญ่ (14%) 5) การพยาบาลผู้สูงอายุ (7%) 6)  การพยาบาลสุขจิตและจิตเวชศาสตร์ (14%) 7)  การพยาบาลอนามัยชุมชนและการรักษาพยาบาลขั้นต้น (14%) 8) กฎหมายและจรรยาบรรณวิชาชีพฯ (9%)",
+  "directTool": "ข้อสอบรวบยอดคณะพยาบาลศาสตร์ สบช. (Test Blueprint มาตรฐาน สบช.)",
+  "directTime": "สิ้นสุดชั้นปีที่ 4 (มีนาคม – เมษายน)",
+  "directResp": "งานวิชาการและพัฒนาหลักสูตร",
+  "directIndT": "ผ่านการประเมิน ≥ ร้อยละ 50 ทุกสาขา",
+  "directIndG": "ผ่านการประเมิน ≥ ร้อยละ 60",
+  "directRemedy": "• จัดกิจกรรมเสริมความรู้ก่อนสอบรวบยอด (Pre-comp review) • อาจารย์ที่ปรึกษาติดตามนักศึกษาที่ผ่านต่ำกว่าร้อยละ 60 • รายงานผลต่อคณะกรรมการบริหารหลักสูตร",
+  "indirect": "แบบสอบถามประเมินตนเอง (Self-assessment) มาตรวัด Likert 5 ระดับ",
+  "indirectRemedy": "• วิเคราะห์ Radar Plot รายบุคคล • นำผลแจ้งอาจารย์ที่ปรึกษาและผู้บริหารชั้นปี"
+ },
+ {
+  "id": "PLO2",
+  "name": "ปฏิบัติการพยาบาลองค์รวม",
+  "ksa": "S",
+  "domain": "Psychomotor Domain (ด้านทักษะพิสัย)",
+  "full": "ปฏิบัติการพยาบาลและการผดุงครรภ์แบบองค์รวมด้วยหัวใจความเป็นมนุษย์ โดยใช้กระบวนการพยาบาลบนหลักฐานเชิงประจักษ์ คำนึงถึงความปลอดภัย การใช้ยาสมเหตุผล ความหลากหลายทางวัฒนธรรม ภายใต้กฎหมายและจรรยาบรรณวิชาชีพ",
+  "ms": [
+   {
+    "l": "na"
+   },
+   {
+    "l": "R",
+    "t": 70,
+    "g": 80,
+    "e": 85,
+    "it": "≥ ร้อยละ 65",
+    "ig": "≥ ร้อยละ 75",
+    "content": "ทักษะการพยาบาลพื้นฐาน การให้สารน้ำทางหลอดเลือดดำ การประเมินภาวะสุขภาพ การดูแลความสะอาดร่างกาย - ปฏิบัติการพยาบาลขั้นพื้นฐาน (40%) + ปฏิบัติการพยาบาลผู้ใหญ่ฯ 1 (30%) + ปฏิบัติการพยาบาลเด็กฯ 1 (30%)",
+    "method": "ประเมินทักษะการปฏิบัติการพยาบาล ในรายวิชาภาคปฏิบัติ (Selected Assessment)",
+    "tier": "Tier 1 (<65%): ฝึกทักษะซ้ำในห้อง Lab + Simulation Tier 2 (65-74%): เพิ่มชั่วโมงฝึกปฏิบัติ"
+   },
+   {
+    "l": "R",
+    "t": 75,
+    "g": 80,
+    "e": 85,
+    "it": "≥ ร้อยละ 65",
+    "ig": "≥ ร้อยละ 75",
+    "content": "ทักษะการพยาบาลผู้ป่วยวิกฤต ผู้ป่วยเรื้อรัง และการพยาบาลเฉพาะสาขา ปฏิบัติการพยาบาลเด็กฯ 2, ผู้สูงอายุ, ผู้ใหญ่ฯ 2 มารดาทารก 1, สุขภาพจิต, ชุมชน",
+    "method": "ประเมินทักษะปฏิบัติในรายวิชาภาคปฏิบัติ 6 วิชา (สาขาละ 1 หัตถการสำคัญ)",
+    "tier": "Tier 1 (<65%): แผนฝึกทักษะเพิ่มเติมแบบมีเป้าหมาย Tier 2 (65-74%): Case-based practice เพิ่มเติม"
+   },
+   {
+    "l": "M",
+    "t": 80,
+    "g": 85,
+    "e": 90,
+    "it": "≥ ร้อยละ 70 ทุกสถานี",
+    "ig": "≥ ร้อยละ 75",
+    "content": "ทักษะปฏิบัติการพยาบาลระดับสมรรถนะสูง ครบทุกสาขาวิชา ตามมาตรฐานวิชาชีพ ปฏิบัติการพยาบาลมารดาทารก 2, ชุมชน+บริหาร รักษาโรคเบื้องต้น, บริหารคุณภาพ + OSCE 5 สาขา",
+    "method": "ประเมินทักษะปฏิบัติรายวิชา + สอบ OSCE 5 สาขา (PLO Comprehensive)",
+    "tier": "Tier 1 (<70%): สอบซ้ำ + ฝึกปฏิบัติภายใต้การนิเทศ Tier 2 (70-74%): Simulation-based practice"
+   }
+  ],
+  "prog": {
+   "t": "≥ ร้อยละ 80 ผ่านเกณฑ์ขั้นต่ำทุกสถานี (Station)",
+   "g": "≥ ร้อยละ 85 ผ่านเกณฑ์ขั้นต่ำ",
+   "e": "≥ ร้อยละ 90 ผ่านขั้นต่ำ และ ≥ ร้อยละ 60 ผ่านระดับเป้าหมาย"
+  },
+  "direct": "สอบทักษะปฏิบัติความรู้รวบยอด 5 สาขา (Objective Structured Clinical Examination: OSCE)",
+  "directTool": "โจทย์สถานการณ์ทางคลินิก + แบบประเมินทักษะปฏิบัติการพยาบาล/ผดุงครรภ์",
+  "directTime": "สิ้นสุดชั้นปีที่ 4 (กุมภาพันธ์ – มีนาคม)",
+  "directResp": "อาจารย์ผู้รับผิดชอบหลักสูตรแต่ละสาขา",
+  "directIndT": "ผ่านการประเมิน ≥ ร้อยละ 70 ทุกสถานี (Station)",
+  "directIndG": "ผ่านการประเมิน ≥ ร้อยละ 75",
+  "directRemedy": "• จัดสอบซ้ำสำหรับผู้ไม่ผ่านเกณฑ์ขั้นต่ำ • อาจารย์นิเทศก์วางแผนฝึกทักษะเพิ่มเติมรายบุคคล • บันทึกใน Portfolio ทักษะ",
+  "indirect": "แบบสอบถาม Self-assessment Likert 5 ระดับ",
+  "indirectRemedy": "• Radar Plot รายบุคคล (3 สี ตามเกณฑ์) • รายงานอาจารย์ที่ปรึกษาและผู้บริหารชั้นปี"
+ },
+ {
+  "id": "PLO3",
+  "name": "คุณธรรม-จริยธรรม",
+  "ksa": "A",
+  "domain": "Affective Domain (ด้านจิตพิสัย)",
+  "full": "แสดงออกถึงพฤติกรรมด้านคุณธรรม จริยธรรม จรรยาบรรณวิชาชีพ และเจตคติที่ดีต่อวิชาชีพพยาบาลและการผดุงครรภ์ตามมาตรฐานสากล",
+  "ms": [
+   {
+    "l": "I",
+    "t": 75,
+    "g": 85,
+    "e": 90,
+    "it": "≥ ร้อยละ 65",
+    "ig": "≥ ร้อยละ 75",
+    "content": "อัตลักษณ์บัณฑิต: วินัย, ซื่อสัตย์, เสียสละ จิตสำนึกความเป็นไทยและความเป็นพยาบาล ประเมินอัตลักษณ์บัณฑิต ด้านคุณธรรม (GE 201 เราคือ สบช., GE 209 พลเมืองวิวัฒน์)",
+    "method": "ประเมินอัตลักษณ์บัณฑิตของสถาบัน ชั้นปีที่ 1 (Behavioral Observation + Self-reflection)",
+    "tier": "Tier 1 (<65%): อาจารย์ที่ปรึกษาพบพูดคุย + เขียน Reflection Tier 2 (65-74%): กิจกรรมจิตอาสา / เสริมสร้างอัตลักษณ์"
+   },
+   {
+    "l": "R",
+    "t": 80,
+    "g": 85,
+    "e": 90,
+    "it": "≥ ร้อยละ 65",
+    "ig": "≥ ร้อยละ 75",
+    "content": "จริยธรรมและจรรยาบรรณวิชาชีพพยาบาล เจตคติที่ดีต่อวิชาชีพและผู้รับบริการ ประเมินจริยธรรมและจรรยาบรรณวิชาชีพ (กฎหมาย จริยศาสตร์ฯ 40%; ปฏิบัติพื้นฐาน 60%)",
+    "method": "ประเมินพฤติกรรมจริยธรรมวิชาชีพในรายวิชา (Direct Observation + Portfolio)",
+    "tier": "Tier 1 (<65%): สัมภาษณ์เชิงลึก + กรณีศึกษาจริยธรรม Tier 2 (65-74%): กิจกรรมสะท้อนคิดจริยธรรม"
+   },
+   {
+    "l": "R",
+    "t": 80,
+    "g": 85,
+    "e": 90,
+    "it": "≥ ร้อยละ 65",
+    "ig": "≥ ร้อยละ 75",
+    "content": "จริยธรรมการวิจัย ความซื่อสัตย์ทางวิชาการ การเคารพสิทธิผู้ป่วย และความเป็นส่วนตัว ประเมินพฤติกรรมจริยธรรมในรายวิชาภาคปฏิบัติ (วิจัย 10%; ปฏิบัติผู้ใหญ่ 2, ผู้สูงอายุ, ชุมชน, สุขภาพจิต)",
+    "method": "ประเมินพฤติกรรมจริยธรรมในรายวิชาภาคปฏิบัติ + ประเมินจริยธรรมการวิจัย",
+    "tier": "Tier 1 (<65%): ปรึกษาอาจารย์ที่ปรึกษา + จรรยาบรรณเพิ่มเติม Tier 2 (65-74%): Case discussion จริยธรรมทางคลินิก"
+   },
+   {
+    "l": "M",
+    "t": 85,
+    "g": 90,
+    "e": 95,
+    "it": "≥ ร้อยละ 70 ทุกรายวิชา",
+    "ig": "≥ ร้อยละ 80",
+    "content": "คุณธรรม จริยธรรม จรรยาบรรณวิชาชีพ ในระดับสมรรถนะสูง พร้อมเป็นบัณฑิต ประเมินพฤติกรรมจริยธรรมในรายวิชาภาคปฏิบัติ (ทุกรายวิชาภาคปฏิบัติชั้นปี 4 ทั้ง 4 วิชา)",
+    "method": "ประเมินพฤติกรรมจริยธรรมครบทุกรายวิชาภาคปฏิบัติ + 360° Behavioral Feedback",
+    "tier": "Tier 1 (<70%): ไม่ได้รับการแนะนำให้สำเร็จการศึกษา Tier 2 (70-79%): แผนพัฒนาเฉพาะบุคคลด้านจริยธรรม"
+   }
+  ],
+  "prog": {
+   "t": "≥ ร้อยละ 85 ของนักศึกษาผ่านเกณฑ์ขั้นต่ำ",
+   "g": "≥ ร้อยละ 90 ผ่านเกณฑ์ขั้นต่ำ",
+   "e": "≥ ร้อยละ 95 ผ่านขั้นต่ำ และ ≥ ร้อยละ 80 ผ่านระดับเป้าหมาย"
+  },
+  "direct": "ประเมินพฤติกรรมด้านคุณธรรม จริยธรรมทางการพยาบาล ในรายวิชาภาคปฏิบัติทุกรายวิชา (Comprehensive)",
+  "directTool": "แบบประเมินพฤติกรรมด้านคุณธรรม จริยธรรมทางการพยาบาล (Holistic Behavioral Assessment Rubric)",
+  "directTime": "ตลอดรายวิชาภาคปฏิบัติ (ทุกชั้นปี)",
+  "directResp": "อาจารย์ผู้รับผิดชอบรายวิชา",
+  "directIndT": "ผ่านการประเมิน ≥ ร้อยละ 65 ในทุกรายวิชาภาคปฏิบัติ",
+  "directIndG": "ผ่านการประเมิน ≥ ร้อยละ 75",
+  "directRemedy": "• ประชุมกับนักศึกษาเพื่อทำความเข้าใจมาตรฐานจริยธรรม • บันทึกข้อสังเกตใน Reflective Journal • แจ้งคณะกรรมการกิจการนักศึกษากรณีมีพฤติกรรมร้ายแรง",
+  "indirect": "แบบสอบถาม Self-assessment Likert 5 ระดับ",
+  "indirectRemedy": "• Radar Plot รายบุคคล • รายงานผู้บริหารชั้นปีและอาจารย์ที่ปรึกษา"
+ },
+ {
+  "id": "PLO4",
+  "name": "การคิดขั้นสูง",
+  "ksa": "K+S",
+  "domain": "Cognitive Domain (High Order Thinking)",
+  "full": "แสดงออกถึงทักษะการคิดขั้นสูงในการตัดสินใจแก้ปัญหา การคิดอย่างมีวิจารณญาณและสร้างสรรค์ (Generic skill)",
+  "ms": [
+   {
+    "l": "I",
+    "t": 65,
+    "g": 70,
+    "e": 75,
+    "it": "≥ ร้อยละ 55",
+    "ig": "≥ ร้อยละ 65",
+    "content": "การคิดวิเคราะห์เชิงระบบ การแก้ปัญหาเชิงสร้างสรรค์ GE 301 ผู้ประกอบการในยุคดิจิทัล (50%) + GE 302 การรู้ดิจิทัล (50%)",
+    "method": "ประเมินกระบวนการคิด ชั้นปีที่ 1",
+    "tier": "Tier 1: กิจกรรมเสริมการคิดเชิงระบบ"
+   },
+   {
+    "l": "R",
+    "t": 70,
+    "g": 75,
+    "e": 80,
+    "it": "≥ ร้อยละ 60",
+    "ig": "≥ ร้อยละ 70",
+    "content": "การคิดวิเคราะห์ทางคลินิก การตัดสินใจเชิงวิชาชีพ การพยาบาลผู้ใหญ่ฯ 1 (40%) + การพยาบาลเด็กฯ (30%) + การพยาบาลผู้สูงอายุ (30%)",
+    "method": "ประเมินกระบวนการคิดทางคลินิก ชั้นปีที่ 2",
+    "tier": "Tier 1: PBL sessions เพิ่มเติม Tier 2: Case discussion กลุ่มย่อย"
+   },
+   {
+    "l": "R",
+    "t": 70,
+    "g": 75,
+    "e": 80,
+    "it": "≥ ร้อยละ 60",
+    "ig": "≥ ร้อยละ 70",
+    "content": "การคิดวิพากษ์ การสังเคราะห์หลักฐาน การแก้ปัญหาซับซ้อน วิจัยและนวัตกรรมฯ (20%) + ปฏิบัติการพยาบาลผู้ใหญ่ฯ 2 (40%) + ปฏิบัติการพยาบาลสุขภาพจิต (40%)",
+    "method": "ประเมินกระบวนการคิดชั้นปีที่ 3",
+    "tier": "Tier 1: Evidence-Based Practice workshop Tier 2: Critical appraisal เพิ่มเติม"
+   },
+   {
+    "l": "M",
+    "t": 80,
+    "g": 85,
+    "e": 90,
+    "it": "≥ ร้อยละ 65",
+    "ig": "≥ ร้อยละ 75",
+    "content": "การคิดเชิงกลยุทธ์ การประเมินสถานการณ์ซับซ้อน การตัดสินใจในระดับผู้บริหาร การบริหารและการจัดการคุณภาพฯ (50%) + ปฏิบัติการบริหารและจัดการคุณภาพฯ (50%)",
+    "method": "ประเมินกระบวนการคิดชั้นปีที่ 4 (PLO Comprehensive)",
+    "tier": "Tier 1: Mentoring แบบเข้มข้น Tier 2: Simulation scenarios เพิ่มเติม"
+   }
+  ],
+  "prog": {
+   "t": "≥ ร้อยละ 80",
+   "g": "≥ ร้อยละ 85",
+   "e": "≥ ร้อยละ 90"
+  },
+  "direct": "ประเมินกระบวนการคิด นศ.ชั้นปีที่ 4 ในรายวิชาการบริหารและการจัดการคุณภาพฯ (50%) และปฏิบัติการบริหารฯ (50%)",
+  "directTool": "แบบประเมินทักษะการคิด (Clinical Reasoning Rubric) + กรณีศึกษาคลินิก",
+  "directTime": "สิ้นสุดชั้นปีที่ 4",
+  "directResp": "อาจารย์ผู้รับผิดชอบรายวิชา",
+  "directIndT": "≥ ร้อยละ 65",
+  "directIndG": "≥ ร้อยละ 75",
+  "directRemedy": "• Workshop Clinical Reasoning • Case-based Learning เพิ่มเติมสำหรับผู้ต่ำกว่าเกณฑ์",
+  "indirect": "Self-assessment Likert 5 ระดับ",
+  "indirectRemedy": "• Radar Plot + รายงานอาจารย์ที่ปรึกษา"
+ },
+ {
+  "id": "PLO5",
+  "name": "วิจัยและนวัตกรรม",
+  "ksa": "K+S",
+  "domain": "Cognitive & Psychomotor Domain",
+  "full": "ประยุกต์ความรู้ระเบียบวิธีวิจัยในการปฏิบัติการพยาบาลและพัฒนานวัตกรรมทางการพยาบาล โดยบูรณาการแนวคิดการพยาบาลเชิงประจักษ์",
+  "ms": [
+   {
+    "l": "na"
+   },
+   {
+    "l": "I",
+    "t": 65,
+    "g": 70,
+    "e": 75,
+    "it": "≥ ร้อยละ 60",
+    "ig": "≥ ร้อยละ 70",
+    "content": "การนำผลการวิจัย/หลักฐานเชิงประจักษ์ไปใช้ ในการปฏิบัติการพยาบาลเบื้องต้น ปฏิบัติการพยาบาลผู้ใหญ่ฯ 1 (50%) + ปฏิบัติการพยาบาลเด็กฯ 1 (50%)",
+    "method": "ประเมินการนำวิจัย/นวัตกรรมไปประยุกต์ใช้",
+    "tier": "Tier 1: Workshop EBP เบื้องต้น"
+   },
+   {
+    "l": "M",
+    "t": 80,
+    "g": 85,
+    "e": 90,
+    "it": "≥ ร้อยละ 60",
+    "ig": "≥ ร้อยละ 70",
+    "content": "การออกแบบวิจัย/นวัตกรรม วิเคราะห์ข้อมูล รายงานผลและนำเสนอ วิจัยและนวัตกรรมทางการพยาบาล (50%) + ปฏิบัติการพยาบาลสุขภาพจิต (50%)",
+    "method": "การนำวิจัย/นวัตกรรมไปประยุกต์ใช้จริง ในสถานการณ์คลินิกที่ซับซ้อน ปฏิบัติการพยาบาลมารดา ทารก 2 (50%) + ปฏิบัติการพยาบาลชุมชน+บริหาร (50%)",
+    "tier": "Tier 1: อาจารย์ที่ปรึกษาวิจัย 1:1 Tier 2: Peer review เพิ่มเติม"
+   },
+   {
+    "l": "R",
+    "t": 80,
+    "g": 85,
+    "e": 90,
+    "it": "≥ ร้อยละ 65",
+    "ig": "≥ ร้อยละ 75",
+    "content": "การนำวิจัย/นวัตกรรมไปประยุกต์ใช้จริง ในสถานการณ์คลินิกที่ซับซ้อน ปฏิบัติการพยาบาลมารดา ทารก 2 (50%) + ปฏิบัติการพยาบาลชุมชน+บริหาร (50%)",
+    "method": "ประเมินการนำวิจัย/นวัตกรรมไปประยุกต์ใช้",
+    "tier": "Tier 1: Journal club เพิ่มเติม Tier 2: Evidence-based case review"
+   }
+  ],
+  "prog": {
+   "t": "≥ ร้อยละ 80",
+   "g": "≥ ร้อยละ 85",
+   "e": "≥ ร้อยละ 90"
+  },
+  "direct": "รายงานวิจัย/นวัตกรรม ในวิชาวิจัยและนวัตกรรมฯ + ประเมินการนำวิจัย/นวัตกรรมไปประยุกต์ใช้ในปฏิบัติการพยาบาลมารดา ทารก 2",
+  "directTool": "แบบประเมินรายงานวิจัย/นวัตกรรม + แบบประเมินการนำวิจัยไปประยุกต์ใช้",
+  "directTime": "สิ้นสุดวิชาวิจัยฯ (ชั้นปีที่ 3) + สิ้นสุดปฏิบัติมารดาทารก 2 (ชั้นปีที่ 4)",
+  "directResp": "อาจารย์ผู้สอนประจำกลุ่ม",
+  "directIndT": "≥ ร้อยละ 60",
+  "directIndG": "≥ ร้อยละ 70",
+  "directRemedy": "• อาจารย์ที่ปรึกษาวิจัยให้คำแนะนำเฉพาะราย • Workshop การเขียนรายงานวิจัย",
+  "indirect": "Self-assessment Likert 5 ระดับ",
+  "indirectRemedy": "• Radar Plot + รายงานอาจารย์ที่ปรึกษา"
+ },
+ {
+  "id": "PLO6",
+  "name": "ภาวะผู้นำ-บริหาร",
+  "ksa": "S+A",
+  "domain": "Psychomotor & Affective Domain",
+  "full": "แสดงออกถึงการมีภาวะผู้นำและสามารถบริหารจัดการสุขภาวะชุมชน",
+  "ms": [
+   {
+    "l": "I",
+    "t": 70,
+    "g": 75,
+    "e": 80,
+    "it": "≥ ร้อยละ 60",
+    "ig": "≥ ร้อยละ 70",
+    "content": "ภาวะผู้นำระดับสูง การพัฒนาคุณภาพ การบริหารทรัพยากร การจัดการความเสี่ยง ปฏิบัติการบริหารและจัดการคุณภาพฯ (60%) + ปฏิบัติการพยาบาลชุมชน+บริหาร (40%)",
+    "method": "ประเมินภาวะผู้นำเบื้องต้น ชั้นปีที่ 1",
+    "tier": "Tier 1: กิจกรรมพัฒนาทักษะผู้นำ"
+   },
+   {
+    "l": "R",
+    "t": 70,
+    "g": 75,
+    "e": 80,
+    "it": "≥ ร้อยละ 60",
+    "ig": "≥ ร้อยละ 70",
+    "content": "การวางแผนและจัดการทีมการพยาบาล การตัดสินใจด้านการบริหาร กฎหมาย จริยศาสตร์ฯ (30%) + ปฏิบัติการพยาบาลชุมชน (สุขภาพชุมชน 70%)",
+    "method": "ประเมินภาวะผู้นำและการบริหาร ชั้นปีที่ 2",
+    "tier": "Tier 1: Workshop ทักษะการสื่อสารและผู้นำ"
+   },
+   {
+    "l": "R",
+    "t": 75,
+    "g": 80,
+    "e": 85,
+    "it": "≥ ร้อยละ 65",
+    "ig": "≥ ร้อยละ 75",
+    "content": "การนำทีม การมอบหมายงาน การบริหารทรัพยากร ในหน่วยบริการพยาบาล ปฏิบัติการพยาบาลผู้ใหญ่ฯ 2 (50%) + ปฏิบัติการพยาบาลมารดาทารก 1 (50%)",
+    "method": "ประเมินภาวะผู้นำและการจัดการ ชั้นปีที่ 3",
+    "tier": "Tier 1: Case study การบริหารจัดการ Tier 2: Simulation การนำทีม"
+   },
+   {
+    "l": "M",
+    "t": 80,
+    "g": 85,
+    "e": 90,
+    "it": "≥ ร้อยละ 65",
+    "ig": "≥ ร้อยละ 75",
+    "content": "ภาวะผู้นำระดับสูง การพัฒนาคุณภาพ การบริหารทรัพยากร การจัดการความเสี่ยง ปฏิบัติการบริหารและจัดการคุณภาพฯ (60%) + ปฏิบัติการพยาบาลชุมชน+บริหาร (40%)",
+    "method": "ประเมินภาวะผู้นำและการบริหาร PLO Comprehensive",
+    "tier": "Tier 1: Leadership mentoring program Tier 2: Management simulation"
+   }
+  ],
+  "prog": {
+   "t": "≥ ร้อยละ 80",
+   "g": "≥ ร้อยละ 85",
+   "e": "≥ ร้อยละ 90"
+  },
+  "direct": "ประเมินภาวะผู้นำและการบริหารจัดการ ในรายวิชาปฏิบัติการบริหารและจัดการคุณภาพฯ (ปีที่ 4)",
+  "directTool": "แบบประเมินภาวะผู้นำ + แบบประเมินความสามารถในการจัดการสุขภาพ",
+  "directTime": "สิ้นสุดชั้นปีที่ 4",
+  "directResp": "อาจารย์นิเทศก์ภาคปฏิบัติ",
+  "directIndT": "≥ ร้อยละ 65",
+  "directIndG": "≥ ร้อยละ 75",
+  "directRemedy": "• Leadership coaching รายบุคคล • Role model จากรุ่นพี่ที่มีผลงานเด่น",
+  "indirect": "Self-assessment Likert 5 ระดับ",
+  "indirectRemedy": "• Radar Plot + รายงานอาจารย์ที่ปรึกษา"
+ },
+ {
+  "id": "PLO7",
+  "name": "ภาษาสื่อสาร",
+  "ksa": "S",
+  "domain": "Psychomotor Domain (ทักษะการสื่อสาร)",
+  "full": "ใช้ภาษาในการสื่อสารได้อย่างเหมาะสมและเป็นสากล (CEFR B1+)",
+  "ms": [
+   {
+    "l": "I",
+    "t": 70,
+    "g": 75,
+    "e": 80,
+    "it": "≥ ร้อยละ 55",
+    "ig": "≥ ร้อยละ 65",
+    "content": "ทักษะภาษาไทยเชิงวิชาการ และภาษาอังกฤษพื้นฐาน การฟัง พูด อ่าน เขียนเพื่อการสื่อสาร GE 101 ภาษาไทยเชิงวิชาการ (50%) + GE 102 ภาษาอังกฤษเพื่อการสื่อสาร (50%)",
+    "method": "ประเมินการใช้ภาษาเชิงวิชาการ ชั้นปีที่ 1",
+    "tier": "Tier 1: ติวเตอร์ภาษา Tier 2: กิจกรรม English camp"
+   },
+   {
+    "l": "R",
+    "t": 70,
+    "g": 75,
+    "e": 80,
+    "it": "≥ ร้อยละ 60",
+    "ig": "≥ ร้อยละ 70",
+    "content": "ภาษาอังกฤษเชิงวิชาการและวิชาชีพพยาบาล การอ่านตำราและเอกสารวิชาการภาษาอังกฤษ GE 103 ภาษาอังกฤษเชิงวิชาการ (50%) + GE 104 ภาษาอังกฤษเพื่อการอ่านและเขียน (50%)",
+    "method": "ประเมินการใช้ภาษาอังกฤษเชิงวิชาการ",
+    "tier": "Tier 1: English conversation club Tier 2: Online English learning platform"
+   },
+   {
+    "l": "R",
+    "t": 70,
+    "g": 75,
+    "e": 80,
+    "it": "≥ ร้อยละ 65",
+    "ig": "≥ ร้อยละ 70",
+    "content": "ภาษาอังกฤษในบริบทวิชาชีพ การสื่อสารกับผู้รับบริการและทีมสุขภาพ การพยาบาลสุขภาพจิตฯ (40%) อ่าน-เขียน + ปฏิบัติการพยาบาลสุขภาพชุมชน (60%) ฟัง-พูด",
+    "method": "ประเมินการใช้ภาษาในบริบทวิชาชีพ ชั้นปีที่ 3",
+    "tier": "Tier 1: Intensive English tutoring Tier 2: Clinical English practice"
+   },
+   {
+    "l": "M",
+    "t": 100,
+    "g": 80,
+    "e": 5,
+    "it": "≥ ร้อยละ 65 + CEFR B1",
+    "ig": "≥ ร้อยละ 70 + CEFR B1+",
+    "content": "ภาษาอังกฤษระดับก้าวหน้า การสื่อสารระดับสากล ทักษะภาษาครบ 4 ด้าน ระดับ CEFR B1+ GE 105 ภาษาอังกฤษก้าวหน้า (40%) + ปฏิบัติการบริหารฯ (30%) + สอบ CEFR B1+ (30%)",
+    "method": "ประเมินการใช้ภาษา ชั้นปีที่ 4 + สอบ CEFR",
+    "tier": "Tier 1 (ไม่ผ่าน B1): ลงทะเบียนซ้ำ + ติวเตอร์ Tier 2 (B1 แต่ต่ำกว่า B1+): Online CEFR prep",
+    "sp": true
+   }
+  ],
+  "prog": {
+   "t": "≥ ร้อยละ 100 ผ่าน CEFR B1",
+   "g": "≥ ร้อยละ 80 ผ่าน CEFR B1+",
+   "e": "≥ ร้อยละ 5 ผ่าน CEFR B2+"
+  },
+  "direct": "1. สอบภาษาอังกฤษ CEFR B1+ (ก่อนสำเร็จการศึกษา) 2. สอบรวบยอดภาษาอังกฤษ (PBRI Test) ตลอด 4 ปี",
+  "directTool": "ข้อสอบ CEFR B1 (สบช.) / PBRI English Test + แบบประเมินการใช้ภาษาเชิงวิชาชีพ",
+  "directTime": "สิ้นสุดชั้นปีที่ 4 (ก่อนสำเร็จการศึกษา)",
+  "directResp": "งานทะเบียน / งานวิชาการฯ",
+  "directIndT": "คะแนน CEFR ≥ B1 (≥ 41 คะแนน)",
+  "directIndG": "คะแนน CEFR ≥ B1+ (≥ 50 คะแนน)",
+  "directRemedy": "• ติวเตอร์ภาษาอังกฤษรายบุคคลสำหรับผู้ไม่ผ่าน • English Camp + ห้องสนทนาภาษาอังกฤษ",
+  "indirect": "Self-assessment Likert 5 ระดับ",
+  "indirectRemedy": "• รายงาน CEFR Dashboard รายบุคคล"
+ },
+ {
+  "id": "PLO8",
+  "name": "เทคโนโลยีดิจิทัล",
+  "ksa": "S",
+  "domain": "Psychomotor Domain (ทักษะเทคโนโลยีดิจิทัล)",
+  "full": "ใช้สื่อสารสนเทศและเทคโนโลยีดิจิทัลที่เหมาะสมในการปฏิบัติการพยาบาล การจัดการข้อมูลสุขภาพ และการสื่อสารวิชาชีพได้อย่างมีประสิทธิภาพ",
+  "ms": [
+   {
+    "l": "I",
+    "t": 70,
+    "g": 75,
+    "e": 80,
+    "it": "≥ ร้อยละ 55",
+    "ig": "≥ ร้อยละ 65",
+    "content": "ทักษะดิจิทัลพื้นฐาน การใช้เทคโนโลยีสารสนเทศ การรู้เท่าทันสื่อ ความปลอดภัยในโลกดิจิทัล GE 302 การรู้ดิจิทัล (100%) [รายวิชาใหม่ที่เพิ่มเติมตามข้อเสนอแนะ AUN-QA]",
+    "method": "ประเมินทักษะดิจิทัลเบื้องต้น ชั้นปีที่ 1",
+    "tier": "Tier 1: e-Learning เสริมทักษะดิจิทัลพื้นฐาน"
+   },
+   {
+    "l": "R",
+    "t": 70,
+    "g": 75,
+    "e": 80,
+    "it": "≥ ร้อยละ 60",
+    "ig": "≥ ร้อยละ 70",
+    "content": "การใช้ระบบข้อมูลสุขภาพ (HIS) เบื้องต้น การสืบค้นฐานข้อมูลทางการพยาบาล ปฏิบัติการพยาบาลผู้ใหญ่ฯ 1 (50%) + ปฏิบัติการพยาบาลเด็กฯ 1 (50%) [เพิ่มการประเมินทักษะดิจิทัล]",
+    "method": "ประเมินการใช้เทคโนโลยีในการปฏิบัติการพยาบาล",
+    "tier": "Tier 1: Workshop การใช้ฐานข้อมูลการพยาบาล"
+   },
+   {
+    "l": "R",
+    "t": 75,
+    "g": 80,
+    "e": 85,
+    "it": "≥ ร้อยละ 65",
+    "ig": "≥ ร้อยละ 75",
+    "content": "การใช้เทคโนโลยีในการวิจัยและนวัตกรรม การจัดการข้อมูลสุขภาพขั้นสูง วิจัยและนวัตกรรมทางการพยาบาล (50%) + ปฏิบัติการพยาบาลเด็กฯ 2 (25%) + ปฏิบัติการพยาบาลสุขภาพจิต (25%)",
+    "method": "ประเมินการใช้เทคโนโลยีในวิจัย/นวัตกรรม",
+    "tier": "Tier 1: Workshop การใช้โปรแกรมวิเคราะห์ข้อมูล"
+   },
+   {
+    "l": "M",
+    "t": 80,
+    "g": 85,
+    "e": 90,
+    "it": "≥ ร้อยละ 65",
+    "ig": "≥ ร้อยละ 75",
+    "content": "การใช้เทคโนโลยีดิจิทัลในการบริหารจัดการสุขภาพ ระดับหน่วยงาน ระดับสมรรถนะสูง ปฏิบัติการบริหารและจัดการคุณภาพฯ (60%) + ปฏิบัติมารดาทารก 2 (20%) + ปฏิบัติชุมชน+บริหาร (20%)",
+    "method": "ประเมินการใช้สื่อสารสนเทศฯ PLO Comprehensive",
+    "tier": "Tier 1: Digital skills bootcamp Tier 2: Advanced HIS training"
+   }
+  ],
+  "prog": {
+   "t": "≥ ร้อยละ 80",
+   "g": "≥ ร้อยละ 85",
+   "e": "≥ ร้อยละ 90"
+  },
+  "direct": "ประเมินการใช้สื่อสารสนเทศและเทคโนโลยีดิจิทัล ในรายวิชาปฏิบัติการบริหารฯ (ชั้นปีที่ 4)",
+  "directTool": "แบบประเมินการใช้สื่อสารสนเทศและเทคโนโลยีดิจิทัล ทางการพยาบาล (Digital Competency Rubric)",
+  "directTime": "สิ้นสุดชั้นปีที่ 4",
+  "directResp": "อาจารย์นิเทศก์ภาคปฏิบัติ",
+  "directIndT": "≥ ร้อยละ 65",
+  "directIndG": "≥ ร้อยละ 75",
+  "directRemedy": "• Workshop Digital Literacy เพิ่มเติม • e-Learning resources สำหรับผู้ต่ำกว่าเกณฑ์",
+  "indirect": "Self-assessment Likert 5 ระดับ",
+  "indirectRemedy": "• Radar Plot + รายงานอาจารย์ที่ปรึกษา"
+ },
+ {
+  "id": "PLO9",
+  "name": "ทักษะชีวิต-พอเพียง",
+  "ksa": "A",
+  "domain": "Affective Domain (ด้านจิตพิสัย – ทักษะชีวิต)",
+  "full": "แสดงออกถึงการมีทักษะชีวิต โดยยึดหลักปรัชญาเศรษฐกิจพอเพียง และการดูแลสุขภาวะตนเองอย่างต่อเนื่อง",
+  "ms": [
+   {
+    "l": "I",
+    "t": 70,
+    "g": 75,
+    "e": 80,
+    "it": "≥ ร้อยละ 60",
+    "ig": "≥ ร้อยละ 70",
+    "content": "ทักษะชีวิต การปรับตัว การดูแลสุขภาวะตนเอง หลักปรัชญาเศรษฐกิจพอเพียงเบื้องต้น GE 201 เราคือ สบช. (50%) + จิตวิทยาพัฒนาการและกระบวนการคิด (50%)",
+    "method": "ประเมินการนำปรัชญาพอเพียงไปใช้ ชั้นปีที่ 1",
+    "tier": "Tier 1: กิจกรรมส่งเสริมสุขภาวะ"
+   },
+   {
+    "l": "R",
+    "t": 75,
+    "g": 80,
+    "e": 85,
+    "it": "≥ ร้อยละ 65",
+    "ig": "≥ ร้อยละ 75",
+    "content": "การนำหลักพอเพียงสู่การดูแลผู้รับบริการ ทักษะการปรับตัวในสถานการณ์จริง ปฏิบัติการพยาบาลขั้นพื้นฐาน (100%)",
+    "method": "ประเมินการนำปรัชญาพอเพียงไปใช้ในการปฏิบัติ ชั้นปีที่ 2",
+    "tier": "Tier 1: Reflection journal + กิจกรรมจิตอาสา"
+   },
+   {
+    "l": "R",
+    "t": 75,
+    "g": 80,
+    "e": 85,
+    "it": "≥ ร้อยละ 65",
+    "ig": "≥ ร้อยละ 75",
+    "content": "การนำหลักพอเพียงสู่การดูแลสุขภาพชุมชน ทักษะจิตใจและการดูแลตนเอง ปฏิบัติการพยาบาลสุขภาพชุมชน (50%) + ปฏิบัติการพยาบาลสุขภาพจิต (50%)",
+    "method": "ประเมินการนำปรัชญาพอเพียงไปใช้ ชั้นปีที่ 3",
+    "tier": "Tier 1: กิจกรรมสุขภาวะชุมชนภาคสนาม"
+   },
+   {
+    "l": "M",
+    "t": 80,
+    "g": 85,
+    "e": 90,
+    "it": "≥ ร้อยละ 65",
+    "ig": "≥ ร้อยละ 75",
+    "content": "ทักษะชีวิตระดับสูง การพึ่งตนเองทางวิชาชีพ การนำหลักพอเพียงสู่การพัฒนาระบบสุขภาพ ปฏิบัติการพยาบาลชุมชน+บริหาร (50%) + ปฏิบัติการบริหารและจัดการคุณภาพฯ (50%)",
+    "method": "ประเมินทักษะชีวิต PLO Comprehensive",
+    "tier": "Tier 1: ปรึกษาอาจารย์ที่ปรึกษาด้านสุขภาวะ Tier 2: Self-care program"
+   }
+  ],
+  "prog": {
+   "t": "≥ ร้อยละ 80",
+   "g": "≥ ร้อยละ 85",
+   "e": "≥ ร้อยละ 90"
+  },
+  "direct": "ประเมินการนำปรัชญาเศรษฐกิจพอเพียงไปใช้ ในรายวิชาปฏิบัติการพยาบาลสุขภาพจิตฯ + ชุมชน",
+  "directTool": "แบบประเมินทักษะชีวิต + แบบประเมินการนำปรัชญาเศรษฐกิจพอเพียงไปใช้",
+  "directTime": "สิ้นสุดชั้นปีที่ 4",
+  "directResp": "อาจารย์นิเทศก์ภาคปฏิบัติ",
+  "directIndT": "≥ ร้อยละ 65",
+  "directIndG": "≥ ร้อยละ 75",
+  "directRemedy": "• กิจกรรมส่งเสริมสุขภาวะและเศรษฐกิจพอเพียง • Reflective portfolio ทักษะชีวิต",
+  "indirect": "Self-assessment Likert 5 ระดับ",
+  "indirectRemedy": "• Radar Plot + รายงานอาจารย์ที่ปรึกษา"
+ },
+ {
+  "id": "PLO10",
+  "name": "ผู้ประกอบการสุขภาพ",
+  "ksa": "K+S",
+  "domain": "Cognitive & Psychomotor Domain",
+  "full": "ประยุกต์แนวคิดการเป็นผู้ประกอบการด้านสุขภาพในการปฏิบัติงาน เพื่อพัฒนาและสร้างนวัตกรรมบริการสุขภาพในชุมชน",
+  "ms": [
+   {
+    "l": "I",
+    "t": 65,
+    "g": 70,
+    "e": 75,
+    "it": "≥ ร้อยละ 55",
+    "ig": "≥ ร้อยละ 65",
+    "content": "แนวคิดผู้ประกอบการ ความคิดสร้างสรรค์ นวัตกรรมเชิงสังคม GE 301 ผู้ประกอบการในยุคดิจิทัล (100%)",
+    "method": "ประเมินแนวคิดผู้ประกอบการ ชั้นปีที่ 1",
+    "tier": "Tier 1: กิจกรรมส่งเสริมความคิดสร้างสรรค์"
+   },
+   {
+    "l": "R",
+    "t": 65,
+    "g": 70,
+    "e": 75,
+    "it": "≥ ร้อยละ 60",
+    "ig": "≥ ร้อยละ 70",
+    "content": "การประยุกต์แนวคิดนวัตกรรมในการดูแลผู้ป่วย การพัฒนาแนวทางปฏิบัติใหม่ การพยาบาลผู้ใหญ่ฯ 1 (50%) + การพยาบาลเด็กฯ (50%) [เพิ่มการประเมินแนวคิดผู้ประกอบการ]",
+    "method": "ประเมินแนวคิดผู้ประกอบการ ชั้นปีที่ 2",
+    "tier": "Tier 1: Design Thinking workshop เบื้องต้น"
+   },
+   {
+    "l": "R",
+    "t": 70,
+    "g": 75,
+    "e": 80,
+    "it": "≥ ร้อยละ 60",
+    "ig": "≥ ร้อยละ 70",
+    "content": "การพัฒนานวัตกรรมสุขภาพชุมชน การวางแผนโครงการสุขภาพ ปฏิบัติการพยาบาลสุขภาพชุมชน (50%) + ปฏิบัติการพยาบาลชุมชน (50%)",
+    "method": "ประเมินโครงการ/แผนนวัตกรรมสุขภาพ ชั้นปีที่ 3",
+    "tier": "Tier 1: Community Health Innovation workshop"
+   },
+   {
+    "l": "M",
+    "t": 80,
+    "g": 85,
+    "e": 90,
+    "it": "≥ ร้อยละ 65",
+    "ig": "≥ ร้อยละ 75",
+    "content": "การพัฒนาโครงการ/นวัตกรรมบริการสุขภาพ ระดับหน่วยงาน Business Model Canvas สุขภาพ ปฏิบัติการพยาบาลชุมชน+บริหาร (50%) + ปฏิบัติการบริหารและจัดการคุณภาพฯ (50%)",
+    "method": "ประเมินโครงการ/นวัตกรรม PLO Comprehensive + Startup Health Pitch",
+    "tier": "Tier 1: Innovation mentoring Tier 2: Incubator program เสริม"
+   }
+  ],
+  "prog": {
+   "t": "≥ ร้อยละ 80",
+   "g": "≥ ร้อยละ 85",
+   "e": "≥ ร้อยละ 90"
+  },
+  "direct": "ประเมินโครงการ/แผนการพัฒนานวัตกรรม บริการสุขภาพในรายวิชาปฏิบัติการพยาบาลชุมชน+บริหาร",
+  "directTool": "แบบวัดแนวคิดการเป็นผู้ประกอบการด้านสุขภาพ + แบบประเมินโครงการ/นวัตกรรมบริการสุขภาพ",
+  "directTime": "สิ้นสุดชั้นปีที่ 4",
+  "directResp": "อาจารย์ผู้รับผิดชอบรายวิชา",
+  "directIndT": "≥ ร้อยละ 65",
+  "directIndG": "≥ ร้อยละ 75",
+  "directRemedy": "• Workshop Design Thinking + Business Model Canvas • Startup Pitch coaching สำหรับผู้มีศักยภาพสูง",
+  "indirect": "Self-assessment Likert 5 ระดับ",
+  "indirectRemedy": "• Radar Plot + รายงานอาจารย์ที่ปรึกษา"
+ }
+];
+const TIERS=[
+ {n:'Tier 1',e:'🔴',name:'เร่งด่วน',col:'var(--tier1)',cond:'ไม่ผ่านเกณฑ์ขั้นต่ำ (Threshold) ใน YLO หรือมีสัญญาณเสี่ยงต่อการออกกลางคัน',
+  m:['พบอาจารย์ที่ปรึกษาทันที','จัดทำแผนพัฒนาเฉพาะบุคคล (IDP)','ติวเสริม / ฝึกปฏิบัติเพิ่มเติม','สอบซ้ำ (Remediation Assessment)','รายงานผู้บริหารชั้นปีทุก 2 สัปดาห์'],
+  who:'อาจารย์ที่ปรึกษา + ผู้บริหารชั้นปี + อาจารย์ผู้สอน',time:'ภายใน 2 สัปดาห์หลังประกาศผล',exp:'ผ่านเกณฑ์ขั้นต่ำภายใน 1 ภาคเรียน'},
+ {n:'Tier 2',e:'🟡',name:'พัฒนา',col:'var(--tier2)',cond:'ผ่านขั้นต่ำแต่ต่ำกว่าระดับเป้าหมาย (Threshold ≤ คะแนน < Target)',
+  m:['แนะนำแหล่งเรียนรู้เพิ่มเติม','จัด Workshop / กิจกรรมเสริม','Peer-assisted learning','ติดตามความก้าวหน้าทุกเดือน','บันทึกใน Learning Portfolio'],
+  who:'อาจารย์ที่ปรึกษา + อาจารย์ผู้สอน',time:'ตลอดภาคการศึกษา',exp:'บรรลุระดับเป้าหมายภายใน 1 ปีการศึกษา'},
+ {n:'Tier 3',e:'🟢',name:'ส่งเสริม',col:'var(--tier3)',cond:'ผ่านระดับเป้าหมายและมีศักยภาพสูง (คะแนน ≥ Target)',
+  m:['โครงการพัฒนาศักยภาพพิเศษ','การนำเสนอผลงาน / ประกวด','แลกเปลี่ยนกับสถาบันอื่น / ต่างประเทศ','Role model สำหรับรุ่นน้อง','บันทึกเป็น Best Practice'],
+  who:'คกก.บริหารหลักสูตร + ผู้เชี่ยวชาญ',time:'ตลอดปีการศึกษา',exp:'บรรลุระดับท้าทาย (Excellence)'},
+];
+
+const CYCLE=[
+ {w:'สัปดาห์ที่ 3–4 (ต้นภาค)',t:'รอบที่ 1 — ระบุนักศึกษาเสี่ยง',act:'ตรวจสอบ YLO ปีก่อน · ระบุนักศึกษาเสี่ยง · วางแผนป้องกัน',who:'คกก.บริหารหลักสูตร + ผู้บริหารชั้นปี',mech:'ประชุมคณะกรรมการครั้งที่ 1',out:'บัญชีรายชื่อนักศึกษาเสี่ยง'},
+ {w:'สัปดาห์ที่ 8–9 (กลางภาค)',t:'รอบที่ 2 — ทบทวนกลางภาค',act:'ตรวจสอบผล Mid-term · ปรับแผน Tier 1/2 · บันทึกความก้าวหน้า',who:'อาจารย์ที่ปรึกษา + อาจารย์ผู้สอน',mech:'Mid-term review',out:'รายงานความก้าวหน้ารายบุคคล'},
+ {w:'สัปดาห์ที่ 15–16 (ปลายภาค)',t:'รอบที่ 3 — ประเมิน YLO',act:'ประเมิน YLO ประจำชั้นปี · สรุปและรายงาน · วางแผนปีถัดไป',who:'คกก.บริหารหลักสูตร',mech:'ประชุมคณะกรรมการครั้งที่ 2',out:'รายงาน YLO Achievement + แผนพัฒนา'},
+ {w:'มิถุนายน–กรกฎาคม (สิ้นปีการศึกษา)',t:'รอบที่ 4 — CQI ประจำปี',act:'วิเคราะห์ผล PLO รายรุ่น · Radar Plot รายบุคคล · CQI ปรับปรุงแผน',who:'คณะกรรมการพัฒนาหลักสูตร',mech:'ประชุมทบทวนประจำปี',out:'รายงาน PLO Achievement + แผน CQI'},
+];
+
+/* ===== RENDER LOGIC ===== */
+const DOMAIN={K:{c:'var(--k)',n:'Cognitive · พุทธิพิสัย'},S:{c:'var(--s)',n:'Psychomotor · ทักษะพิสัย'},A:{c:'var(--a)',n:'Affective · จิตพิสัย'}};
+function ksaColor(k){if(k.includes('K')&&k.includes('S'))return'var(--primary)';if(k==='K')return'var(--k)';if(k==='S')return'var(--s)';if(k==='A')return'var(--a)';if(k==='S+A')return'#7c3aed';return'var(--primary)';}
+const $=s=>document.querySelector(s);
+const YR=['ปีที่ 1','ปีที่ 2','ปีที่ 3','ปีที่ 4'];
+const LVLNAME={I:'Introduced',R:'Reinforced',M:'Mastery'};
+function lvlColor(l){return l==='I'?'#2563eb':l==='R'?'#0891b2':l==='M'?'#1e3a8a':'#b6c0c4';}
+function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+// split tier text into Tier1 / Tier2 parts
+function parseTier(t){
+  if(!t)return[];
+  const parts=[];
+  const re=/(Tier\s*[12][^]*?)(?=Tier\s*[12]|$)/g; let m;
+  while((m=re.exec(t))!==null){parts.push(m[1].trim());}
+  return parts.length?parts:[t];
+}
+
+// PLO cards
+function renderGrid(){
+  $('#ploGrid').innerHTML=PLOS.map(p=>{
+    const levels=p.ms.map((m,i)=>`<span class="lev-${m.l}"><b class="lev ${m.l}">${m.l==='na'?'–':m.l}</b>${['ป1','ป2','ป3','ป4'][i]}</span>`).join('');
+    return `
+    <div class="plo-card" style="--accent:${ksaColor(p.ksa)}" onclick="openDetail('${p.id}')">
+      <div class="plo-head">
+        <span class="plo-id">${p.id}</span>
+        <span class="ksa" style="background:${ksaColor(p.ksa)}">${p.ksa}</span>
+      </div>
+      <div class="plo-name">${esc(p.name)}</div>
+      <div class="plo-desc">${esc(p.full)}</div>
+      <div class="plo-levels">${levels}</div>
+      <div class="open-hint">คลิกเพื่อดูรายละเอียด →</div>
+    </div>`;}).join('');
+}
+
+// Domain bars
+function renderDom(){
+  const buckets={K:0,S:0,A:0};
+  PLOS.forEach(p=>{p.ksa.split('+').forEach(k=>buckets[k]++)});
+  const max=Math.max(...Object.values(buckets));
+  $('#domWrap').innerHTML=Object.entries(buckets).map(([k,v])=>`
+    <div class="dom-row">
+      <div class="dom-lbl">${DOMAIN[k].n}</div>
+      <div class="bar"><i style="width:0;background:${DOMAIN[k].c}" data-w="${v/max*100}"></i><span>${v} PLO</span></div>
+    </div>`).join('');
+  setTimeout(()=>document.querySelectorAll('#domWrap .bar i').forEach(b=>b.style.width=b.dataset.w+'%'),100);
+}
+
+// Heatmap with full 3-level YLO + level label
+function renderHeat(){
+  const yhdr=[['ปีที่ 1','I'],['ปีที่ 2','R'],['ปีที่ 3','R'],['ปีที่ 4','M']];
+  let html=`
+    <tr>
+      <th class="rowh" rowspan="2">PLO / ผลลัพธ์</th>
+      <th class="grp grp-ylo" colspan="4">YLOs · เกณฑ์กลุ่มรายชั้นปี (①②③)</th>
+      <th class="grp grp-plo" colspan="8">PLOs · ระดับหลักสูตร (PLO-Level)</th>
+    </tr>
+    <tr>
+      ${yhdr.map(h=>`<th>${h[0]}<small>เกณฑ์กลุ่ม ①②③</small></th>`).join('')}
+      <th>วิธีวัด<small>PLO-Level</small></th>
+      <th>Direct Assessment<small>(PLO-Level)</small></th>
+      <th>Indirect<small>Assessment</small></th>
+      <th>① ขั้นต่ำ<small>Threshold</small></th>
+      <th>② เป้าหมาย<small>Target</small></th>
+      <th>③ ท้าทาย<small>Excellence</small></th>
+      <th>Domain</th><th>KSA</th>
+    </tr>`;
+  PLOS.forEach(p=>{
+    html+=`<tr><td class="ploname" onclick="openDetail('${p.id}')"><b>${p.id}</b><br>${esc(p.name)}</td>`;
+    p.ms.forEach(m=>{
+      if(m.l==='na'){html+=`<td><div class="na-box">– ไม่มี</div></td>`;return;}
+      const tip=m.sp?' title="① CEFR B1 · ② CEFR B1+ · ③ CEFR B2+"':'';
+      html+=`<td${tip}><div class="cell">
+        <div class="ylo-lvl" style="color:${lvlColor(m.l)};background:#f0f4f8">${m.l} · ${LVLNAME[m.l]||''}</div>
+        <div class="crit-row r-t"><span>①</span><b>${m.t}%</b></div>
+        <div class="crit-row r-g"><span>②</span><b>${m.g}%</b></div>
+        <div class="crit-row r-e"><span>③</span><b>${m.e}%</b></div>
+      </div></td>`;
+    });
+    html+=`<td><div class="txtcell strong">Direct +<br>Indirect</div></td>`;
+    html+=`<td><div class="txtcell">${esc(p.direct)}</div></td>`;
+    html+=`<td><div class="txtcell">${esc(p.indirect)}</div></td>`;
+    html+=`<td><div class="pbox t">${esc(p.prog.t)}</div></td>`;
+    html+=`<td><div class="pbox g">${esc(p.prog.g)}</div></td>`;
+    html+=`<td><div class="pbox e">${esc(p.prog.e)}</div></td>`;
+    html+=`<td><div class="txtcell dom">${esc(p.domain)}</div></td>`;
+    html+=`<td><span class="ksa-cell" style="background:${ksaColor(p.ksa)}">${p.ksa}</span></td></tr>`;
+  });
+  $('#heatmap').innerHTML=html;
+}
+
+// Detail drill-down
+function openDetail(id){
+  const p=PLOS.find(x=>x.id===id);const ac=ksaColor(p.ksa);
+  // Milestone steps (clickable, show all 3 levels)
+  const msHtml=p.ms.map((m,i)=>{
+    if(m.l==='na')return`<div class="ms-step na"><div class="yr">${YR[i]}</div><div class="lev na">–</div><div style="font-size:11px;color:#b6c0c4;margin-top:4px">ไม่มีการประเมิน</div></div>`;
+    return`<div class="ms-step" onclick="showYlo('${id}',${i})">
+      <div class="yr">${YR[i]}</div>
+      <div class="lev ${m.l}">${m.l}</div>
+      <div style="font-size:10px;color:var(--muted)">${LVLNAME[m.l]||''}</div>
+      <div class="ms-3">
+        <div class="mrow r-t"><span>①</span><b>${m.t}${m.sp?'%':'%'}</b></div>
+        <div class="mrow r-g"><span>②</span><b>${m.g}%</b></div>
+        <div class="mrow r-e"><span>③</span><b>${m.e}%</b></div>
+      </div>
+      <div class="ms-tap">▾ คลิกดูสาระ/รายวิชา/Tier</div>
+    </div>`;
+  }).join('');
+
+  $('#detailBody').innerHTML=`
+    <div class="detail-hd" style="--accent:${ac}">
+      <div class="top-line"><h3>${p.id}</h3>
+        <span class="ksa" style="background:${ac};font-size:13px;padding:5px 12px">${p.ksa}</span></div>
+      <div class="full">${esc(p.full)}</div>
+      <div class="meta">
+        <span class="pill"><b>Domain:</b> ${esc(p.domain)}</span>
+        <span class="pill"><b>Milestone:</b> ${p.ms.map(m=>m.l==='na'?'–':m.l).join(' → ')}</span>
+      </div>
+    </div>
+
+    <div class="panels">
+      <div class="panel">
+        <h4>📈 Milestone รายชั้นปี (YLOs) <span class="tag" style="background:var(--threshold)">เกณฑ์กลุ่ม ①②③</span></h4>
+        <div class="ms-track">${msHtml}</div>
+        <div id="yloDetail-${id}" class="ylo-detail"></div>
+      </div>
+      <div class="panel">
+        <h4>🎯 เกณฑ์การบรรลุ PLO ระดับหลักสูตร 3 ระดับ</h4>
+        <div class="lvl"><div class="badge b-t">①</div><div class="txt"><b>ขั้นต่ำ · Threshold</b>${esc(p.prog.t)}</div></div>
+        <div class="lvl"><div class="badge b-g">②</div><div class="txt"><b>เป้าหมาย · Target</b>${esc(p.prog.g)}</div></div>
+        <div class="lvl"><div class="badge b-e">③</div><div class="txt"><b>ท้าทาย · Excellence</b>${esc(p.prog.e)}</div></div>
+      </div>
+    </div>
+
+    <div class="panels">
+      <div class="panel">
+        <h4>🔬 การประเมินโดยตรง ระดับหลักสูตร <span class="tag" style="background:var(--analytic)">Direct</span></h4>
+        <div class="assess-txt">${esc(p.direct)}</div>
+        <div class="assess-grid">
+          <div class="ag"><b>เครื่องมือ</b>${esc(p.directTool)||'—'}</div>
+          <div class="ag"><b>ช่วงเวลา</b>${esc(p.directTime)||'—'}</div>
+          <div class="ag"><b>ผู้รับผิดชอบ</b>${esc(p.directResp)||'—'}</div>
+          <div class="ag"><b>แนวทางเมื่อไม่บรรลุ</b>${esc(p.directRemedy)||'—'}</div>
+        </div>
+        <div class="indiv-crit">
+          <div class="ic2"><b>เกณฑ์รายบุคคล ① ขั้นต่ำ</b>${esc(p.directIndT)||'—'}</div>
+          <div class="ic2"><b>เกณฑ์รายบุคคล ② เป้าหมาย</b>${esc(p.directIndG)||'—'}</div>
+        </div>
+      </div>
+      <div class="panel">
+        <h4>📋 การประเมินทางอ้อม <span class="tag" style="background:var(--analytic-2)">Indirect</span></h4>
+        <div class="assess-txt">${esc(p.indirect)}</div>
+        ${p.indirectRemedy?`<div class="assess-grid"><div class="ag" style="grid-column:1/-1"><b>การใช้ผล</b>${esc(p.indirectRemedy)}</div></div>`:''}
+      </div>
+    </div>
+
+    <div class="scorer">
+      <label>🧮 โหมดสาธิต: ลองกรอก "ร้อยละนักศึกษาที่ผ่านเกณฑ์ขั้นต่ำ" ของ ${p.id} เพื่อดูการประเมินผลและแผนช่วยเหลือ (Tier) แบบเชื่อมโยงอัตโนมัติ</label>
+      <div class="row">
+        <input type="range" min="0" max="100" value="82" id="sc" oninput="scoreEval('${p.id}')">
+        <div class="out" id="scOut">82%</div>
+        <div class="verdict" id="scV"></div>
+      </div>
+      <div id="scTier" style="font-size:13px;color:var(--muted);margin-top:8px"></div>
+    </div>`;
+  scoreEval(id);
+  switchView('detail');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// Show YLO year detail (content / course / individual criteria / tier)
+let openYlo={};
+function showYlo(id,i){
+  const p=PLOS.find(x=>x.id===id);const m=p.ms[i];
+  const box=$('#yloDetail-'+id);
+  if(openYlo[id]===i){box.classList.remove('show');openYlo[id]=null;return;}
+  openYlo[id]=i;
+  const tiers=parseTier(m.tier);
+  const tierHtml=tiers.map(t=>`<div class="tier-note">${esc(t)}</div>`).join('');
+  box.innerHTML=`
+    <h5><span class="lvbadge" style="background:${lvlColor(m.l)}">${m.l} · ${LVLNAME[m.l]||''}</span> ${YR[i]}</h5>
+    <div class="ent"><b>สาระสำคัญ / ผลงานที่ประเมิน</b>${esc(m.content)||'—'}</div>
+    <div class="ent"><b>วิธีการประเมิน</b>${esc(m.method)||'—'}</div>
+    <div class="ylo-crit">
+      <span class="cc r-t">① กลุ่ม ${m.t}${m.sp?'% (CEFR B1)':'%'}</span>
+      <span class="cc r-g">② กลุ่ม ${m.g}${m.sp?'% (B1+)':'%'}</span>
+      <span class="cc r-e">③ กลุ่ม ${m.e}${m.sp?'% (B2+)':'%'}</span>
+    </div>
+    <div class="indiv-crit" style="margin-top:8px">
+      <div class="ic2"><b>เกณฑ์รายบุคคล ① ขั้นต่ำ</b>${esc(m.it)||'—'}</div>
+      <div class="ic2"><b>เกณฑ์รายบุคคล ② เป้าหมาย</b>${esc(m.ig)||'—'}</div>
+    </div>
+    <div style="font-size:10.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-top:12px">แผนช่วยเหลือเมื่อไม่บรรลุ (Tier) — เฉพาะชั้นปีนี้</div>
+    ${tierHtml||'<div class="tier-note">—</div>'}`;
+  box.classList.add('show');
+}
+
+function pct(s){const m=String(s).match(/(\d+)/);return m?+m[1]:0;}
+function scoreEval(id){
+  const p=PLOS.find(x=>x.id===id);
+  const v=+$('#sc').value;$('#scOut').textContent=v+'%';
+  const T=pct(p.prog.t),G=pct(p.prog.g),E=pct(p.prog.e);
+  let label,bg,fg,bd='none',tier;
+  if(v>=E && id!=='PLO7'){label='③ บรรลุระดับท้าทาย';bg='#ffffff';fg='var(--threshold)';bd='1px solid var(--excellence-bd)';tier='🟢 เข้าเกณฑ์ Tier 3 (ส่งเสริม) — โครงการพัฒนาศักยภาพพิเศษ / Best Practice';}
+  else if(v>=G){label='② บรรลุระดับเป้าหมาย';bg='var(--target)';fg='var(--target-ink)';tier='🟢 ผ่านเป้าหมาย — กลุ่มศักยภาพสูงเข้าเกณฑ์ Tier 3';}
+  else if(v>=T){label='① ผ่านขั้นต่ำ';bg='var(--threshold)';fg='#fff';tier='🟡 ต่ำกว่าเป้าหมาย — เข้าเกณฑ์ Tier 2 (พัฒนา): Workshop + Peer learning';}
+  else{label='✕ ไม่ผ่านเกณฑ์ขั้นต่ำ';bg='var(--tier1)';fg='#fff';tier='🔴 เข้าเกณฑ์ Tier 1 (เร่งด่วน): IDP + ติวเสริม + สอบซ้ำ ภายใน 2 สัปดาห์';}
+  const sv=$('#scV');sv.textContent=label;sv.style.background=bg;sv.style.color=fg;sv.style.border=bd;
+  $('#scTier').innerHTML='<b>แผนช่วยเหลือที่เชื่อมโยง:</b> '+tier;
+}
+
+// Tiers
+function renderTiers(){
+  $('#tierWrap').innerHTML=TIERS.map(t=>`
+    <div class="tier">
+      <div class="th" style="background:${t.col}">
+        <div class="t">${t.e} ${t.n} <span style="font-weight:400;font-size:14px">· ${t.name}</span></div>
+        <div class="c">${esc(t.cond)}</div>
+      </div>
+      <div class="bd">
+        <span class="lab">มาตรการหลัก</span>
+        <ul>${t.m.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+        <span class="lab">ผู้รับผิดชอบ</span><p>${esc(t.who)}</p>
+        <span class="lab">ระยะเวลา</span><p>${esc(t.time)}</p>
+        <span class="lab">ผลที่คาดหวัง</span><p style="color:${t.col};font-weight:600">${esc(t.exp)}</p>
+      </div>
+    </div>`).join('');
+}
+
+// Per-PLO tier criteria table
+function renderTierTable(id){
+  const p=PLOS.find(x=>x.id===id);
+  let rows=p.ms.map((m,i)=>{
+    if(m.l==='na')return `<tr><td class="ploname" style="cursor:default"><b>${YR[i]}</b></td><td colspan="2"><div class="na-box">– ไม่มีการประเมินในชั้นปีนี้</div></td></tr>`;
+    const tiers=parseTier(m.tier);
+    const t1=tiers.find(x=>/Tier\s*1/.test(x))||'—';
+    const t2=tiers.find(x=>/Tier\s*2/.test(x))||'—';
+    return `<tr>
+      <td class="ploname" style="cursor:default"><b>${YR[i]}</b><br><span style="color:${lvlColor(m.l)};font-weight:600">${m.l} · ${LVLNAME[m.l]||''}</span><br><span style="font-size:11px;color:var(--muted)">①${m.t}% ②${m.g}% ③${m.e}%</span></td>
+      <td><div class="txtcell" style="background:#fef2f2;border-left:3px solid var(--tier1);max-width:320px">${esc(t1)}</div></td>
+      <td><div class="txtcell" style="background:#fffbeb;border-left:3px solid var(--tier2);max-width:320px">${esc(t2)}</div></td>
+    </tr>`;
+  }).join('');
+  $('#tierTable').innerHTML=`<div style="overflow-x:auto"><table class="hm">
+    <tr><th class="rowh">ชั้นปี / Level</th><th>🔴 เกณฑ์ & มาตรการ Tier 1</th><th>🟡 เกณฑ์ & มาตรการ Tier 2</th></tr>
+    ${rows}</table></div>`;
+}
+
+// Cycle
+function renderCycle(){
+  $('#cycleWrap').innerHTML=CYCLE.map(c=>`
+    <div class="tl-item">
+      <div class="when">${esc(c.w)}</div>
+      <h4>${esc(c.t)}</h4>
+      <div style="font-size:13.5px">${esc(c.act)}</div>
+      <div class="tl-grid">
+        <div><b>ผู้รับผิดชอบ:</b> ${esc(c.who)}</div>
+        <div><b>กลไก:</b> ${esc(c.mech)}</div>
+        <div style="grid-column:1/-1"><b>ผลลัพธ์:</b> ${esc(c.out)}</div>
+      </div>
+    </div>`).join('');
+}
+
+function switchView(v){
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('active',s.id===v));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.v===v));
+}
+$('#tabbar').addEventListener('click',e=>{if(e.target.dataset.v)switchView(e.target.dataset.v)});
+$('#backBtn').addEventListener('click',()=>switchView('overview'));
+
+// tier PLO selector
+function initTierSel(){
+  const sel=$('#tierPloSel');
+  sel.innerHTML=PLOS.map(p=>`<option value="${p.id}">${p.id} · ${esc(p.name)}</option>`).join('');
+  sel.addEventListener('change',e=>renderTierTable(e.target.value));
+  renderTierTable(PLOS[0].id);
+}
+
+renderGrid();renderDom();renderHeat();renderTiers();renderCycle();initTierSel();
+
+</script>
+<script>
+/* ===== ACTUAL DATA (485 คน) ===== */
+const ACTUAL={"cohorts":{"1":{"year":1,"run":"รุ่น 48","plos":["PLO1","PLO3","PLO4","PLO6","PLO7","PLO8","PLO9","PLO10"],"students":[{"id":"68109301001","pf":"นางสาว","fn":"กชกร","ln":"เวฬุวนารักษ์","s":{"PLO1":64.2,"PLO3":90.65,"PLO4":82.5,"PLO6":81.76,"PLO7":78.67,"PLO8":88.1,"PLO9":80,"PLO10":89.47}},{"id":"68109301002","pf":"นางสาว","fn":"กชกร","ln":"ศรสูงเนิน","s":{"PLO1":50,"PLO3":92.19,"PLO4":78.33,"PLO6":83.26,"PLO7":74.03,"PLO8":83.69,"PLO9":93.4,"PLO10":84.21}},{"id":"68109301003","pf":"นางสาว","fn":"กชพรรณ","ln":"สรสิทธิ์","s":{"PLO1":76,"PLO3":90.65,"PLO4":82.5,"PLO6":84.71,"PLO7":69.48,"PLO8":86.43,"PLO9":80,"PLO10":89.47}},{"id":"68109301004","pf":"นางสาว","fn":"กนกพร","ln":"แก้วประเสริฐ","s":{"PLO1":58.15,"PLO3":90.65,"PLO4":86.67,"PLO6":81.76,"PLO7":72.14,"PLO8":87.62,"PLO9":80,"PLO10":78.95}},{"id":"68109301005","pf":"นางสาว","fn":"กวินธิดา","ln":"ปิ่นกลาง","s":{"PLO1":63.95,"PLO3":89.88,"PLO4":88.33,"PLO6":85.76,"PLO7":82.58,"PLO8":71.19,"PLO9":80,"PLO10":89.47}},{"id":"68109301006","pf":"นางสาว","fn":"กวินธิดา","ln":"พินยะชิต","s":{"PLO1":50.7,"PLO3":90.65,"PLO4":96.67,"PLO6":88.76,"PLO7":82.58,"PLO8":71.19,"PLO9":86.6,"PLO10":78.95}},{"id":"68109301007","pf":"นางสาว","fn":"กัญญพัชร์","ln":"จานเงิน","s":{"PLO1":50,"PLO3":89.12,"PLO4":92.5,"PLO6":93.21,"PLO7":68.26,"PLO8":86.19,"PLO9":93.4,"PLO10":84.21}},{"id":"68109301008","pf":"นางสาว","fn":"กัญญาภัค","ln":"วุฒิเลิศศักดา","s":{"PLO1":73.25,"PLO3":88.35,"PLO4":86.67,"PLO6":86.16,"PLO7":80.64,"PLO8":67.62,"PLO9":80,"PLO10":78.95}},{"id":"68109301009","pf":"นางสาว","fn":"กิ่งกาญจน์","ln":"สิริรัตนพล","s":{"PLO1":67,"PLO3":88.46,"PLO4":89.17,"PLO6":83.44,"PLO7":88.08,"PLO8":79.52,"PLO9":73.4,"PLO10":100}},{"id":"68109301010","pf":"นางสาว","fn":"เกตุสิรินทร์","ln":"เนตรรักษ์","s":{"PLO1":78.15,"PLO3":95.77,"PLO4":89.17,"PLO6":86.44,"PLO7":92.82,"PLO8":96.19,"PLO9":93.4,"PLO10":94.74}},{"id":"68109301011","pf":"นางสาว","fn":"เกศศิริน","ln":"นามาบ","s":{"PLO1":67,"PLO3":83.46,"PLO4":92.5,"PLO6":90.26,"PLO7":79.27,"PLO8":91.43,"PLO9":93.4,"PLO10":94.74}},{"id":"68109301012","pf":"นาย","fn":"เกียรติศักดิ์","ln":"หวังสุข","s":{"PLO1":77.65,"PLO3":89.88,"PLO4":81.67,"PLO6":85.6,"PLO7":86.86,"PLO8":96.19,"PLO9":86.6,"PLO10":89.47}},{"id":"68109301013","pf":"นางสาว","fn":"จันทร์ธิมา","ln":"แย้มนิล","s":{"PLO1":69.5,"PLO3":82.58,"PLO4":82.5,"PLO6":81.76,"PLO7":67.88,"PLO8":72.98,"PLO9":80,"PLO10":89.47}},{"id":"68109301014","pf":"นางสาว","fn":"จันทรวิมล","ln":"อำภา","s":{"PLO1":67.2,"PLO3":88.35,"PLO4":86.67,"PLO6":83.21,"PLO7":83.81,"PLO8":91.19,"PLO9":80,"PLO10":94.74}},{"id":"68109301015","pf":"นางสาว","fn":"จิณัฐตา","ln":"จันทุมมา","s":{"PLO1":63,"PLO3":84.12,"PLO4":89.17,"PLO6":86.44,"PLO7":72.52,"PLO8":83.81,"PLO9":93.4,"PLO10":89.47}},{"id":"68109301016","pf":"นางสาว","fn":"จิรพัชร์","ln":"พุทธศรี","s":{"PLO1":70.25,"PLO3":85.65,"PLO4":86.67,"PLO6":81.76,"PLO7":86.66,"PLO8":83.81,"PLO9":80,"PLO10":89.47}},{"id":"68109301017","pf":"นางสาว","fn":"จิรัชญา","ln":"บุตรสืบสาย","s":{"PLO1":50,"PLO3":93.85,"PLO4":89.17,"PLO6":86.44,"PLO7":82.8,"PLO8":83.81,"PLO9":86.6,"PLO10":89.47}},{"id":"68109301019","pf":"นางสาว","fn":"จิราภรณ์","ln":"จีบดำ","s":{"PLO1":52.8,"PLO3":80.65,"PLO4":82.5,"PLO6":87.66,"PLO7":69.9,"PLO8":68.81,"PLO9":80,"PLO10":68.42}},{"id":"68109301020","pf":"นางสาว","fn":"จุฑาพร","ln":"หมู่โสภิญ","s":{"PLO1":57.7,"PLO3":86.81,"PLO4":89.17,"PLO6":84.94,"PLO7":77.95,"PLO8":84.29,"PLO9":73.4,"PLO10":89.47}},{"id":"68109301021","pf":"นางสาว","fn":"จุฑามาศ","ln":"ผูกล้อม","s":{"PLO1":78.8,"PLO3":89.12,"PLO4":89.17,"PLO6":89.39,"PLO7":78.75,"PLO8":85.48,"PLO9":93.4,"PLO10":84.21}},{"id":"68109301022","pf":"นางสาว","fn":"เจนจิรา","ln":"ดวงสวัสดิ์","s":{"PLO1":57,"PLO3":87.58,"PLO4":89.17,"PLO6":90.84,"PLO7":81.3,"PLO8":80.71,"PLO9":80,"PLO10":84.21}},{"id":"68109301023","pf":"นางสาว","fn":"ฉัตรชนก","ln":"สายเนตร","s":{"PLO1":73.25,"PLO3":86.81,"PLO4":96.67,"PLO6":85.76,"PLO7":75.95,"PLO8":91.43,"PLO9":80,"PLO10":89.47}},{"id":"68109301024","pf":"นางสาว","fn":"ชนกานต์","ln":"สุขประสงค์","s":{"PLO1":68.6,"PLO3":85.77,"PLO4":88.33,"PLO6":90.26,"PLO7":87.26,"PLO8":90,"PLO9":93.4,"PLO10":84.21}},{"id":"68109301025","pf":"นางสาว","fn":"ชนนิกานต์","ln":"แย้มคล้าย","s":{"PLO1":73.25,"PLO3":89.23,"PLO4":82.5,"PLO6":84.76,"PLO7":68.77,"PLO8":90.48,"PLO9":93.4,"PLO10":89.47}},{"id":"68109301026","pf":"นางสาว","fn":"ชนัญชิดา","ln":"แตงเจริญ","s":{"PLO1":53.25,"PLO3":88.35,"PLO4":89.17,"PLO6":87.89,"PLO7":79.45,"PLO8":77.5,"PLO9":73.4,"PLO10":89.47}},{"id":"68109301027","pf":"นางสาว","fn":"ชลนิชา","ln":"จำเป็น","s":{"PLO1":72.3,"PLO3":92.19,"PLO4":78.33,"PLO6":89.16,"PLO7":67.61,"PLO8":85.12,"PLO9":93.4,"PLO10":68.42}},{"id":"68109301028","pf":"นางสาว","fn":"ชลิญญา","ln":"รอสูงเนิน","s":{"PLO1":63,"PLO3":89.12,"PLO4":82.5,"PLO6":87.66,"PLO7":67.46,"PLO8":72.98,"PLO9":80,"PLO10":78.95}},{"id":"68109301029","pf":"นางสาว","fn":"ชลิตา","ln":"สนธิพงษ์","s":{"PLO1":56.05,"PLO3":92.19,"PLO4":89.17,"PLO6":86.44,"PLO7":70.28,"PLO8":82.74,"PLO9":86.6,"PLO10":84.21}},{"id":"68109301030","pf":"นางสาว","fn":"ชาลิสา","ln":"บัวบาน","s":{"PLO1":50,"PLO3":89.12,"PLO4":85.83,"PLO6":85.6,"PLO7":68.61,"PLO8":86.67,"PLO9":86.6,"PLO10":84.21}},{"id":"68109301031","pf":"นางสาว","fn":"ญาณิณดา","ln":"เจริญผล","s":{"PLO1":75.35,"PLO3":87.31,"PLO4":85.83,"PLO6":85.6,"PLO7":90.22,"PLO8":87.62,"PLO9":93.4,"PLO10":89.47}},{"id":"68109301032","pf":"นางสาว","fn":"ญาดาวดี","ln":"ดีฉาย","s":{"PLO1":50,"PLO3":87.31,"PLO4":96.67,"PLO6":90.26,"PLO7":78.4,"PLO8":86.07,"PLO9":93.4,"PLO10":78.95}},{"id":"68109301033","pf":"นางสาว","fn":"ฐิตารีย์","ln":"ศรีธนราช","s":{"PLO1":51.4,"PLO3":82.19,"PLO4":92.5,"PLO6":88.76,"PLO7":87.22,"PLO8":95.71,"PLO9":93.4,"PLO10":78.95}},{"id":"68109301034","pf":"นางสาว","fn":"ฐิติยา","ln":"วุฒิสาร","s":{"PLO1":66.25,"PLO3":84.12,"PLO4":89.17,"PLO6":84.94,"PLO7":73.78,"PLO8":86.67,"PLO9":93.4,"PLO10":73.68}},{"id":"68109301035","pf":"นางสาว","fn":"ณหทัย","ln":"ทองเจริญภูมิ","s":{"PLO1":86,"PLO3":92.19,"PLO4":89.17,"PLO6":86.44,"PLO7":87.33,"PLO8":85.71,"PLO9":93.4,"PLO10":84.21}},{"id":"68109301036","pf":"นางสาว","fn":"ณัชชา","ln":"ถมมา","s":{"PLO1":79.75,"PLO3":90.65,"PLO4":85.83,"PLO6":82.6,"PLO7":81.13,"PLO8":89.52,"PLO9":73.4,"PLO10":100}},{"id":"68109301037","pf":"นางสาว","fn":"ณัฏฐธิดา","ln":"แสงรุ่ง","s":{"PLO1":75.55,"PLO3":89.12,"PLO4":85,"PLO6":87.89,"PLO7":77.61,"PLO8":84.76,"PLO9":93.4,"PLO10":84.21}},{"id":"68109301038","pf":"นางสาว","fn":"ณัฐชญา","ln":"อานนท์โยธิน","s":{"PLO1":50,"PLO3":87.19,"PLO4":86.67,"PLO6":80.26,"PLO7":75.87,"PLO8":87.62,"PLO9":80,"PLO10":89.47}},{"id":"68109301039","pf":"นางสาว","fn":"ณัฐธยาน์","ln":"พิมสาลี","s":{"PLO1":76.05,"PLO3":88.46,"PLO4":82.5,"PLO6":84.76,"PLO7":80.43,"PLO8":91.43,"PLO9":93.4,"PLO10":100}},{"id":"68109301040","pf":"นางสาว","fn":"ณัฐธัญญา","ln":"ช้างคำ","s":{"PLO1":66.25,"PLO3":85.77,"PLO4":85.83,"PLO6":85.6,"PLO7":72.84,"PLO8":87.62,"PLO9":93.4,"PLO10":78.95}},{"id":"68109301041","pf":"นาย","fn":"ณัฐนันท์","ln":"ปัตตุรังสี","s":{"PLO1":77.2,"PLO3":90.65,"PLO4":89.17,"PLO6":86.44,"PLO7":90.56,"PLO8":92.14,"PLO9":86.6,"PLO10":89.47}},{"id":"68109301042","pf":"นางสาว","fn":"ณัฐนันท์","ln":"โภคา","s":{"PLO1":58.85,"PLO3":81.81,"PLO4":93.33,"PLO6":84.94,"PLO7":81.75,"PLO8":85.24,"PLO9":80,"PLO10":84.21}},{"id":"68109301043","pf":"นาย","fn":"ณัฐพน","ln":"บวบทอง","s":{"PLO1":83.25,"PLO3":81.81,"PLO4":86.67,"PLO6":86.16,"PLO7":85.89,"PLO8":86.07,"PLO9":80,"PLO10":73.68}},{"id":"68109301044","pf":"นางสาว","fn":"ณัฐพร","ln":"งามประเสริฐ","s":{"PLO1":50,"PLO3":89.12,"PLO4":82.5,"PLO6":87.66,"PLO7":61.53,"PLO8":82.26,"PLO9":80,"PLO10":78.95}},{"id":"68109301045","pf":"นาย","fn":"ณัฐวุฒิ","ln":"บุญรอดดวง","s":{"PLO1":78.6,"PLO3":87.58,"PLO4":88.33,"PLO6":96.16,"PLO7":82.5,"PLO8":81.43,"PLO9":86.6,"PLO10":84.21}},{"id":"68109301046","pf":"นางสาว","fn":"ตันหยง","ln":"ประทุมทอง","s":{"PLO1":56.75,"PLO3":92.31,"PLO4":88.33,"PLO6":88.76,"PLO7":77.22,"PLO8":90.95,"PLO9":93.4,"PLO10":84.21}},{"id":"68109301047","pf":"นางสาว","fn":"ทัศนีย์","ln":"บุตตะราช","s":{"PLO1":58.85,"PLO3":89.23,"PLO4":89.17,"PLO6":84.94,"PLO7":70.35,"PLO8":88.81,"PLO9":93.4,"PLO10":89.47}},{"id":"68109301048","pf":"นางสาว","fn":"ธนัชญา","ln":"ขำมณี","s":{"PLO1":66.25,"PLO3":89.88,"PLO4":88.33,"PLO6":88.76,"PLO7":80.36,"PLO8":84.29,"PLO9":93.4,"PLO10":94.74}},{"id":"68109301049","pf":"นางสาว","fn":"ธนัญญา","ln":"ผลทอง","s":{"PLO1":83.25,"PLO3":90.77,"PLO4":89.17,"PLO6":89.44,"PLO7":83.73,"PLO8":91.43,"PLO9":93.4,"PLO10":94.74}},{"id":"68109301050","pf":"นางสาว","fn":"ธนิดา","ln":"สุทธิ","s":{"PLO1":55.35,"PLO3":95.77,"PLO4":82.5,"PLO6":81.76,"PLO7":75.1,"PLO8":84.05,"PLO9":80,"PLO10":78.95}},{"id":"68109301051","pf":"นางสาว","fn":"ธนิตา","ln":"ตุ้ยสาร","s":{"PLO1":66.3,"PLO3":90.77,"PLO4":90,"PLO6":84.1,"PLO7":84.25,"PLO8":91.43,"PLO9":93.4,"PLO10":89.47}},{"id":"68109301052","pf":"นาย","fn":"ธันวา","ln":"พุ่มโพธิ์งาม","s":{"PLO1":67.65,"PLO3":83.46,"PLO4":88.33,"PLO6":88.76,"PLO7":71.64,"PLO8":88.57,"PLO9":86.6,"PLO10":73.68}},{"id":"68109301053","pf":"นางสาว","fn":"ธาราทิพย์","ln":"ต๊กควรเฮง","s":{"PLO1":57.7,"PLO3":74.23,"PLO4":85.83,"PLO6":82.6,"PLO7":67.63,"PLO8":86.67,"PLO9":73.4,"PLO10":89.47}},{"id":"68109301054","pf":"นางสาว","fn":"นภสวรรณ","ln":"แสงบุญเกิด","s":{"PLO1":52.8,"PLO3":92.31,"PLO4":86.67,"PLO6":80.26,"PLO7":84.42,"PLO8":85.48,"PLO9":80,"PLO10":94.74}},{"id":"68109301055","pf":"นางสาว","fn":"นภัสสร","ln":"โคสวัสดิ์","s":{"PLO1":56.5,"PLO3":86.54,"PLO4":82.5,"PLO6":80.26,"PLO7":72.1,"PLO8":81.07,"PLO9":86.6,"PLO10":68.42}},{"id":"68109301056","pf":"นางสาว","fn":"นภัสสร","ln":"ใยสำลี","s":{"PLO1":73.45,"PLO3":85.65,"PLO4":92.5,"PLO6":91.76,"PLO7":78.57,"PLO8":82.62,"PLO9":86.6,"PLO10":94.74}},{"id":"68109301057","pf":"นางสาว","fn":"นฤมล","ln":"ทาโส","s":{"PLO1":67,"PLO3":88.35,"PLO4":89.17,"PLO6":84.94,"PLO7":88.14,"PLO8":97.62,"PLO9":73.4,"PLO10":100}},{"id":"68109301058","pf":"นางสาว","fn":"นันทิชา","ln":"พงษ์ฉิม","s":{"PLO1":50,"PLO3":90.65,"PLO4":82.5,"PLO6":89.16,"PLO7":66.57,"PLO8":75.95,"PLO9":93.4,"PLO10":68.42}},{"id":"68109301059","pf":"นางสาว","fn":"นาราทิพย์","ln":"บุญตา","s":{"PLO1":59.8,"PLO3":92.19,"PLO4":89.17,"PLO6":83.44,"PLO7":79.52,"PLO8":78.33,"PLO9":73.4,"PLO10":94.74}},{"id":"68109301060","pf":"นางสาว","fn":"เบญจมาภรณ์","ln":"กลิ่นขจร","s":{"PLO1":54.2,"PLO3":87.58,"PLO4":92.5,"PLO6":90.26,"PLO7":70.18,"PLO8":84.29,"PLO9":80,"PLO10":89.47}},{"id":"68109301061","pf":"นางสาว","fn":"ปภาวี","ln":"นะเรืองรัมย์","s":{"PLO1":69.75,"PLO3":88.35,"PLO4":89.17,"PLO6":83.44,"PLO7":69.05,"PLO8":81.9,"PLO9":73.4,"PLO10":100}},{"id":"68109301063","pf":"นางสาว","fn":"ปวันรัตน์","ln":"ยกย่อง","s":{"PLO1":50,"PLO3":92.19,"PLO4":86.67,"PLO6":80.26,"PLO7":69.99,"PLO8":86.43,"PLO9":80,"PLO10":73.68}},{"id":"68109301064","pf":"นางสาว","fn":"ปาริชาติ","ln":"บำรุงธรรม","s":{"PLO1":84.65,"PLO3":87.58,"PLO4":85.83,"PLO6":87.1,"PLO7":84.21,"PLO8":92.38,"PLO9":93.4,"PLO10":94.74}},{"id":"68109301065","pf":"นางสาว","fn":"ปาริชาติ","ln":"พันธุ์ลา","s":{"PLO1":57,"PLO3":90.65,"PLO4":96.67,"PLO6":88.76,"PLO7":68.76,"PLO8":88.57,"PLO9":80,"PLO10":89.47}},{"id":"68109301066","pf":"นางสาว","fn":"ปาลิตา","ln":"พลชาลี","s":{"PLO1":68.15,"PLO3":90.65,"PLO4":86.67,"PLO6":80.26,"PLO7":86.75,"PLO8":83.57,"PLO9":80,"PLO10":94.74}},{"id":"68109301067","pf":"นางสาว","fn":"ปิยธิดา","ln":"คำโสภา","s":{"PLO1":61.2,"PLO3":82.58,"PLO4":89.17,"PLO6":83.44,"PLO7":91.03,"PLO8":84.05,"PLO9":73.4,"PLO10":94.74}},{"id":"68109301068","pf":"นางสาว","fn":"พรทิพย์","ln":"ทันใจ","s":{"PLO1":73,"PLO3":89.23,"PLO4":92.5,"PLO6":90.26,"PLO7":88.49,"PLO8":89.05,"PLO9":86.6,"PLO10":89.47}},{"id":"68109301069","pf":"นางสาว","fn":"พรปวีณ์","ln":"ตรีพงษ์","s":{"PLO1":65.35,"PLO3":92.31,"PLO4":86.67,"PLO6":84.71,"PLO7":75.66,"PLO8":86.19,"PLO9":80,"PLO10":89.47}},{"id":"68109301070","pf":"นางสาว","fn":"พัชศรา","ln":"พันธ์วงษา","s":{"PLO1":59.3,"PLO3":79.12,"PLO4":89.17,"PLO6":83.44,"PLO7":80.81,"PLO8":99.05,"PLO9":73.4,"PLO10":89.47}},{"id":"68109301071","pf":"นางสาว","fn":"พิชามญช์","ln":"กุลวงษ์","s":{"PLO1":66.3,"PLO3":92.19,"PLO4":93.33,"PLO6":86.44,"PLO7":87.66,"PLO8":89.52,"PLO9":80,"PLO10":89.47}},{"id":"68109301072","pf":"นางสาว","fn":"พิมนภา","ln":"อสิพงษ์","s":{"PLO1":71.15,"PLO3":83.35,"PLO4":96.67,"PLO6":85.76,"PLO7":89.92,"PLO8":87.14,"PLO9":80,"PLO10":94.74}},{"id":"68109301073","pf":"นางสาว","fn":"พิมพ์ชนก","ln":"บิดา","s":{"PLO1":58.15,"PLO3":81.81,"PLO4":82.5,"PLO6":86.16,"PLO7":81.66,"PLO8":86.67,"PLO9":86.6,"PLO10":78.95}},{"id":"68109301074","pf":"นางสาว","fn":"พิมพ์พิชญา","ln":"พูลศิลป์","s":{"PLO1":52.8,"PLO3":88.35,"PLO4":82.5,"PLO6":83.26,"PLO7":84.65,"PLO8":88.57,"PLO9":93.4,"PLO10":94.74}},{"id":"68109301075","pf":"นางสาว","fn":"พิมพ์วิไล","ln":"มงคลคุณาธร","s":{"PLO1":53.25,"PLO3":86.81,"PLO4":82.5,"PLO6":81.76,"PLO7":76.91,"PLO8":92.38,"PLO9":80,"PLO10":78.95}},{"id":"68109301076","pf":"นางสาว","fn":"พีระดา","ln":"หาญไพรี","s":{"PLO1":73,"PLO3":77.58,"PLO4":85.83,"PLO6":87.1,"PLO7":70.45,"PLO8":84.88,"PLO9":93.4,"PLO10":73.68}},{"id":"68109301077","pf":"นางสาว","fn":"แพรทอง","ln":"แก้วประสิทธิ์","s":{"PLO1":71.85,"PLO3":90.65,"PLO4":86.67,"PLO6":80.26,"PLO7":82.44,"PLO8":74.76,"PLO9":80,"PLO10":89.47}},{"id":"68109301078","pf":"นางสาว","fn":"แพรวา","ln":"ลาภสัมปันน์","s":{"PLO1":50,"PLO3":87.58,"PLO4":89.17,"PLO6":86.44,"PLO7":74.55,"PLO8":100,"PLO9":86.6,"PLO10":78.95}},{"id":"68109301079","pf":"นางสาว","fn":"ภัทรธิดา","ln":"สุทธินันท์","s":{"PLO1":63,"PLO3":87.58,"PLO4":85.83,"PLO6":84.1,"PLO7":63.97,"PLO8":76.9,"PLO9":86.6,"PLO10":94.74}},{"id":"68109301080","pf":"นางสาว","fn":"ภัทรวดี","ln":"ยาดี","s":{"PLO1":76,"PLO3":84.12,"PLO4":89.17,"PLO6":86.44,"PLO7":78.66,"PLO8":78.1,"PLO9":93.4,"PLO10":84.21}},{"id":"68109301081","pf":"นาย","fn":"ภูเบศร์","ln":"เจริญทรัพย์","s":{"PLO1":57,"PLO3":85.77,"PLO4":85.83,"PLO6":85.6,"PLO7":80.4,"PLO8":87.98,"PLO9":86.6,"PLO10":89.47}},{"id":"68109301082","pf":"นางสาว","fn":"ภูษณิศา","ln":"อรุณรัตน์","s":{"PLO1":86.7,"PLO3":93.85,"PLO4":92.5,"PLO6":96.16,"PLO7":88.24,"PLO8":87.98,"PLO9":93.4,"PLO10":89.47}},{"id":"68109301083","pf":"นางสาว","fn":"มรกต","ln":"กลั่นแกล้ว","s":{"PLO1":64.65,"PLO3":90,"PLO4":82.5,"PLO6":80.26,"PLO7":80.65,"PLO8":81.9,"PLO9":86.6,"PLO10":94.74}},{"id":"68109301084","pf":"นางสาว","fn":"เมธาพร","ln":"แสงภักดี","s":{"PLO1":74.65,"PLO3":88.46,"PLO4":89.17,"PLO6":87.94,"PLO7":90.98,"PLO8":96.07,"PLO9":93.4,"PLO10":89.47}},{"id":"68109301085","pf":"นางสาว","fn":"เมษกรานต์","ln":"แก้วสุข","s":{"PLO1":66.25,"PLO3":88.35,"PLO4":88.33,"PLO6":88.76,"PLO7":73.95,"PLO8":89.52,"PLO9":93.4,"PLO10":89.47}},{"id":"68109301086","pf":"นางสาว","fn":"เยาวพา","ln":"พ่วงยาม","s":{"PLO1":62.55,"PLO3":86.81,"PLO4":92.5,"PLO6":96.16,"PLO7":75.45,"PLO8":80.6,"PLO9":93.4,"PLO10":94.74}},{"id":"68109301087","pf":"นางสาว","fn":"รัชนีกร","ln":"ก้อนแก้ว","s":{"PLO1":50,"PLO3":87.58,"PLO4":82.5,"PLO6":87.66,"PLO7":63.99,"PLO8":83.81,"PLO9":80,"PLO10":78.95}},{"id":"68109301088","pf":"นางสาว","fn":"รัตติกาล","ln":"ประสงค์ดี","s":{"PLO1":50,"PLO3":92.19,"PLO4":89.17,"PLO6":87.94,"PLO7":71.23,"PLO8":81.67,"PLO9":86.6,"PLO10":89.47}},{"id":"68109301089","pf":"นางสาว","fn":"รุ่งนภา","ln":"สุขทวี","s":{"PLO1":54.9,"PLO3":90.65,"PLO4":82.5,"PLO6":83.26,"PLO7":90.7,"PLO8":80.83,"PLO9":93.4,"PLO10":89.47}},{"id":"68109301090","pf":"นางสาว","fn":"รุจิรัตน์","ln":"มณีพราว","s":{"PLO1":53.5,"PLO3":90,"PLO4":86.67,"PLO6":80.26,"PLO7":77.86,"PLO8":89.52,"PLO9":80,"PLO10":73.68}},{"id":"68109301091","pf":"นางสาว","fn":"ลักษิกา","ln":"บุญพิทักษ์","s":{"PLO1":54.2,"PLO3":89.23,"PLO4":82.5,"PLO6":86.16,"PLO7":75.01,"PLO8":77.26,"PLO9":86.6,"PLO10":84.21}},{"id":"68109301092","pf":"นางสาว","fn":"วนิดา","ln":"สินสุข","s":{"PLO1":66.25,"PLO3":85.65,"PLO4":85,"PLO6":87.94,"PLO7":72.2,"PLO8":82.86,"PLO9":93.4,"PLO10":84.21}},{"id":"68109301093","pf":"นางสาว","fn":"วนิดา","ln":"จันทะดี","s":{"PLO1":50,"PLO3":83.35,"PLO4":78.33,"PLO6":86.21,"PLO7":72.76,"PLO8":82.86,"PLO9":93.4,"PLO10":78.95}},{"id":"68109301094","pf":"นางสาว","fn":"วรรณฐิชา","ln":"เดโชเม็ง","s":{"PLO1":72.55,"PLO3":90.65,"PLO4":89.17,"PLO6":87.89,"PLO7":73.61,"PLO8":77.14,"PLO9":73.4,"PLO10":89.47}},{"id":"68109301095","pf":"นางสาว","fn":"วรรณษา","ln":"คำสุวรรณ์","s":{"PLO1":52.8,"PLO3":89.12,"PLO4":85,"PLO6":84.94,"PLO7":70.27,"PLO8":85.48,"PLO9":93.4,"PLO10":89.47}},{"id":"68109301096","pf":"นางสาว","fn":"วรัญญา","ln":"มีเฟือง","s":{"PLO1":50,"PLO3":86.81,"PLO4":85.83,"PLO6":82.6,"PLO7":72.86,"PLO8":81.9,"PLO9":73.4,"PLO10":78.95}},{"id":"68109301097","pf":"นางสาว","fn":"วาสนา","ln":"จันทร์สด","s":{"PLO1":67.9,"PLO3":87.31,"PLO4":88.33,"PLO6":91.76,"PLO7":73.8,"PLO8":83.81,"PLO9":93.4,"PLO10":84.21}},{"id":"68109301098","pf":"นางสาว","fn":"วิภาพร","ln":"เสนารักษ์","s":{"PLO1":54.65,"PLO3":77.31,"PLO4":82.5,"PLO6":80.26,"PLO7":79.11,"PLO8":94.29,"PLO9":86.6,"PLO10":84.21}},{"id":"68109301099","pf":"นางสาว","fn":"วีรปรีดิ์ยา","ln":"คัญทัพ","s":{"PLO1":58.15,"PLO3":90.65,"PLO4":86.67,"PLO6":80.26,"PLO7":86.27,"PLO8":89.05,"PLO9":80,"PLO10":84.21}},{"id":"68109301100","pf":"นางสาว","fn":"วีร์สุดา","ln":"สุขจิตร","s":{"PLO1":55.6,"PLO3":92.19,"PLO4":89.17,"PLO6":87.94,"PLO7":79.63,"PLO8":86.43,"PLO9":93.4,"PLO10":84.21}},{"id":"68109301101","pf":"นางสาว","fn":"ศิริกัญญา","ln":"ไชยศรี","s":{"PLO1":69.5,"PLO3":87.19,"PLO4":82.5,"PLO6":80.26,"PLO7":70.84,"PLO8":83.1,"PLO9":86.6,"PLO10":84.21}},{"id":"68109301102","pf":"นางสาว","fn":"สกุลทิพย์","ln":"วงษ์ประเสริฐ","s":{"PLO1":50,"PLO3":83.35,"PLO4":82.5,"PLO6":86.16,"PLO7":74.25,"PLO8":83.33,"PLO9":86.6,"PLO10":78.95}},{"id":"68109301103","pf":"นางสาว","fn":"สิริกานต์","ln":"แตงเกตุ","s":{"PLO1":55.6,"PLO3":92.19,"PLO4":85.83,"PLO6":91.5,"PLO7":70.09,"PLO8":81.31,"PLO9":86.6,"PLO10":84.21}},{"id":"68109301104","pf":"นางสาว","fn":"สิรินทรา","ln":"กำจร","s":{"PLO1":56.5,"PLO3":77.19,"PLO4":89.17,"PLO6":86.44,"PLO7":71.85,"PLO8":69.4,"PLO9":86.6,"PLO10":94.74}},{"id":"68109301105","pf":"นางสาว","fn":"สิริยากร","ln":"ฤทธิสุข","s":{"PLO1":50,"PLO3":92.19,"PLO4":92.5,"PLO6":91.76,"PLO7":78.86,"PLO8":82.86,"PLO9":86.6,"PLO10":89.47}},{"id":"68109301106","pf":"นางสาว","fn":"สิริรักษ์","ln":"แย้มนาม","s":{"PLO1":63.05,"PLO3":92.19,"PLO4":89.17,"PLO6":86.44,"PLO7":89.28,"PLO8":86.67,"PLO9":93.4,"PLO10":84.21}},{"id":"68109301107","pf":"นางสาว","fn":"สุกัญญา","ln":"สาระรัมย์","s":{"PLO1":50.7,"PLO3":87.58,"PLO4":89.17,"PLO6":86.44,"PLO7":81.41,"PLO8":90.95,"PLO9":93.4,"PLO10":89.47}},{"id":"68109301108","pf":"นางสาว","fn":"สุจิณณา","ln":"โพธิ์สีทอง","s":{"PLO1":79.05,"PLO3":81.81,"PLO4":92.5,"PLO6":90.26,"PLO7":85.86,"PLO8":86.67,"PLO9":93.4,"PLO10":89.47}},{"id":"68109301109","pf":"นางสาว","fn":"สุชาดา","ln":"ดอกทุเรียน","s":{"PLO1":85.1,"PLO3":89.88,"PLO4":85,"PLO6":84.94,"PLO7":81.48,"PLO8":86.67,"PLO9":73.4,"PLO10":84.21}},{"id":"68109301110","pf":"นางสาว","fn":"สุทธิกานต์","ln":"เสียงสวัสดิ์","s":{"PLO1":80.45,"PLO3":89.12,"PLO4":85.83,"PLO6":85.6,"PLO7":82.33,"PLO8":82.86,"PLO9":93.4,"PLO10":100}},{"id":"68109301111","pf":"นางสาว","fn":"สุทธิมนต์","ln":"นวลผ่อง","s":{"PLO1":50,"PLO3":82.58,"PLO4":82.5,"PLO6":80.26,"PLO7":72.85,"PLO8":93.81,"PLO9":86.6,"PLO10":89.47}},{"id":"68109301112","pf":"นางสาว","fn":"สุธาสินี","ln":"รัตนห่วง","s":{"PLO1":67.65,"PLO3":92.19,"PLO4":92.5,"PLO6":90.26,"PLO7":80.48,"PLO8":88.33,"PLO9":93.4,"PLO10":89.47}},{"id":"68109301113","pf":"นางสาว","fn":"สุธินันท์","ln":"วุฒิวิสุทธิ์","s":{"PLO1":50,"PLO3":91.54,"PLO4":92.5,"PLO6":87.26,"PLO7":86.47,"PLO8":94.29,"PLO9":73.4,"PLO10":94.74}},{"id":"68109301114","pf":"นางสาว","fn":"สุพรรษา","ln":"จักรรักษา","s":{"PLO1":77.9,"PLO3":92.31,"PLO4":89.17,"PLO6":84.94,"PLO7":76.73,"PLO8":89.05,"PLO9":73.4,"PLO10":100}},{"id":"68109301115","pf":"นางสาว","fn":"สุภาวิตา","ln":"กลิ่นต่าย","s":{"PLO1":54.9,"PLO3":90.65,"PLO4":89.17,"PLO6":84.94,"PLO7":69.67,"PLO8":75.12,"PLO9":93.4,"PLO10":84.21}},{"id":"68109301116","pf":"นางสาว","fn":"เสาวลักษณ์","ln":"ใจดี","s":{"PLO1":50,"PLO3":90.65,"PLO4":92.5,"PLO6":93.21,"PLO7":71.55,"PLO8":87.62,"PLO9":86.6,"PLO10":89.47}},{"id":"68109301117","pf":"นางสาว","fn":"เสาวลักษณ์","ln":"เร่งรัด","s":{"PLO1":50,"PLO3":92.19,"PLO4":86.67,"PLO6":80.26,"PLO7":66.25,"PLO8":82.86,"PLO9":80,"PLO10":68.42}},{"id":"68109301118","pf":"นางสาว","fn":"หทัยรัตน์","ln":"วิจารณ์","s":{"PLO1":75.8,"PLO3":84.12,"PLO4":89.17,"PLO6":86.44,"PLO7":82.88,"PLO8":80.71,"PLO9":93.4,"PLO10":94.74}},{"id":"68109301119","pf":"นาย","fn":"อชิรวิทย์","ln":"เเสงสว่าง","s":{"PLO1":53.5,"PLO3":83.35,"PLO4":89.17,"PLO6":86.44,"PLO7":81.7,"PLO8":88.1,"PLO9":86.6,"PLO10":68.42}},{"id":"68109301120","pf":"นางสาว","fn":"อนัญญา","ln":"แปนแก้ว","s":{"PLO1":63,"PLO3":89.12,"PLO4":82.5,"PLO6":80.26,"PLO7":74.29,"PLO8":84.76,"PLO9":86.6,"PLO10":84.21}},{"id":"68109301121","pf":"นางสาว","fn":"อนินทร์ทิตา","ln":"มีจินดา","s":{"PLO1":70,"PLO3":89.88,"PLO4":89.17,"PLO6":86.44,"PLO7":85.95,"PLO8":82.62,"PLO9":93.4,"PLO10":89.47}},{"id":"68109301122","pf":"นางสาว","fn":"อภิชญา","ln":"ชีระภากร","s":{"PLO1":73,"PLO3":89.88,"PLO4":81.67,"PLO6":82.6,"PLO7":69.27,"PLO8":84.64,"PLO9":73.4,"PLO10":84.21}},{"id":"68109301123","pf":"นาย","fn":"อภิวัฒน์","ln":"เเจ่มเรือน","s":{"PLO1":76.05,"PLO3":81.81,"PLO4":85,"PLO6":86.44,"PLO7":91.42,"PLO8":78.1,"PLO9":86.6,"PLO10":94.74}},{"id":"68109301124","pf":"นางสาว","fn":"อมลวรรณ","ln":"ดอกสันเทียะ","s":{"PLO1":67.9,"PLO3":91.54,"PLO4":85.83,"PLO6":87.1,"PLO7":89.12,"PLO8":93.81,"PLO9":93.4,"PLO10":100}},{"id":"68109301125","pf":"นางสาว","fn":"อมลวรรณ","ln":"บัวงาม","s":{"PLO1":74.15,"PLO3":86.54,"PLO4":88.33,"PLO6":91.76,"PLO7":67.42,"PLO8":86.67,"PLO9":86.6,"PLO10":84.21}},{"id":"68109301126","pf":"นางสาว","fn":"อรณิชชา","ln":"สัพโส","s":{"PLO1":50,"PLO3":92.19,"PLO4":89.17,"PLO6":86.44,"PLO7":65.97,"PLO8":78.33,"PLO9":93.4,"PLO10":100}},{"id":"68109301127","pf":"นางสาว","fn":"อรัญญา","ln":"โปยไธสง","s":{"PLO1":67.2,"PLO3":90,"PLO4":89.17,"PLO6":87.94,"PLO7":67.96,"PLO8":88.57,"PLO9":86.6,"PLO10":94.74}},{"id":"68109301128","pf":"นางสาว","fn":"อัจฉราพร","ln":"นพคุณ","s":{"PLO1":73.95,"PLO3":85.38,"PLO4":82.5,"PLO6":84.76,"PLO7":89.45,"PLO8":89.52,"PLO9":93.4,"PLO10":94.74}},{"id":"68109301129","pf":"นางสาว","fn":"อัญชลี","ln":"สุขเจริญ","s":{"PLO1":66.25,"PLO3":88.46,"PLO4":89.17,"PLO6":93.84,"PLO7":67.34,"PLO8":93.81,"PLO9":93.4,"PLO10":78.95}},{"id":"68109301130","pf":"นางสาว","fn":"อัฐภิญญา","ln":"พัตรภักดิ์","s":{"PLO1":75.8,"PLO3":88.46,"PLO4":85.83,"PLO6":85.6,"PLO7":75.66,"PLO8":85.24,"PLO9":93.4,"PLO10":89.47}},{"id":"68109301131","pf":"นาย","fn":"อัษฎาวุธ","ln":"พรมจีน","s":{"PLO1":68.6,"PLO3":82.69,"PLO4":89.17,"PLO6":86.44,"PLO7":85.76,"PLO8":89.05,"PLO9":86.6,"PLO10":78.95}},{"id":"68109301132","pf":"นางสาว","fn":"อารียา","ln":"มารศรี","s":{"PLO1":50,"PLO3":93.85,"PLO4":82.5,"PLO6":84.71,"PLO7":71.42,"PLO8":90.48,"PLO9":80,"PLO10":84.21}},{"id":"68109301018","pf":"นางสาว","fn":"จิราพร","ln":"ครองตน","s":{"PLO3":90.77,"PLO4":89.17,"PLO6":90.84,"PLO7":64,"PLO9":86.6,"PLO10":89.47}}]},"2":{"year":2,"run":"รุ่น 47","plos":["PLO1","PLO2","PLO3","PLO4","PLO5","PLO6","PLO7","PLO8","PLO9","PLO10"],"students":[{"id":"66109301001","pf":"","fn":"นางสาวกนกวรรณ","ln":"ศรีสุวรรณ","s":{"PLO1":65.9,"PLO2":85.94,"PLO3":79.44,"PLO4":78.91,"PLO5":75,"PLO6":94.11,"PLO7":82,"PLO8":88.54,"PLO9":72.92,"PLO10":82.2}},{"id":"66109301007","pf":"","fn":"นางสาวกานดา","ln":"บรรพต","s":{"PLO1":69.97,"PLO2":88.39,"PLO3":81.43,"PLO4":78.12,"PLO5":100,"PLO6":93.51,"PLO7":72.67,"PLO8":90.63,"PLO9":80,"PLO10":82.2}},{"id":"66109301035","pf":"","fn":"นางสาวณัฐพร","ln":"รัตนจันทร์","s":{"PLO1":72.07,"PLO2":84.38,"PLO3":81.49,"PLO4":80.47,"PLO5":93.75,"PLO6":84.29,"PLO7":73,"PLO8":93.75,"PLO9":87.5,"PLO10":79.2}},{"id":"66109301061","pf":"","fn":"นางสาวปาริชาติ","ln":"รักถนอม","s":{"PLO1":65.4,"PLO2":82.81,"PLO3":79.91,"PLO4":78.12,"PLO5":87.5,"PLO6":83.82,"PLO7":82,"PLO8":87.5,"PLO9":81.25,"PLO10":79.2}},{"id":"67109301001","pf":"","fn":"นางสาวกนกกาญจน์","ln":"ราชประชุม","s":{"PLO1":66.3,"PLO2":79.69,"PLO3":77.65,"PLO4":82.03,"PLO5":87.5,"PLO6":91.64,"PLO7":91,"PLO8":84.38,"PLO9":79.17,"PLO10":85.4}},{"id":"67109301002","pf":"","fn":"นางสาวกนกวรรณ","ln":"ชัยมอญ","s":{"PLO1":69.8,"PLO2":86.98,"PLO3":78.88,"PLO4":78.12,"PLO5":100,"PLO6":93.71,"PLO7":62.5,"PLO8":81.25,"PLO9":79.17,"PLO10":82.2}},{"id":"67109301003","pf":"","fn":"นางสาวกรรณิการ์","ln":"ทองใบ","s":{"PLO1":67.97,"PLO2":78.13,"PLO3":73.93,"PLO4":78.12,"PLO5":68.75,"PLO6":81.84,"PLO7":72.67,"PLO8":87.5,"PLO9":85.42,"PLO10":79.2}},{"id":"67109301004","pf":"","fn":"นางสาวกรรณิการ์","ln":"ภู่นอก","s":{"PLO1":67.4,"PLO2":77.08,"PLO3":74.92,"PLO4":85.16,"PLO5":87.5,"PLO6":87.42,"PLO7":70,"PLO8":88.54,"PLO9":85.42,"PLO10":85.4}},{"id":"67109301005","pf":"","fn":"นางสาวกฤติยาภรณ์","ln":"ปกัมพล","s":{"PLO1":64.2,"PLO2":79.69,"PLO3":77.95,"PLO4":78.12,"PLO5":81.25,"PLO6":83.51,"PLO7":63.67,"PLO8":80.21,"PLO9":79.17,"PLO10":79.2}},{"id":"67109301006","pf":"","fn":"นางสาวกาญจนา","ln":"พรหมทอง","s":{"PLO1":62.6,"PLO2":77.08,"PLO3":71.52,"PLO4":79.69,"PLO5":87.5,"PLO6":96.96,"PLO7":78.67,"PLO8":87.5,"PLO9":79.17,"PLO10":85.4}},{"id":"67109301007","pf":"","fn":"นางสาวกานติมา","ln":"ชาลี","s":{"PLO1":62.9,"PLO2":84.9,"PLO3":81.23,"PLO4":75.78,"PLO5":87.5,"PLO6":88.13,"PLO7":62.5,"PLO8":80.21,"PLO9":75,"PLO10":79.2}},{"id":"67109301008","pf":"","fn":"นายจตุพร","ln":"พลอยคง","s":{"PLO1":64.7,"PLO2":71.35,"PLO3":72.86,"PLO4":75.78,"PLO5":87.5,"PLO6":91.27,"PLO7":59.17,"PLO8":87.5,"PLO9":77.08,"PLO10":85.4}},{"id":"67109301009","pf":"","fn":"นายจิตรภาณุ","ln":"อันทะสา","s":{"PLO1":76.27,"PLO2":94.27,"PLO3":83.93,"PLO4":82.81,"PLO5":87.5,"PLO6":94.24,"PLO7":69.67,"PLO8":91.67,"PLO9":85.42,"PLO10":80.2}},{"id":"67109301010","pf":"","fn":"นางสาวจิรชยา","ln":"ดานิตย์","s":{"PLO1":73.3,"PLO2":81.25,"PLO3":84.37,"PLO4":82.03,"PLO5":68.75,"PLO6":93.51,"PLO7":59.17,"PLO8":77.08,"PLO9":83.33,"PLO10":82.2}},{"id":"67109301011","pf":"","fn":"นางสาวจิรภัทร","ln":"ลายหัตถ์","s":{"PLO1":68.57,"PLO2":79.69,"PLO3":82.41,"PLO4":75.78,"PLO5":87.5,"PLO6":91.47,"PLO7":67,"PLO8":93.75,"PLO9":79.17,"PLO10":87.6}},{"id":"67109301012","pf":"","fn":"นางสาวจิราพร","ln":"พู่สอน","s":{"PLO1":70.33,"PLO2":85.42,"PLO3":81.07,"PLO4":78.12,"PLO5":81.25,"PLO6":96.49,"PLO7":62.5,"PLO8":87.5,"PLO9":89.58,"PLO10":85.4}},{"id":"67109301013","pf":"","fn":"นางสาวจีรนันท์","ln":"อิศรางกูร ณ อยุธยา","s":{"PLO1":67.2,"PLO2":76.56,"PLO3":75.65,"PLO4":78.12,"PLO5":87.5,"PLO6":93.24,"PLO7":62.5,"PLO8":87.5,"PLO9":77.08,"PLO10":82.2}},{"id":"67109301014","pf":"","fn":"นางสาวจุฑามณี","ln":"ถาวรทัศน์","s":{"PLO1":70.87,"PLO2":81.77,"PLO3":77.26,"PLO4":81.25,"PLO5":87.5,"PLO6":88.73,"PLO7":78.33,"PLO8":94.79,"PLO9":83.33,"PLO10":79.2}},{"id":"67109301015","pf":"","fn":"นางสาวจุฑามาศ","ln":"คูณเพ็ง","s":{"PLO1":59.8,"PLO2":84.9,"PLO3":77.04,"PLO4":82.03,"PLO5":100,"PLO6":79.6,"PLO7":62.5,"PLO8":84.38,"PLO9":75,"PLO10":79.2}},{"id":"67109301016","pf":"","fn":"นางสาวจุธามาส","ln":"พันจุย","s":{"PLO1":77.97,"PLO2":87.5,"PLO3":83.68,"PLO4":78.12,"PLO5":93.75,"PLO6":91.07,"PLO7":73,"PLO8":85.42,"PLO9":79.17,"PLO10":79.2}},{"id":"67109301017","pf":"","fn":"นางสาวชนิตตา","ln":"ธนะรัตน์","s":{"PLO1":67.7,"PLO2":81.77,"PLO3":78.46,"PLO4":83.59,"PLO5":87.5,"PLO6":99.8,"PLO7":59.17,"PLO8":84.38,"PLO9":85.42,"PLO10":80.2}},{"id":"67109301019","pf":"","fn":"นางสาวชลธิชา","ln":"นาคกระโทก","s":{"PLO1":68.6,"PLO2":84.9,"PLO3":78.52,"PLO4":79.69,"PLO5":81.25,"PLO6":96.96,"PLO7":62.5,"PLO8":83.33,"PLO9":79.17,"PLO10":85.4}},{"id":"67109301020","pf":"","fn":"นางสาวชลลดา","ln":"ยิ่งวงษ์","s":{"PLO1":78.1,"PLO2":83.33,"PLO3":87.1,"PLO4":78.12,"PLO5":93.75,"PLO6":91.18,"PLO7":91,"PLO8":92.71,"PLO9":81.25,"PLO10":79.2}},{"id":"67109301021","pf":"","fn":"นางสาวชะนัญสญา","ln":"กิจจาพูล","s":{"PLO1":67.5,"PLO2":81.77,"PLO3":73.4,"PLO4":77.34,"PLO5":81.25,"PLO6":79.93,"PLO7":69.33,"PLO8":87.5,"PLO9":85.42,"PLO10":79.2}},{"id":"67109301022","pf":"","fn":"นางสาวชัชฎาพร","ln":"ในกระโทก","s":{"PLO1":74.53,"PLO2":85.94,"PLO3":78.93,"PLO4":80.47,"PLO5":87.5,"PLO6":88.82,"PLO7":55.82,"PLO8":85.42,"PLO9":89.58,"PLO10":87.6}},{"id":"67109301023","pf":"","fn":"นางสาวชัญญานุช","ln":"พยงค์งาม","s":{"PLO1":63.1,"PLO2":79.69,"PLO3":78.78,"PLO4":76.56,"PLO5":87.5,"PLO6":94.11,"PLO7":62.5,"PLO8":87.5,"PLO9":79.17,"PLO10":85.4}},{"id":"67109301024","pf":"","fn":"นายชานนท์","ln":"ดวงจินดา","s":{"PLO1":70.3,"PLO2":85.42,"PLO3":79.19,"PLO4":77.34,"PLO5":81.25,"PLO6":88.62,"PLO7":62.5,"PLO8":98.96,"PLO9":83.33,"PLO10":87.6}},{"id":"67109301025","pf":"","fn":"นางสาวชาลิสา","ln":"คล้ายสิทธิ์","s":{"PLO1":67.4,"PLO2":81.77,"PLO3":79.61,"PLO4":80.47,"PLO5":100,"PLO6":91.4,"PLO7":62.5,"PLO8":101.04,"PLO9":79.17,"PLO10":80.2}},{"id":"67109301026","pf":"","fn":"นางสาวเซลซี","ln":"ริด","s":{"PLO1":67.13,"PLO2":82.29,"PLO3":76.74,"PLO4":79.69,"PLO5":81.25,"PLO6":83.11,"PLO7":85,"PLO8":79.17,"PLO9":83.33,"PLO10":79.2}},{"id":"67109301027","pf":"","fn":"นางสาวญาตา","ln":"ตาปนานนท์","s":{"PLO1":80.2,"PLO2":86.98,"PLO3":86.05,"PLO4":84.38,"PLO5":100,"PLO6":93.98,"PLO7":62.5,"PLO8":83.33,"PLO9":81.25,"PLO10":85.4}},{"id":"67109301028","pf":"","fn":"นางสาวฐิติมน","ln":"ไชยณรงค์","s":{"PLO1":74.63,"PLO2":85.42,"PLO3":81.25,"PLO4":75.78,"PLO5":75,"PLO6":88.69,"PLO7":64,"PLO8":86.46,"PLO9":79.17,"PLO10":80.2}},{"id":"67109301029","pf":"","fn":"นางสาวฐิติมา","ln":"พันธ์คุ้ม","s":{"PLO1":66.13,"PLO2":78.13,"PLO3":78.5,"PLO4":84.38,"PLO5":87.5,"PLO6":96.96,"PLO7":88,"PLO8":89.58,"PLO9":79.17,"PLO10":85.4}},{"id":"67109301030","pf":"","fn":"นางสาวณัฏฐณิชา","ln":"วงษ์โสภา","s":{"PLO1":70.83,"PLO2":81.25,"PLO3":81.6,"PLO4":75.78,"PLO5":81.25,"PLO6":93.78,"PLO7":73,"PLO8":79.17,"PLO9":87.5,"PLO10":82.2}},{"id":"67109301031","pf":"","fn":"นางสาวณัฐชภรณ์","ln":"แสงอรุณ","s":{"PLO1":70.6,"PLO2":81.77,"PLO3":78.69,"PLO4":78.91,"PLO5":100,"PLO6":99.6,"PLO7":67,"PLO8":87.5,"PLO9":85.42,"PLO10":85.4}},{"id":"67109301032","pf":"","fn":"นางสาวณัฐฐาพร","ln":"บุญถึง","s":{"PLO1":72.8,"PLO2":72.92,"PLO3":73.72,"PLO4":81.25,"PLO5":93.75,"PLO6":91.6,"PLO7":59.17,"PLO8":89.58,"PLO9":89.58,"PLO10":87.6}},{"id":"67109301033","pf":"","fn":"นางสาวณัฐณิชา","ln":"บุญธรรมวัด","s":{"PLO1":66.73,"PLO2":75,"PLO3":74.53,"PLO4":75.78,"PLO5":81.25,"PLO6":93.51,"PLO7":70,"PLO8":88.54,"PLO9":85.42,"PLO10":82.2}},{"id":"67109301034","pf":"","fn":"นายณัฐวัฒน์","ln":"สมานเพื่อน","s":{"PLO1":70.07,"PLO2":83.33,"PLO3":81.33,"PLO4":73.44,"PLO5":81.25,"PLO6":92.91,"PLO7":69.67,"PLO8":78.13,"PLO9":81.25,"PLO10":82.2}},{"id":"67109301035","pf":"","fn":"นางสาวณิชา","ln":"ศรีสว่าง","s":{"PLO1":74.4,"PLO2":84.38,"PLO3":85.74,"PLO4":79.69,"PLO5":93.75,"PLO6":90.6,"PLO7":70,"PLO8":98.96,"PLO9":75,"PLO10":79.2}},{"id":"67109301036","pf":"","fn":"นางสาวดวงดาลัด","ln":"โชคนุ่ม","s":{"PLO1":77.3,"PLO2":85.94,"PLO3":81.48,"PLO4":75.78,"PLO5":93.75,"PLO6":91.33,"PLO7":70,"PLO8":89.58,"PLO9":89.58,"PLO10":87.6}},{"id":"67109301037","pf":"","fn":"นางสาวตรีทิพยนิภา","ln":"จันทึก","s":{"PLO1":69.47,"PLO2":81.77,"PLO3":79.96,"PLO4":75.78,"PLO5":100,"PLO6":93.64,"PLO7":79,"PLO8":87.5,"PLO9":81.25,"PLO10":82.2}},{"id":"67109301038","pf":"","fn":"นายต่อพงษ์พันธ์","ln":"พูลเพิ่ม","s":{"PLO1":68.77,"PLO2":69.79,"PLO3":75.52,"PLO4":71.09,"PLO5":75,"PLO6":83.13,"PLO7":59.17,"PLO8":82.29,"PLO9":89.58,"PLO10":80.2}},{"id":"67109301039","pf":"","fn":"นางสาวทิพปภา","ln":"เพ็ชรจันทึก","s":{"PLO1":70.23,"PLO2":78.13,"PLO3":74.52,"PLO4":78.91,"PLO5":81.25,"PLO6":86.04,"PLO7":73,"PLO8":85.42,"PLO9":85.42,"PLO10":87.6}},{"id":"67109301040","pf":"","fn":"นางสาวธัญชนก","ln":"เพียประเสริฐ","s":{"PLO1":75.9,"PLO2":90.63,"PLO3":80.03,"PLO4":70.31,"PLO5":75,"PLO6":88.76,"PLO7":79,"PLO8":82.29,"PLO9":91.67,"PLO10":87.6}},{"id":"67109301041","pf":"","fn":"นางสาวธัญญลักษณ์","ln":"กางชาติ","s":{"PLO1":77.83,"PLO2":83.33,"PLO3":87.9,"PLO4":78.12,"PLO5":87.5,"PLO6":93.51,"PLO7":79,"PLO8":97.92,"PLO9":81.25,"PLO10":79.2}},{"id":"67109301042","pf":"","fn":"นางสาวธันยพร","ln":"ธุระกิจ","s":{"PLO1":72.53,"PLO2":83.85,"PLO3":79.24,"PLO4":82.03,"PLO5":81.25,"PLO6":86.76,"PLO7":85,"PLO8":82.29,"PLO9":77.08,"PLO10":85.4}},{"id":"67109301043","pf":"","fn":"นางสาวธิญาดา","ln":"ศิริอ่อน","s":{"PLO1":63.6,"PLO2":83.33,"PLO3":76.83,"PLO4":71.09,"PLO5":81.25,"PLO6":83.33,"PLO7":70,"PLO8":80.21,"PLO9":81.25,"PLO10":80.2}},{"id":"67109301044","pf":"","fn":"นางสาวธิดารัตน์","ln":"สัมฤทธิ์","s":{"PLO1":69.7,"PLO2":74.48,"PLO3":73.29,"PLO4":77.34,"PLO5":81.25,"PLO6":77.82,"PLO7":82,"PLO8":86.46,"PLO9":83.33,"PLO10":79.2}},{"id":"67109301045","pf":"","fn":"นางสาวนงนภัส","ln":"ศิริโสม","s":{"PLO1":77.87,"PLO2":89.06,"PLO3":88.97,"PLO4":76.56,"PLO5":93.75,"PLO6":88.89,"PLO7":64,"PLO8":89.58,"PLO9":81.25,"PLO10":87.6}},{"id":"67109301047","pf":"","fn":"นางสาวนภัสสร","ln":"ชนะพะเนาว์","s":{"PLO1":75.93,"PLO2":81.77,"PLO3":84.53,"PLO4":78.12,"PLO5":87.5,"PLO6":89.8,"PLO7":73,"PLO8":97.92,"PLO9":83.33,"PLO10":85.4}},{"id":"67109301048","pf":"","fn":"นางสาวนภา","ln":"สระทองเอี้ยว","s":{"PLO1":68.9,"PLO2":75,"PLO3":76.48,"PLO4":82.81,"PLO5":100,"PLO6":82.47,"PLO7":62.5,"PLO8":92.71,"PLO9":85.42,"PLO10":79.2}},{"id":"67109301049","pf":"","fn":"นางสาวนฤภร","ln":"ข้องนอก","s":{"PLO1":68.27,"PLO2":78.13,"PLO3":74.52,"PLO4":85.94,"PLO5":93.75,"PLO6":85.31,"PLO7":62.5,"PLO8":81.25,"PLO9":81.25,"PLO10":79.2}},{"id":"67109301050","pf":"","fn":"นางสาวนัฐวรรณ","ln":"พงพันธ์","s":{"PLO1":61.4,"PLO2":78.13,"PLO3":76.98,"PLO4":80.47,"PLO5":87.5,"PLO6":84.93,"PLO7":100,"PLO8":84.38,"PLO9":79.17,"PLO10":79.2}},{"id":"67109301051","pf":"","fn":"นางสาวบวรรัตน์","ln":"ทองณรังสี","s":{"PLO1":80.67,"PLO2":85.42,"PLO3":82.59,"PLO4":82.81,"PLO5":87.5,"PLO6":84.98,"PLO7":82,"PLO8":87.5,"PLO9":91.67,"PLO10":79.2}},{"id":"67109301052","pf":"","fn":"นางสาวเบญจมาภรณ์","ln":"จันทสิทธิ์","s":{"PLO1":77.17,"PLO2":88.54,"PLO3":82.78,"PLO4":78.12,"PLO5":100,"PLO6":96.96,"PLO7":73,"PLO8":81.25,"PLO9":79.17,"PLO10":85.4}},{"id":"67109301053","pf":"","fn":"นางสาวปนัดดา","ln":"พิมทา","s":{"PLO1":81.77,"PLO2":79.69,"PLO3":79.36,"PLO4":78.91,"PLO5":87.5,"PLO6":96.82,"PLO7":67,"PLO8":91.67,"PLO9":77.08,"PLO10":79.2}},{"id":"67109301054","pf":"","fn":"นางสาวปนัดดา","ln":"ภู่ฉิม","s":{"PLO1":70.97,"PLO2":88.54,"PLO3":83.16,"PLO4":73.44,"PLO5":87.5,"PLO6":93.24,"PLO7":67,"PLO8":94.79,"PLO9":81.25,"PLO10":82.2}},{"id":"67109301055","pf":"","fn":"นางสาวปริญญากรณ์","ln":"คำยศ","s":{"PLO1":60.9,"PLO2":86.46,"PLO3":80.71,"PLO4":75,"PLO5":81.25,"PLO6":83.27,"PLO7":62.5,"PLO8":95.83,"PLO9":89.58,"PLO10":80.2}},{"id":"67109301056","pf":"","fn":"นางสาวปรียากมล","ln":"บุญจันทร์","s":{"PLO1":65.23,"PLO2":86.98,"PLO3":78.29,"PLO4":75,"PLO5":81.25,"PLO6":85.91,"PLO7":62.5,"PLO8":80.21,"PLO9":77.08,"PLO10":80.2}},{"id":"67109301057","pf":"","fn":"นางสาวปัณณพร","ln":"แมลงผึ้ง","s":{"PLO1":76.43,"PLO2":76.56,"PLO3":78.58,"PLO4":73.44,"PLO5":75,"PLO6":91.6,"PLO7":73,"PLO8":81.25,"PLO9":87.5,"PLO10":80.2}},{"id":"67109301058","pf":"","fn":"นางสาวปารญา","ln":"กุลสำนัก","s":{"PLO1":81.93,"PLO2":94.79,"PLO3":85.28,"PLO4":85.94,"PLO5":81.25,"PLO6":99.53,"PLO7":67,"PLO8":82.29,"PLO9":81.25,"PLO10":79.2}},{"id":"67109301059","pf":"","fn":"นางสาวปิยะลักษณ์","ln":"ธนานุรักษ์","s":{"PLO1":69.37,"PLO2":72.92,"PLO3":75.01,"PLO4":71.88,"PLO5":87.5,"PLO6":88.82,"PLO7":70,"PLO8":82.29,"PLO9":75,"PLO10":85.4}},{"id":"67109301060","pf":"","fn":"นางสาวพรรณชนก","ln":"พานทอง","s":{"PLO1":78.73,"PLO2":81.25,"PLO3":86.99,"PLO4":82.03,"PLO5":100,"PLO6":79.09,"PLO7":64,"PLO8":87.5,"PLO9":77.08,"PLO10":79.2}},{"id":"67109301061","pf":"","fn":"นางสาวพัชรศรี","ln":"ลุนนา","s":{"PLO1":74.57,"PLO2":81.77,"PLO3":80.83,"PLO4":69.53,"PLO5":100,"PLO6":83.27,"PLO7":76,"PLO8":78.13,"PLO9":87.5,"PLO10":80.2}},{"id":"67109301062","pf":"","fn":"นางสาวพัชราภา","ln":"แสนอุบล","s":{"PLO1":76.8,"PLO2":81.25,"PLO3":78.51,"PLO4":69.53,"PLO5":100,"PLO6":91.47,"PLO7":87.67,"PLO8":90.63,"PLO9":89.58,"PLO10":80.2}},{"id":"67109301063","pf":"","fn":"นางสาวพิมพกานต์","ln":"เตือนใจ","s":{"PLO1":71.93,"PLO2":84.38,"PLO3":83.28,"PLO4":71.09,"PLO5":75,"PLO6":94.31,"PLO7":79,"PLO8":102.08,"PLO9":81.25,"PLO10":80.2}},{"id":"67109301064","pf":"","fn":"นางสาวพิมพกานต์","ln":"บุญช่วย","s":{"PLO1":71.53,"PLO2":88.02,"PLO3":82.11,"PLO4":75,"PLO5":81.25,"PLO6":80.91,"PLO7":81.68,"PLO8":92.71,"PLO9":81.25,"PLO10":79.2}},{"id":"67109301065","pf":"","fn":"นางสาวพิมพ์มาดา","ln":"ไทยธานี","s":{"PLO1":67.07,"PLO2":77.08,"PLO3":75.95,"PLO4":76.56,"PLO5":81.25,"PLO6":80.91,"PLO7":88,"PLO8":81.25,"PLO9":87.5,"PLO10":79.2}},{"id":"67109301066","pf":"","fn":"นางสาวพิมพ์ลภัส","ln":"เถื่อนวงษ์","s":{"PLO1":67.83,"PLO2":81.25,"PLO3":70.66,"PLO4":70.31,"PLO5":68.75,"PLO6":85.96,"PLO7":81.68,"PLO8":67.71,"PLO9":81.25,"PLO10":79.2}},{"id":"67109301067","pf":"","fn":"นางสาวภทรพรรณ","ln":"สุขโชติ","s":{"PLO1":61.9,"PLO2":76.04,"PLO3":78.84,"PLO4":70.31,"PLO5":100,"PLO6":94.04,"PLO7":90.68,"PLO8":89.58,"PLO9":79.17,"PLO10":82.2}},{"id":"67109301068","pf":"","fn":"นางสาวภัทรธิดา","ln":"แพรดำ","s":{"PLO1":65.2,"PLO2":80.73,"PLO3":82.78,"PLO4":75.78,"PLO5":100,"PLO6":84.98,"PLO7":100,"PLO8":80.21,"PLO9":89.58,"PLO10":79.2}},{"id":"67109301069","pf":"","fn":"นางสาวภัทราวดี","ln":"เลิกนอก","s":{"PLO1":64.3,"PLO2":80.73,"PLO3":79.07,"PLO4":73.44,"PLO5":81.25,"PLO6":91.78,"PLO7":62.5,"PLO8":86.46,"PLO9":81.25,"PLO10":82.2}},{"id":"67109301070","pf":"","fn":"นายภูมิมเรศน์","ln":"เอี่ยมลมัย","s":{"PLO1":71.27,"PLO2":78.13,"PLO3":80.38,"PLO4":68.75,"PLO5":100,"PLO6":85.98,"PLO7":72.67,"PLO8":98.96,"PLO9":79.17,"PLO10":87.6}},{"id":"67109301071","pf":"","fn":"นางสาวมนัสนันต์","ln":"จันทร","s":{"PLO1":74,"PLO2":93.75,"PLO3":83.23,"PLO4":70.31,"PLO5":93.75,"PLO6":80.13,"PLO7":84.67,"PLO8":85.42,"PLO9":75,"PLO10":79.2}},{"id":"67109301072","pf":"","fn":"นางสาวมุชิตา","ln":"อาษา","s":{"PLO1":69.93,"PLO2":79.69,"PLO3":75.61,"PLO4":78.91,"PLO5":75,"PLO6":85.18,"PLO7":97,"PLO8":94.79,"PLO9":85.42,"PLO10":79.2}},{"id":"67109301073","pf":"","fn":"นางสาวยศวดี","ln":"อั่วกลาง","s":{"PLO1":73.4,"PLO2":92.19,"PLO3":87.31,"PLO4":70.31,"PLO5":87.5,"PLO6":88.29,"PLO7":62.5,"PLO8":91.67,"PLO9":87.5,"PLO10":87.6}},{"id":"67109301074","pf":"","fn":"นายรพีภัทร","ln":"ภูสงวน","s":{"PLO1":62.6,"PLO2":73.44,"PLO3":72.41,"PLO4":71.88,"PLO5":93.75,"PLO6":83.27,"PLO7":100,"PLO8":83.33,"PLO9":83.33,"PLO10":80.2}},{"id":"67109301075","pf":"","fn":"นางสาวรมย์สิรี","ln":"โสลมลำ","s":{"PLO1":74,"PLO2":90.1,"PLO3":88.63,"PLO4":73.44,"PLO5":81.25,"PLO6":93.98,"PLO7":76,"PLO8":100,"PLO9":77.08,"PLO10":82.2}},{"id":"67109301076","pf":"","fn":"นายรัตน์ชา","ln":"จวบทรัพย์","s":{"PLO1":70.87,"PLO2":80.21,"PLO3":76.05,"PLO4":71.09,"PLO5":93.75,"PLO6":83.27,"PLO7":96.67,"PLO8":84.38,"PLO9":85.42,"PLO10":80.2}},{"id":"67109301077","pf":"","fn":"นางสาวรินรดา","ln":"โตกระโทก","s":{"PLO1":65.9,"PLO2":84.38,"PLO3":80.3,"PLO4":72.66,"PLO5":87.5,"PLO6":92.04,"PLO7":60.68,"PLO8":94.79,"PLO9":79.17,"PLO10":82.2}},{"id":"67109301078","pf":"","fn":"นางสาวรุ่งกานต์","ln":"ผ่ายผา","s":{"PLO1":67.07,"PLO2":78.13,"PLO3":78.85,"PLO4":69.53,"PLO5":81.25,"PLO6":77.82,"PLO7":79,"PLO8":98.96,"PLO9":85.42,"PLO10":79.2}},{"id":"67109301079","pf":"","fn":"นางสาวลลิตา","ln":"นันกลาง","s":{"PLO1":74.33,"PLO2":80.73,"PLO3":79.49,"PLO4":73.44,"PLO5":93.75,"PLO6":88.89,"PLO7":67,"PLO8":86.46,"PLO9":79.17,"PLO10":87.6}},{"id":"67109301080","pf":"","fn":"นางสาววธิดา","ln":"ขอเหล็กกลาง","s":{"PLO1":69.7,"PLO2":79.69,"PLO3":77.72,"PLO4":69.53,"PLO5":87.5,"PLO6":85.98,"PLO7":64,"PLO8":82.29,"PLO9":79.17,"PLO10":80.2}},{"id":"67109301081","pf":"","fn":"นางสาววนิดา","ln":"จำปีหอม","s":{"PLO1":65.93,"PLO2":83.33,"PLO3":80.7,"PLO4":72.66,"PLO5":93.75,"PLO6":81.13,"PLO7":81.68,"PLO8":98.96,"PLO9":75,"PLO10":79.2}},{"id":"67109301082","pf":"","fn":"นางสาววรัญญา","ln":"แย้มสัจจา","s":{"PLO1":78.03,"PLO2":84.9,"PLO3":86.04,"PLO4":80.47,"PLO5":81.25,"PLO6":85.91,"PLO7":62.5,"PLO8":86.46,"PLO9":85.42,"PLO10":87.6}},{"id":"67109301083","pf":"","fn":"นางสาววราภรณ์","ln":"หารโยธี","s":{"PLO1":72.53,"PLO2":80.73,"PLO3":78.25,"PLO4":70.31,"PLO5":100,"PLO6":85.51,"PLO7":70,"PLO8":94.79,"PLO9":79.17,"PLO10":87.6}},{"id":"67109301084","pf":"","fn":"นางสาววริศรารัตน์","ln":"วงษ์น้อย","s":{"PLO1":71.1,"PLO2":79.69,"PLO3":78.54,"PLO4":75,"PLO5":100,"PLO6":79.69,"PLO7":76,"PLO8":83.33,"PLO9":79.17,"PLO10":79.2}},{"id":"67109301085","pf":"","fn":"นางสาววาฐินัสตรา","ln":"สร้อยไข","s":{"PLO1":63.37,"PLO2":77.6,"PLO3":72.17,"PLO4":81.25,"PLO5":87.5,"PLO6":95.89,"PLO7":82,"PLO8":80.21,"PLO9":89.58,"PLO10":79.2}},{"id":"67109301086","pf":"","fn":"นางสาววิจิตรา","ln":"สีหะวงษ์","s":{"PLO1":69.7,"PLO2":85.42,"PLO3":76.24,"PLO4":71.09,"PLO5":87.5,"PLO6":83.33,"PLO7":73,"PLO8":82.29,"PLO9":81.25,"PLO10":80.2}},{"id":"67109301087","pf":"","fn":"นางสาววิภาวินี","ln":"พะนิรัมย์","s":{"PLO1":73.3,"PLO2":97.92,"PLO3":85.15,"PLO4":74.22,"PLO5":87.5,"PLO6":88.69,"PLO7":79,"PLO8":86.46,"PLO9":93.75,"PLO10":87.6}},{"id":"67109301088","pf":"","fn":"นางสาวศวิตา","ln":"แสงมูล","s":{"PLO1":69.6,"PLO2":83.85,"PLO3":81.77,"PLO4":73.44,"PLO5":100,"PLO6":83.13,"PLO7":69.33,"PLO8":88.54,"PLO9":81.25,"PLO10":80.2}},{"id":"67109301089","pf":"","fn":"นางสาวศศิกานต์","ln":"ทองคล้าย","s":{"PLO1":68.7,"PLO2":82.81,"PLO3":82.6,"PLO4":78.91,"PLO5":81.25,"PLO6":85.31,"PLO7":67,"PLO8":90.63,"PLO9":81.25,"PLO10":79.2}},{"id":"67109301090","pf":"","fn":"นางสาวศศิเพ็ญ","ln":"ขำจันทร์","s":{"PLO1":74.13,"PLO2":86.46,"PLO3":79.89,"PLO4":83.59,"PLO5":93.75,"PLO6":93.71,"PLO7":67,"PLO8":93.75,"PLO9":83.33,"PLO10":82.2}},{"id":"67109301091","pf":"","fn":"นางสาวศิริกัญญา","ln":"เทียมทอง","s":{"PLO1":73.47,"PLO2":90.1,"PLO3":88.33,"PLO4":79.69,"PLO5":81.25,"PLO6":92.84,"PLO7":72.67,"PLO8":83.33,"PLO9":87.5,"PLO10":82.2}},{"id":"67109301092","pf":"","fn":"นางสาวศิริวรรณ","ln":"จงอ่อนกลาง","s":{"PLO1":71.87,"PLO2":88.02,"PLO3":81.47,"PLO4":78.91,"PLO5":87.5,"PLO6":93.44,"PLO7":62.5,"PLO8":78.13,"PLO9":81.25,"PLO10":85.4}},{"id":"67109301093","pf":"","fn":"นายศุภวิชญ์","ln":"คงอุ่น","s":{"PLO1":74.83,"PLO2":79.69,"PLO3":73.13,"PLO4":74.22,"PLO5":68.75,"PLO6":85.76,"PLO7":79,"PLO8":67.71,"PLO9":81.25,"PLO10":79.2}},{"id":"67109301094","pf":"","fn":"นายสรวิชญ์","ln":"โชคชัย","s":{"PLO1":68.07,"PLO2":79.69,"PLO3":78.14,"PLO4":74.22,"PLO5":68.75,"PLO6":92.71,"PLO7":72.67,"PLO8":91.67,"PLO9":79.17,"PLO10":82.2}},{"id":"67109301096","pf":"","fn":"นางสาวสาวิณี","ln":"นุชกลาง","s":{"PLO1":82.27,"PLO2":80.73,"PLO3":82.19,"PLO4":72.66,"PLO5":75,"PLO6":86.04,"PLO7":73,"PLO8":87.5,"PLO9":85.42,"PLO10":87.6}},{"id":"67109301097","pf":"","fn":"นางสาวสิรินาถ","ln":"ปานหิรัญ","s":{"PLO1":67.7,"PLO2":76.56,"PLO3":75.18,"PLO4":83.59,"PLO5":81.25,"PLO6":98.33,"PLO7":59.17,"PLO8":81.25,"PLO9":81.25,"PLO10":79.2}},{"id":"67109301098","pf":"","fn":"นางสาวสุกฤตา","ln":"ซื่อสัตย์","s":{"PLO1":70.4,"PLO2":85.94,"PLO3":86.57,"PLO4":83.59,"PLO5":93.75,"PLO6":93.84,"PLO7":84.67,"PLO8":94.79,"PLO9":81.25,"PLO10":82.2}},{"id":"67109301099","pf":"","fn":"นางสาวสุจิตรา","ln":"ถานะ","s":{"PLO1":64.2,"PLO2":82.81,"PLO3":80.09,"PLO4":76.56,"PLO5":75,"PLO6":88.69,"PLO7":62.5,"PLO8":87.5,"PLO9":79.17,"PLO10":87.6}},{"id":"67109301100","pf":"","fn":"นางสาวสุจิรา","ln":"สงวนรัมย์","s":{"PLO1":74.1,"PLO2":92.19,"PLO3":83.63,"PLO4":82.03,"PLO5":87.5,"PLO6":82,"PLO7":62.5,"PLO8":84.38,"PLO9":83.33,"PLO10":79.2}},{"id":"67109301101","pf":"","fn":"นางสาวสุชาดา","ln":"ทันโหศักดิ์","s":{"PLO1":81,"PLO2":90.1,"PLO3":87.98,"PLO4":76.56,"PLO5":75,"PLO6":80.4,"PLO7":62.5,"PLO8":78.13,"PLO9":77.08,"PLO10":79.2}},{"id":"67109301102","pf":"","fn":"นางสาวสุณิสา","ln":"ด้วงช้าง","s":{"PLO1":67.37,"PLO2":79.69,"PLO3":76.67,"PLO4":74.22,"PLO5":93.75,"PLO6":85.16,"PLO7":84.67,"PLO8":86.46,"PLO9":77.08,"PLO10":85.4}},{"id":"67109301103","pf":"","fn":"นางสาวสุทัตตา","ln":"เริงสูงเนิน","s":{"PLO1":59.4,"PLO2":78.13,"PLO3":76.04,"PLO4":75.78,"PLO5":87.5,"PLO6":85.04,"PLO7":66.68,"PLO8":85.42,"PLO9":77.08,"PLO10":79.2}},{"id":"67109301104","pf":"","fn":"นางสาวสุนิสา","ln":"รุ่นใหม่","s":{"PLO1":74.4,"PLO2":75,"PLO3":74.44,"PLO4":81.25,"PLO5":87.5,"PLO6":86.11,"PLO7":84.67,"PLO8":77.08,"PLO9":85.42,"PLO10":87.6}},{"id":"67109301105","pf":"","fn":"นางสาวสุปรียา","ln":"แก่นนาคำ","s":{"PLO1":77.27,"PLO2":93.75,"PLO3":83.91,"PLO4":82.03,"PLO5":81.25,"PLO6":91.91,"PLO7":70,"PLO8":87.5,"PLO9":91.67,"PLO10":79.2}},{"id":"67109301106","pf":"","fn":"นางสาวสุปรียา","ln":"มนตรี","s":{"PLO1":64.83,"PLO2":77.08,"PLO3":75.32,"PLO4":75.78,"PLO5":100,"PLO6":94.11,"PLO7":79,"PLO8":85.42,"PLO9":75,"PLO10":82.2}},{"id":"67109301107","pf":"","fn":"นางสาวสุภัสสร","ln":"พันมุณี","s":{"PLO1":76,"PLO2":88.54,"PLO3":79.38,"PLO4":84.38,"PLO5":87.5,"PLO6":83.07,"PLO7":62.5,"PLO8":90.63,"PLO9":81.25,"PLO10":87.6}},{"id":"67109301108","pf":"","fn":"นางสาวสุภาวดี","ln":"บรรจงศิลป์","s":{"PLO1":81.37,"PLO2":92.71,"PLO3":86.58,"PLO4":74.22,"PLO5":75,"PLO6":88.82,"PLO7":69.67,"PLO8":90.63,"PLO9":83.33,"PLO10":87.6}},{"id":"67109301109","pf":"","fn":"นายสุมิตร","ln":"ช่างบุ","s":{"PLO1":63.43,"PLO2":75,"PLO3":77.42,"PLO4":72.66,"PLO5":93.75,"PLO6":83.07,"PLO7":78.67,"PLO8":78.13,"PLO9":81.25,"PLO10":80.2}},{"id":"67109301110","pf":"","fn":"นางสาวเสาวณีย์","ln":"สำราญสุข","s":{"PLO1":71.03,"PLO2":87.5,"PLO3":80.14,"PLO4":73.44,"PLO5":81.25,"PLO6":94.31,"PLO7":62.5,"PLO8":80.21,"PLO9":85.42,"PLO10":80.2}},{"id":"67109301111","pf":"","fn":"นางสาวแสงเดือน","ln":"พออามาตร์","s":{"PLO1":76.1,"PLO2":79.69,"PLO3":82.76,"PLO4":86.72,"PLO5":75,"PLO6":97.16,"PLO7":69.67,"PLO8":84.38,"PLO9":85.42,"PLO10":85.4}},{"id":"67109301112","pf":"","fn":"นางสาวอภัสรา","ln":"ศิริมงคล","s":{"PLO1":69.7,"PLO2":81.25,"PLO3":78.69,"PLO4":76.56,"PLO5":93.75,"PLO6":85.16,"PLO7":85,"PLO8":96.88,"PLO9":81.25,"PLO10":85.4}},{"id":"67109301113","pf":"","fn":"นางสาวอภิญญา","ln":"บรรลังค์","s":{"PLO1":77.43,"PLO2":89.06,"PLO3":85.9,"PLO4":80.47,"PLO5":93.75,"PLO6":96.49,"PLO7":70,"PLO8":86.46,"PLO9":75,"PLO10":85.4}},{"id":"67109301114","pf":"","fn":"นางสาวอภิญญา","ln":"อาสาสู้","s":{"PLO1":73.37,"PLO2":89.06,"PLO3":80.69,"PLO4":77.34,"PLO5":87.5,"PLO6":91.6,"PLO7":67,"PLO8":93.75,"PLO9":83.33,"PLO10":87.6}},{"id":"67109301115","pf":"","fn":"นางสาวอรทัย","ln":"มะลิซ้อน","s":{"PLO1":59.4,"PLO2":73.44,"PLO3":79.2,"PLO4":85.94,"PLO5":81.25,"PLO6":92.64,"PLO7":62.5,"PLO8":91.67,"PLO9":75,"PLO10":85.4}},{"id":"67109301116","pf":"","fn":"นางสาวอรวรรณ","ln":"ถ่อนสันเทียะ","s":{"PLO1":70.5,"PLO2":83.85,"PLO3":77.86,"PLO4":75,"PLO5":81.25,"PLO6":83.69,"PLO7":88,"PLO8":78.13,"PLO9":87.5,"PLO10":79.2}},{"id":"67109301117","pf":"","fn":"นางสาวอรอานนท์","ln":"คงคารักษ์","s":{"PLO1":73.93,"PLO2":86.46,"PLO3":81.67,"PLO4":74.22,"PLO5":93.75,"PLO6":94.11,"PLO7":63.67,"PLO8":89.58,"PLO9":91.67,"PLO10":82.2}},{"id":"67109301118","pf":"","fn":"นางสาวอาพัชรา","ln":"นรินนอก","s":{"PLO1":69.97,"PLO2":81.25,"PLO3":77.76,"PLO4":75,"PLO5":87.5,"PLO6":94.44,"PLO7":69.67,"PLO8":82.29,"PLO9":77.08,"PLO10":80.2}},{"id":"67109301119","pf":"","fn":"นางสาวอารดา","ln":"คำลือไชย","s":{"PLO1":67.87,"PLO2":97.92,"PLO3":85.6,"PLO4":84.38,"PLO5":87.5,"PLO6":87.89,"PLO7":73,"PLO8":82.29,"PLO9":79.17,"PLO10":79.2}},{"id":"67109301120","pf":"","fn":"นางสาวอารียา","ln":"กุยราพะเนาว์","s":{"PLO1":79.53,"PLO2":80.21,"PLO3":82.97,"PLO4":82.03,"PLO5":87.5,"PLO6":91.91,"PLO7":94,"PLO8":87.5,"PLO9":85.42,"PLO10":79.2}},{"id":"67109301095","pf":"","fn":"นายสหรัฐ","ln":"สิงหา","s":{}}]},"3":{"year":3,"run":"รุ่น 46","plos":["PLO1","PLO2","PLO3","PLO4","PLO5","PLO6","PLO7","PLO8","PLO9","PLO10"],"students":[{"id":"65109301043","pf":"","fn":"นางสาวธัญภัค","ln":"แสงสุข","s":{"PLO1":69.39,"PLO2":83.49,"PLO3":89.65,"PLO4":78.95,"PLO5":74.94,"PLO6":80.87,"PLO7":72.7,"PLO8":73.34,"PLO9":92.56,"PLO10":100}},{"id":"65109301085","pf":"","fn":"นางสาวรพีพรรณ","ln":"ล่อกิม","s":{"PLO1":71.16,"PLO2":82.74,"PLO3":89.69,"PLO4":79.3,"PLO5":78.98,"PLO6":86.08,"PLO7":81.94,"PLO8":83.62,"PLO9":90.77,"PLO10":83.33}},{"id":"65109301086","pf":"","fn":"นางสาวรวีวรรณ","ln":"ล่อกิม","s":{"PLO1":71.66,"PLO2":83.48,"PLO3":89.69,"PLO4":80.01,"PLO5":84.48,"PLO6":82.46,"PLO7":78.86,"PLO8":80.37,"PLO9":90.18,"PLO10":83.33}},{"id":"66109301002","pf":"","fn":"นางสาวกรกนก","ln":"ศรีน้ำเงิน","s":{"PLO1":65.69,"PLO2":78.41,"PLO3":82.35,"PLO4":77.1,"PLO5":74.63,"PLO6":81.54,"PLO7":80.64,"PLO8":77.43,"PLO9":77.38,"PLO10":75}},{"id":"66109301003","pf":"","fn":"นายกฤษณพงศ์","ln":"หระไชย","s":{"PLO1":66.06,"PLO2":77.94,"PLO3":85.69,"PLO4":78.88,"PLO5":83.37,"PLO6":87.17,"PLO7":81.89,"PLO8":86.56,"PLO9":86.31,"PLO10":91.67}},{"id":"66109301004","pf":"","fn":"นางสาวกัญญาณัฐ","ln":"ยิ่งเทียมศักดิ์","s":{"PLO1":66.09,"PLO2":77.86,"PLO3":82.04,"PLO4":76.65,"PLO5":83.82,"PLO6":84.46,"PLO7":81.8,"PLO8":91.69,"PLO9":75.59,"PLO10":83.33}},{"id":"66109301005","pf":"","fn":"นางสาวกัญญาวัลย์","ln":"ช่วยประคอง","s":{"PLO1":66.49,"PLO2":81.72,"PLO3":84,"PLO4":78.33,"PLO5":82.27,"PLO6":84.21,"PLO7":82.3,"PLO8":81.68,"PLO9":86.91,"PLO10":100}},{"id":"66109301006","pf":"","fn":"นางสาวกัลยาณี","ln":"เป็นตามวา","s":{"PLO1":65.69,"PLO2":81.79,"PLO3":86.04,"PLO4":80.18,"PLO5":79.9,"PLO6":86.71,"PLO7":86.13,"PLO8":85.07,"PLO9":91.67,"PLO10":91.67}},{"id":"66109301008","pf":"","fn":"นางสาวกานติมา","ln":"แสงนาค","s":{"PLO1":66.46,"PLO2":79.96,"PLO3":86.56,"PLO4":80.86,"PLO5":78.37,"PLO6":90.25,"PLO7":77.48,"PLO8":80.02,"PLO9":76.79,"PLO10":83.33}},{"id":"66109301009","pf":"","fn":"นางสาวกานติมา","ln":"หนักแน่น","s":{"PLO1":64.51,"PLO2":78.27,"PLO3":84.28,"PLO4":80.86,"PLO5":80.15,"PLO6":84.21,"PLO7":85.84,"PLO8":78.29,"PLO9":89.88,"PLO10":83.33}},{"id":"66109301010","pf":"","fn":"นางสาวกุลวดี","ln":"สละกูล","s":{"PLO1":70.24,"PLO2":83.51,"PLO3":85.83,"PLO4":82.35,"PLO5":82,"PLO6":87.48,"PLO7":82.86,"PLO8":80.02,"PLO9":91.96,"PLO10":83.33}},{"id":"66109301011","pf":"","fn":"นางสาวกุลสตรี","ln":"ชมชื่น","s":{"PLO1":69.96,"PLO2":80.87,"PLO3":88.5,"PLO4":80.37,"PLO5":77.88,"PLO6":85.12,"PLO7":88.55,"PLO8":78.23,"PLO9":90.48,"PLO10":91.67}},{"id":"66109301012","pf":"","fn":"นายคมสันต์","ln":"แสงพรึก","s":{"PLO1":66.81,"PLO2":81.18,"PLO3":84.16,"PLO4":80.2,"PLO5":80.14,"PLO6":84.56,"PLO7":85.29,"PLO8":79.59,"PLO9":84.82,"PLO10":100}},{"id":"66109301013","pf":"","fn":"นางสาวจิณณพัฒ","ln":"ผลโภค","s":{"PLO1":66.89,"PLO2":81.23,"PLO3":89.81,"PLO4":79.29,"PLO5":81.2,"PLO6":87.27,"PLO7":84.03,"PLO8":82.37,"PLO9":88.39,"PLO10":100}},{"id":"66109301014","pf":"","fn":"นางสาวจินตนา","ln":"เพลินบุญ","s":{"PLO1":68.19,"PLO2":82.64,"PLO3":84.39,"PLO4":81.96,"PLO5":83.17,"PLO6":86.88,"PLO7":83.91,"PLO8":87.16,"PLO9":79.76,"PLO10":83.33}},{"id":"66109301015","pf":"","fn":"นางสาวจิราพร","ln":"ศรแก้วดารา","s":{"PLO1":66.49,"PLO2":84.66,"PLO3":90.26,"PLO4":81.59,"PLO5":71.94,"PLO6":88.96,"PLO7":87.61,"PLO8":82.83,"PLO9":91.07,"PLO10":83.33}},{"id":"66109301016","pf":"","fn":"นางสาวจุฑาทิพย์","ln":"แสนใจ","s":{"PLO1":76.1,"PLO2":83.97,"PLO3":88.95,"PLO4":82.62,"PLO5":82.15,"PLO6":88.71,"PLO7":91.25,"PLO8":85.49,"PLO9":88.69,"PLO10":83.33}},{"id":"66109301017","pf":"","fn":"นางสาวจุฑามาศ","ln":"ทองละมูล","s":{"PLO1":65.64,"PLO2":84.79,"PLO3":89.85,"PLO4":83.19,"PLO5":80.57,"PLO6":87.71,"PLO7":91.31,"PLO8":94.04,"PLO9":90.77,"PLO10":83.33}},{"id":"66109301018","pf":"","fn":"นางสาวจุฬาลักษณ์","ln":"วังคะวิน","s":{"PLO1":58.89,"PLO2":79.09,"PLO3":88.32,"PLO4":77.54,"PLO5":71.16,"PLO6":80.88,"PLO7":81.18,"PLO8":85.54,"PLO9":84.82,"PLO10":83.33}},{"id":"66109301019","pf":"","fn":"นางสาวชฎาพร","ln":"พลเผือก","s":{"PLO1":71.56,"PLO2":81.55,"PLO3":89.89,"PLO4":84.21,"PLO5":76.1,"PLO6":90.96,"PLO7":80.27,"PLO8":81.68,"PLO9":86.91,"PLO10":100}},{"id":"66109301020","pf":"","fn":"นางสาวชนม์นิภา","ln":"เดิมสมาน","s":{"PLO1":65.29,"PLO2":81.53,"PLO3":86.46,"PLO4":76.71,"PLO5":83.78,"PLO6":86.65,"PLO7":73.86,"PLO8":87.52,"PLO9":79.17,"PLO10":83.33}},{"id":"66109301021","pf":"","fn":"นางสาวชนัญชิดา","ln":"หุ้มไหม","s":{"PLO1":69.4,"PLO2":80.52,"PLO3":85.68,"PLO4":80.63,"PLO5":73.43,"PLO6":80.9,"PLO7":77.43,"PLO8":82.57,"PLO9":84.52,"PLO10":83.33}},{"id":"66109301022","pf":"","fn":"นางสาวชนาภรณ์","ln":"จันทะน้อย","s":{"PLO1":70.06,"PLO2":79.16,"PLO3":87.54,"PLO4":80.55,"PLO5":78.44,"PLO6":84.88,"PLO7":87.61,"PLO8":85.76,"PLO9":82.74,"PLO10":66.67}},{"id":"66109301023","pf":"","fn":"นางสาวชัญญานุช","ln":"เลิศเมือง","s":{"PLO1":65.69,"PLO2":80.06,"PLO3":87.57,"PLO4":76.62,"PLO5":79.68,"PLO6":89.67,"PLO7":81.43,"PLO8":80.29,"PLO9":84.52,"PLO10":100}},{"id":"66109301024","pf":"","fn":"นางสาวชุติมน","ln":"ฉอ้อนโฉม","s":{"PLO1":66.89,"PLO2":79.06,"PLO3":86.65,"PLO4":77.72,"PLO5":76.5,"PLO6":90.94,"PLO7":81.88,"PLO8":83.36,"PLO9":92.26,"PLO10":83.33}},{"id":"66109301025","pf":"","fn":"นางสาวโชติกา","ln":"ขันทอง","s":{"PLO1":65.64,"PLO2":78.48,"PLO3":83.98,"PLO4":80.53,"PLO5":80.05,"PLO6":88.04,"PLO7":77.07,"PLO8":87.22,"PLO9":86.91,"PLO10":83.33}},{"id":"66109301026","pf":"","fn":"นางสาวญาณภัทร","ln":"จันทร์แจ่มฟ้า","s":{"PLO1":67.69,"PLO2":80.05,"PLO3":90.72,"PLO4":80.94,"PLO5":80.83,"PLO6":89.48,"PLO7":85.11,"PLO8":77.34,"PLO9":86.91,"PLO10":91.67}},{"id":"66109301027","pf":"","fn":"นางสาวฐิติกา","ln":"ประภาพันธ์","s":{"PLO1":61.29,"PLO2":78.45,"PLO3":86.85,"PLO4":75.82,"PLO5":78.91,"PLO6":85.54,"PLO7":84.09,"PLO8":82.72,"PLO9":84.82,"PLO10":83.33}},{"id":"66109301028","pf":"","fn":"นางสาวฐิติรัตน์","ln":"เพชรดี","s":{"PLO1":64.49,"PLO2":86.24,"PLO3":88.9,"PLO4":81.12,"PLO5":75.54,"PLO6":87.52,"PLO7":82.14,"PLO8":82.4,"PLO9":86.91,"PLO10":91.67}},{"id":"66109301029","pf":"","fn":"นางสาวณัชชา","ln":"อินนุ่มพันธุ์","s":{"PLO1":67.64,"PLO2":79.77,"PLO3":86.77,"PLO4":80.37,"PLO5":77.76,"PLO6":88.37,"PLO7":78.64,"PLO8":77.34,"PLO9":84.82,"PLO10":91.67}},{"id":"66109301030","pf":"","fn":"นางสาวณัฐชญา","ln":"เทียนขาว","s":{"PLO1":68.44,"PLO2":78.22,"PLO3":82.33,"PLO4":75.61,"PLO5":73.58,"PLO6":88.56,"PLO7":77.69,"PLO8":79.51,"PLO9":80.66,"PLO10":66.67}},{"id":"66109301031","pf":"","fn":"นายณัฐชนน","ln":"เฉลิมทอง","s":{"PLO1":63.69,"PLO2":80.12,"PLO3":88.2,"PLO4":77.96,"PLO5":77.77,"PLO6":83.92,"PLO7":89.47,"PLO8":73.34,"PLO9":83.33,"PLO10":100}},{"id":"66109301032","pf":"","fn":"นางสาวณัฐชา","ln":"เมตตา","s":{"PLO1":70.29,"PLO2":82.83,"PLO3":87.23,"PLO4":83.22,"PLO5":80.24,"PLO6":92.15,"PLO7":82.93,"PLO8":78.32,"PLO9":84.82,"PLO10":83.33}},{"id":"66109301033","pf":"","fn":"นายณัฐชานนท์","ln":"หลัว","s":{"PLO1":67.24,"PLO2":84.39,"PLO3":92.6,"PLO4":79.74,"PLO5":76.8,"PLO6":87.54,"PLO7":88.55,"PLO8":82.1,"PLO9":88.69,"PLO10":83.33}},{"id":"66109301034","pf":"","fn":"นางสาวณัฐนรี","ln":"สุมณฑา","s":{"PLO1":66.49,"PLO2":79.08,"PLO3":89.38,"PLO4":80.19,"PLO5":77.5,"PLO6":88.46,"PLO7":89.56,"PLO8":75.69,"PLO9":88.99,"PLO10":75}},{"id":"66109301036","pf":"","fn":"นางสาวดวงจันทรา","ln":"แก้วภักดี","s":{"PLO1":75.64,"PLO2":83.31,"PLO3":86.54,"PLO4":82.99,"PLO5":81.93,"PLO6":92,"PLO7":86.72,"PLO8":78.67,"PLO9":91.07,"PLO10":75}},{"id":"66109301037","pf":"","fn":"นางสาวดาริกา","ln":"ไชยสวาสดิ์","s":{"PLO1":65.66,"PLO2":78.6,"PLO3":86.33,"PLO4":75.19,"PLO5":81.71,"PLO6":89.46,"PLO7":82.21,"PLO8":76.59,"PLO9":83.93,"PLO10":75}},{"id":"66109301038","pf":"","fn":"นางสาวทิภาพร","ln":"ยนต์ศิริ","s":{"PLO1":68.41,"PLO2":79.99,"PLO3":87.92,"PLO4":82.52,"PLO5":82.76,"PLO6":90.04,"PLO7":85.18,"PLO8":82.45,"PLO9":88.99,"PLO10":83.33}},{"id":"66109301039","pf":"","fn":"นางสาวธณัชชา","ln":"ใสสุทธิ์","s":{"PLO1":69.61,"PLO2":80.27,"PLO3":85.06,"PLO4":79.49,"PLO5":82.81,"PLO6":84.31,"PLO7":84.04,"PLO8":85.71,"PLO9":84.82,"PLO10":83.33}},{"id":"66109301040","pf":"","fn":"นางสาวธนพร","ln":"แก้วเกิด","s":{"PLO1":68.14,"PLO2":81.82,"PLO3":90.11,"PLO4":76.92,"PLO5":78.17,"PLO6":83.15,"PLO7":82.3,"PLO8":75.58,"PLO9":85.12,"PLO10":83.33}},{"id":"66109301041","pf":"","fn":"นางสาวธนัญญา","ln":"สมงาม","s":{"PLO1":69.69,"PLO2":81.43,"PLO3":88.06,"PLO4":79.93,"PLO5":82.09,"PLO6":86.75,"PLO7":84.11,"PLO8":71.26,"PLO9":80.66,"PLO10":100}},{"id":"66109301042","pf":"","fn":"นายธารนที","ln":"บุญเลิศ","s":{"PLO1":74.9,"PLO2":88.87,"PLO3":89.92,"PLO4":87.47,"PLO5":84.27,"PLO6":92.73,"PLO7":94.18,"PLO8":82.37,"PLO9":95.83,"PLO10":100}},{"id":"66109301043","pf":"","fn":"นางสาวธารศิริ","ln":"ยอดไธสง","s":{"PLO1":68.81,"PLO2":84.03,"PLO3":90.31,"PLO4":81.86,"PLO5":77.47,"PLO6":90.46,"PLO7":82.68,"PLO8":81.59,"PLO9":91.96,"PLO10":83.33}},{"id":"66109301044","pf":"","fn":"นางสาวนงนภัส","ln":"สวยสม","s":{"PLO1":69.64,"PLO2":82.19,"PLO3":85.69,"PLO4":77.87,"PLO5":78.51,"PLO6":91.42,"PLO7":76.71,"PLO8":77.48,"PLO9":86.31,"PLO10":75}},{"id":"66109301045","pf":"","fn":"นางสาวนนทิยา","ln":"เชื้อจาด","s":{"PLO1":68.28,"PLO2":83.19,"PLO3":93.94,"PLO4":83.83,"PLO5":76.77,"PLO6":86.63,"PLO7":80.63,"PLO8":83.14,"PLO9":84.23,"PLO10":83.33}},{"id":"66109301046","pf":"","fn":"นางสาวนรีพร","ln":"กิ่งไทร","s":{"PLO1":71.76,"PLO2":85.66,"PLO3":88.97,"PLO4":84.03,"PLO5":79.81,"PLO6":92.29,"PLO7":86.23,"PLO8":78.23,"PLO9":88.69,"PLO10":91.67}},{"id":"66109301047","pf":"","fn":"นางสาวนฤภร","ln":"พินจงสกุลดิษฐ","s":{"PLO1":67.69,"PLO2":80.92,"PLO3":86.54,"PLO4":83.65,"PLO5":77,"PLO6":87.15,"PLO7":86.54,"PLO8":77.51,"PLO9":80.95,"PLO10":100}},{"id":"66109301048","pf":"","fn":"นางสาวนวรินทร์","ln":"มุ่งกลาง","s":{"PLO1":66.76,"PLO2":80.55,"PLO3":92.32,"PLO4":80.82,"PLO5":78.91,"PLO6":87.29,"PLO7":76.25,"PLO8":83.14,"PLO9":80.66,"PLO10":91.67}},{"id":"66109301049","pf":"","fn":"นางสาวนันท์นพัฒน์","ln":"แดงประดิษฐ์","s":{"PLO1":61.69,"PLO2":79.43,"PLO3":88.57,"PLO4":78.59,"PLO5":78.06,"PLO6":88.04,"PLO7":88.73,"PLO8":77.43,"PLO9":90.48,"PLO10":66.67}},{"id":"66109301050","pf":"","fn":"นางสาวนันท์รมัย","ln":"นาคเสวกนิธิศ","s":{"PLO1":66.46,"PLO2":83.44,"PLO3":90.42,"PLO4":83.65,"PLO5":78.79,"PLO6":89.62,"PLO7":82.32,"PLO8":81.5,"PLO9":81.55,"PLO10":91.67}},{"id":"66109301051","pf":"","fn":"นางสาวนาฏฑรีย์","ln":"ฤกษ์เกษม","s":{"PLO1":67.11,"PLO2":85.82,"PLO3":88.58,"PLO4":84.44,"PLO5":79.74,"PLO6":90.87,"PLO7":84.47,"PLO8":82.4,"PLO9":96.13,"PLO10":91.67}},{"id":"66109301052","pf":"","fn":"นางสาวน้ำฝน","ln":"เมืองจันทร์","s":{"PLO1":69.11,"PLO2":80.41,"PLO3":86.43,"PLO4":78.11,"PLO5":80.26,"PLO6":88.21,"PLO7":81.09,"PLO8":75.69,"PLO9":93.75,"PLO10":75}},{"id":"66109301053","pf":"","fn":"นางสาวบุษบา","ln":"ชื่นเชาวกิจ","s":{"PLO1":61.29,"PLO2":75.66,"PLO3":83.94,"PLO4":77.34,"PLO5":72.96,"PLO6":77.21,"PLO7":87.64,"PLO8":77.94,"PLO9":90.48,"PLO10":83.33}},{"id":"66109301054","pf":"","fn":"นางสาวปกรณัฐ","ln":"เขียวสมบูรณ์","s":{"PLO1":64.89,"PLO2":81.47,"PLO3":87.82,"PLO4":81.11,"PLO5":77.32,"PLO6":90.19,"PLO7":91.05,"PLO8":87.79,"PLO9":84.82,"PLO10":83.33}},{"id":"66109301055","pf":"","fn":"นางสาวปณิตา","ln":"จันทรโชติ","s":{"PLO1":74.56,"PLO2":82.41,"PLO3":90.54,"PLO4":83.89,"PLO5":77.5,"PLO6":88.17,"PLO7":85,"PLO8":89.88,"PLO9":79.76,"PLO10":83.33}},{"id":"66109301056","pf":"","fn":"นางสาวประกายพร","ln":"ยอดคีรียง","s":{"PLO1":67.64,"PLO2":84.21,"PLO3":94.9,"PLO4":81.02,"PLO5":76.26,"PLO6":88.33,"PLO7":95.61,"PLO8":82.42,"PLO9":92.86,"PLO10":91.67}},{"id":"66109301057","pf":"","fn":"นางสาวปวัณรัตน์","ln":"ตรีเข้ม","s":{"PLO1":72.23,"PLO2":79.76,"PLO3":85.45,"PLO4":78.49,"PLO5":76.99,"PLO6":92.92,"PLO7":82.77,"PLO8":76.59,"PLO9":80.36,"PLO10":83.33}},{"id":"66109301058","pf":"","fn":"นางสาวปวีณา","ln":"ข้อวันนา","s":{"PLO1":69.91,"PLO2":79.72,"PLO3":82.41,"PLO4":78.79,"PLO5":75.79,"PLO6":89.42,"PLO7":83.32,"PLO8":83.61,"PLO9":84.82,"PLO10":100}},{"id":"66109301059","pf":"","fn":"นางสาวปวีณา","ln":"บัวจันทร์","s":{"PLO1":68.79,"PLO2":84.16,"PLO3":89.18,"PLO4":85.7,"PLO5":78.12,"PLO6":85.62,"PLO7":90.23,"PLO8":82.09,"PLO9":80.36,"PLO10":83.33}},{"id":"66109301060","pf":"","fn":"นางสาวปัทฐากรณ์","ln":"โหลสกุล","s":{"PLO1":65.29,"PLO2":78.96,"PLO3":89.01,"PLO4":76.07,"PLO5":73.32,"PLO6":83.23,"PLO7":78.04,"PLO8":81.2,"PLO9":80.36,"PLO10":91.67}},{"id":"66109301062","pf":"","fn":"นางสาวปิยวรรณ","ln":"คำแก้ว","s":{"PLO1":68.24,"PLO2":82.57,"PLO3":84.4,"PLO4":80.76,"PLO5":81.04,"PLO6":86.92,"PLO7":88.98,"PLO8":85.69,"PLO9":88.69,"PLO10":83.33}},{"id":"66109301063","pf":"","fn":"นางสาวพชรวรรณ","ln":"ทรัพย์สมบัติ","s":{"PLO1":67.24,"PLO2":82.02,"PLO3":87.31,"PLO4":80.94,"PLO5":77.43,"PLO6":89.48,"PLO7":90.25,"PLO8":77.78,"PLO9":84.23,"PLO10":83.33}},{"id":"66109301064","pf":"","fn":"นางสาวพนิดา","ln":"รุ่งเรืองพิพัฒน์","s":{"PLO1":65.69,"PLO2":79.17,"PLO3":87.24,"PLO4":77.91,"PLO5":80.75,"PLO6":89.02,"PLO7":84.61,"PLO8":85.04,"PLO9":89.88,"PLO10":83.33}},{"id":"66109301065","pf":"","fn":"นางสาวพรแก้ว","ln":"ไทยอ่อน","s":{"PLO1":68.04,"PLO2":82.7,"PLO3":86.46,"PLO4":84.98,"PLO5":87.34,"PLO6":95.46,"PLO7":86.54,"PLO8":80.75,"PLO9":88.09,"PLO10":100}},{"id":"66109301066","pf":"","fn":"นางสาวพลอยชมภู","ln":"เพ็ชร์แสงศรี","s":{"PLO1":61.29,"PLO2":78.27,"PLO3":85.8,"PLO4":75.87,"PLO5":78.06,"PLO6":86.86,"PLO7":81.06,"PLO8":78.28,"PLO9":88.09,"PLO10":83.33}},{"id":"66109301067","pf":"","fn":"นางสาวพัชราภรณ์","ln":"ทองคำ","s":{"PLO1":61.29,"PLO2":78.32,"PLO3":84.14,"PLO4":75.76,"PLO5":81.49,"PLO6":84.27,"PLO7":91.59,"PLO8":76.15,"PLO9":82.14,"PLO10":91.67}},{"id":"66109301068","pf":"","fn":"นางสาวพัชราภรณ์","ln":"สุทธิธรรม","s":{"PLO1":68.47,"PLO2":81.43,"PLO3":83.47,"PLO4":81.67,"PLO5":78.81,"PLO6":87.67,"PLO7":86.41,"PLO8":82.4,"PLO9":82.44,"PLO10":91.67}},{"id":"66109301069","pf":"","fn":"นางสาวพิชญธิดา","ln":"จันทรัสสะ","s":{"PLO1":68.54,"PLO2":82,"PLO3":88.99,"PLO4":82,"PLO5":82.53,"PLO6":90.71,"PLO7":84.81,"PLO8":79.51,"PLO9":85.12,"PLO10":100}},{"id":"66109301070","pf":"","fn":"นางสาวพิชญา","ln":"ยังคุ้มญาติ","s":{"PLO1":67.99,"PLO2":83.14,"PLO3":88.02,"PLO4":84.47,"PLO5":85.67,"PLO6":95.42,"PLO7":83.43,"PLO8":86,"PLO9":89.58,"PLO10":100}},{"id":"66109301071","pf":"","fn":"นางสาวพิมพ์ชนก","ln":"ทองพันธ์","s":{"PLO1":66.41,"PLO2":81.21,"PLO3":90.07,"PLO4":79.11,"PLO5":76.34,"PLO6":88.62,"PLO7":85.07,"PLO8":81.92,"PLO9":82.44,"PLO10":100}},{"id":"66109301072","pf":"","fn":"นางสาวพิมพิศา","ln":"ใจกล้า","s":{"PLO1":65.66,"PLO2":79.46,"PLO3":87.85,"PLO4":77.66,"PLO5":85.36,"PLO6":90.11,"PLO7":82.64,"PLO8":81.97,"PLO9":83.93,"PLO10":100}},{"id":"66109301073","pf":"","fn":"นางสาวเพ็ญพิชชา","ln":"โพดภักดี","s":{"PLO1":61.29,"PLO2":77.5,"PLO3":87.31,"PLO4":80.46,"PLO5":83.9,"PLO6":86.44,"PLO7":82.88,"PLO8":85.86,"PLO9":84.23,"PLO10":100}},{"id":"66109301074","pf":"","fn":"นางสาวฟ้าใส","ln":"ทะสกุล","s":{"PLO1":61.29,"PLO2":83.2,"PLO3":88.5,"PLO4":85.91,"PLO5":77.68,"PLO6":93.33,"PLO7":88.39,"PLO8":83.46,"PLO9":83.04,"PLO10":83.33}},{"id":"66109301075","pf":"","fn":"นางสาวภัทรกาญจน์","ln":"มั่นคงดี","s":{"PLO1":64.09,"PLO2":79.72,"PLO3":82.17,"PLO4":78.51,"PLO5":72.65,"PLO6":81.21,"PLO7":73.86,"PLO8":71.26,"PLO9":89.88,"PLO10":100}},{"id":"66109301076","pf":"","fn":"นางสาวภัทรพรรณ","ln":"บัวสรวง","s":{"PLO1":61.29,"PLO2":82.84,"PLO3":90.45,"PLO4":80.05,"PLO5":73.3,"PLO6":86.17,"PLO7":80.8,"PLO8":76.24,"PLO9":100,"PLO10":66.67}},{"id":"66109301077","pf":"","fn":"นางสาวมธุรดา","ln":"อ่างงาม","s":{"PLO1":62.04,"PLO2":80.11,"PLO3":88.42,"PLO4":81.25,"PLO5":81.64,"PLO6":87.58,"PLO7":84.93,"PLO8":84.54,"PLO9":90.18,"PLO10":83.33}},{"id":"66109301078","pf":"","fn":"นางสาวมนัสวี","ln":"เทพสถิตย์","s":{"PLO1":69.41,"PLO2":84.54,"PLO3":89.59,"PLO4":84.92,"PLO5":75.06,"PLO6":92.83,"PLO7":90.88,"PLO8":77.51,"PLO9":98.21,"PLO10":100}},{"id":"66109301079","pf":"","fn":"นางสาวมาริสา","ln":"สุขพันธ์","s":{"PLO1":66.46,"PLO2":79.65,"PLO3":89.56,"PLO4":77.5,"PLO5":77.84,"PLO6":90.08,"PLO7":80.73,"PLO8":79.51,"PLO9":77.38,"PLO10":100}},{"id":"66109301080","pf":"","fn":"นายเมธิส","ln":"ชื่นจินดา","s":{"PLO1":66.46,"PLO2":83.87,"PLO3":89.01,"PLO4":79.64,"PLO5":82.2,"PLO6":90.98,"PLO7":86.04,"PLO8":87.39,"PLO9":94.05,"PLO10":83.33}},{"id":"66109301081","pf":"","fn":"นางสาวโยธิกา","ln":"บุตรสะสม","s":{"PLO1":65.69,"PLO2":79.52,"PLO3":88.27,"PLO4":79.28,"PLO5":78.53,"PLO6":86.42,"PLO7":92.57,"PLO8":83.89,"PLO9":86.61,"PLO10":100}},{"id":"66109301082","pf":"","fn":"นางสาวรวิภา","ln":"จงนอก","s":{"PLO1":65.29,"PLO2":80.4,"PLO3":87.5,"PLO4":78.91,"PLO5":78.51,"PLO6":83.71,"PLO7":89.96,"PLO8":79.86,"PLO9":77.98,"PLO10":75}},{"id":"66109301083","pf":"","fn":"นางสาวระพีพรรณ","ln":"จันทร์ต้น","s":{"PLO1":62.49,"PLO2":76.69,"PLO3":90.56,"PLO4":78.33,"PLO5":81.3,"PLO6":87.4,"PLO7":79.48,"PLO8":80.37,"PLO9":81.84,"PLO10":83.33}},{"id":"66109301084","pf":"","fn":"นางสาวรัตติกาล","ln":"สุขชาติ","s":{"PLO1":61.66,"PLO2":78.61,"PLO3":85.64,"PLO4":75.73,"PLO5":78.95,"PLO6":86.71,"PLO7":82.4,"PLO8":80.94,"PLO9":84.52,"PLO10":100}},{"id":"66109301085","pf":"","fn":"นางสาวรัตนาภรณ์","ln":"เที่ยงอินทร์","s":{"PLO1":64.49,"PLO2":80.32,"PLO3":89.46,"PLO4":79.21,"PLO5":79.56,"PLO6":81.06,"PLO7":86.63,"PLO8":80.75,"PLO9":88.39,"PLO10":83.33}},{"id":"66109301086","pf":"","fn":"นางสาวรินลดา","ln":"พรมมี","s":{"PLO1":66.76,"PLO2":75.72,"PLO3":88.69,"PLO4":81.91,"PLO5":86.28,"PLO6":83.42,"PLO7":81.68,"PLO8":79.86,"PLO9":75.59,"PLO10":91.67}},{"id":"66109301087","pf":"","fn":"นางสาวลภัสรดา","ln":"เตชะนันท์","s":{"PLO1":62.79,"PLO2":76.26,"PLO3":84.36,"PLO4":75.69,"PLO5":75.23,"PLO6":85.56,"PLO7":74.27,"PLO8":81.38,"PLO9":86.91,"PLO10":83.33}},{"id":"66109301088","pf":"","fn":"นางสาวลลิตวดี","ln":"พวงทอง","s":{"PLO1":66.09,"PLO2":81.11,"PLO3":88.34,"PLO4":80.27,"PLO5":82.68,"PLO6":94.29,"PLO7":87.2,"PLO8":80.29,"PLO9":91.07,"PLO10":100}},{"id":"66109301089","pf":"","fn":"นายวชิรศักดิ์","ln":"วงค์ภักดี","s":{"PLO1":70.44,"PLO2":84.68,"PLO3":95.09,"PLO4":82.56,"PLO5":81.61,"PLO6":92.67,"PLO7":87.64,"PLO8":74.45,"PLO9":86.61,"PLO10":83.33}},{"id":"66109301090","pf":"","fn":"นางสาววณัฐณิชา","ln":"ก้านแก้ว","s":{"PLO1":69.05,"PLO2":81.01,"PLO3":91.29,"PLO4":79.89,"PLO5":73.84,"PLO6":84.69,"PLO7":90.78,"PLO8":83.46,"PLO9":90.48,"PLO10":83.33}},{"id":"66109301091","pf":"","fn":"นางสาววรรณกานต์","ln":"กันทริกา","s":{"PLO1":65.29,"PLO2":76.79,"PLO3":84.17,"PLO4":79.5,"PLO5":83.89,"PLO6":88.81,"PLO7":89.25,"PLO8":80.37,"PLO9":83.93,"PLO10":83.33}},{"id":"66109301092","pf":"","fn":"นางสาววรรณษา","ln":"ประกอบทรัพย์","s":{"PLO1":70.46,"PLO2":81.49,"PLO3":89.06,"PLO4":77.61,"PLO5":79.25,"PLO6":86.5,"PLO7":76.18,"PLO8":79.42,"PLO9":84.52,"PLO10":91.67}},{"id":"66109301093","pf":"","fn":"นางสาววรัญญา","ln":"บรรพเชิด","s":{"PLO1":67.29,"PLO2":79.09,"PLO3":80.04,"PLO4":78.99,"PLO5":76.08,"PLO6":83.54,"PLO7":77.78,"PLO8":86.59,"PLO9":90.77,"PLO10":83.33}},{"id":"66109301094","pf":"","fn":"นางสาววรินทร์ธนาตย์","ln":"บุตะเคียน","s":{"PLO1":64.09,"PLO2":77.41,"PLO3":84.59,"PLO4":76.4,"PLO5":76.91,"PLO6":77.52,"PLO7":76.09,"PLO8":80.37,"PLO9":88.69,"PLO10":83.33}},{"id":"66109301095","pf":"","fn":"นางสาววันวิสา","ln":"แก้วขาว","s":{"PLO1":67.24,"PLO2":79.72,"PLO3":88.35,"PLO4":76.95,"PLO5":74.48,"PLO6":88.02,"PLO7":79.82,"PLO8":75.43,"PLO9":84.52,"PLO10":100}},{"id":"66109301096","pf":"","fn":"นางสาววันวิสา","ln":"อนุรักษ์","s":{"PLO1":65.29,"PLO2":79.66,"PLO3":90.3,"PLO4":78.38,"PLO5":77.75,"PLO6":87.81,"PLO7":92.75,"PLO8":80.02,"PLO9":90.77,"PLO10":83.33}},{"id":"66109301097","pf":"","fn":"นางสาววิมลรัตน์","ln":"อยู่ชม","s":{"PLO1":65.24,"PLO2":81.36,"PLO3":87.77,"PLO4":76.68,"PLO5":85.49,"PLO6":100.25,"PLO7":81.61,"PLO8":80.94,"PLO9":86.61,"PLO10":100}},{"id":"66109301098","pf":"","fn":"นางสาวแวแย","ln":"กอและ","s":{"PLO1":68.04,"PLO2":83.28,"PLO3":87.98,"PLO4":84.89,"PLO5":85.33,"PLO6":100.04,"PLO7":85.38,"PLO8":76.59,"PLO9":92.26,"PLO10":83.33}},{"id":"66109301099","pf":"","fn":"นายศรากร","ln":"แก้วมณี","s":{"PLO1":69.59,"PLO2":80.85,"PLO3":84.74,"PLO4":77.21,"PLO5":81.14,"PLO6":87.52,"PLO7":79.27,"PLO8":79.51,"PLO9":75,"PLO10":66.67}},{"id":"66109301100","pf":"","fn":"นางสาวศศินันทินุช","ln":"ฤทธิ์พิทักษ์","s":{"PLO1":65.51,"PLO2":78.94,"PLO3":84.02,"PLO4":83.46,"PLO5":82.15,"PLO6":83.77,"PLO7":85.2,"PLO8":79.86,"PLO9":80.66,"PLO10":91.67}},{"id":"66109301101","pf":"","fn":"นางสาวศิรภาวัณ","ln":"ศรีมาวงษ์","s":{"PLO1":65.29,"PLO2":79.95,"PLO3":85.71,"PLO4":74.43,"PLO5":76.26,"PLO6":87.27,"PLO7":77.22,"PLO8":79.62,"PLO9":94.34,"PLO10":83.33}},{"id":"66109301102","pf":"","fn":"นางสาวศิรินัน","ln":"วัฒนะ","s":{"PLO1":74.04,"PLO2":80.98,"PLO3":84.81,"PLO4":75.64,"PLO5":76.89,"PLO6":88.58,"PLO7":85.75,"PLO8":75.43,"PLO9":80.66,"PLO10":100}},{"id":"66109301103","pf":"","fn":"นางสาวสกาวรัตน์","ln":"สร้อยทอง","s":{"PLO1":62.59,"PLO2":81.51,"PLO3":89.96,"PLO4":80.99,"PLO5":74.61,"PLO6":84.58,"PLO7":75.46,"PLO8":75.43,"PLO9":90.77,"PLO10":100}},{"id":"66109301104","pf":"","fn":"นางสาวสร้อยสุดา","ln":"ตับกลาง","s":{"PLO1":68.11,"PLO2":78.75,"PLO3":88.76,"PLO4":80.99,"PLO5":81.8,"PLO6":85.42,"PLO7":80.81,"PLO8":80.31,"PLO9":91.07,"PLO10":91.67}},{"id":"66109301105","pf":"","fn":"นางสาวสรัญญา","ln":"บุตรบุญ","s":{"PLO1":67.24,"PLO2":85.13,"PLO3":91.79,"PLO4":86.84,"PLO5":86.94,"PLO6":98.54,"PLO7":88.11,"PLO8":82.72,"PLO9":86.61,"PLO10":100}},{"id":"66109301106","pf":"","fn":"นางสาวสิริยากร","ln":"เทืองอิว","s":{"PLO1":66.49,"PLO2":80.79,"PLO3":90.11,"PLO4":81.42,"PLO5":79.56,"PLO6":93.71,"PLO7":90.27,"PLO8":76.59,"PLO9":84.52,"PLO10":75}},{"id":"66109301107","pf":"","fn":"นางสาวสุนทรีญา","ln":"เหล็กเมฆิน","s":{"PLO1":67.29,"PLO2":79.33,"PLO3":88.6,"PLO4":79.2,"PLO5":83.08,"PLO6":93.61,"PLO7":84.36,"PLO8":85.71,"PLO9":83.93,"PLO10":83.33}},{"id":"66109301108","pf":"","fn":"นางสาวสุพรรณพิมพ์","ln":"ศิลมั่น","s":{"PLO1":66.44,"PLO2":82.5,"PLO3":87.9,"PLO4":83.61,"PLO5":83.35,"PLO6":92.29,"PLO7":80.02,"PLO8":80.37,"PLO9":84.82,"PLO10":83.33}},{"id":"66109301109","pf":"","fn":"นางสาวสุพิชชา","ln":"ศรีจันทร์","s":{"PLO1":66.06,"PLO2":80.15,"PLO3":90.49,"PLO4":86.02,"PLO5":79.22,"PLO6":89.48,"PLO7":81.36,"PLO8":81.5,"PLO9":94.64,"PLO10":91.67}},{"id":"66109301110","pf":"","fn":"นางสาวสุภัสสร","ln":"เปรมจิตร์","s":{"PLO1":68.89,"PLO2":83.15,"PLO3":86.53,"PLO4":82.61,"PLO5":86.12,"PLO6":91.63,"PLO7":90.27,"PLO8":90.75,"PLO9":90.48,"PLO10":91.67}},{"id":"66109301111","pf":"","fn":"นางสาวสุภิสรัตน์","ln":"ธรรมโส","s":{"PLO1":64.09,"PLO2":79.87,"PLO3":87.24,"PLO4":80.66,"PLO5":82.17,"PLO6":87.38,"PLO7":82.25,"PLO8":89.86,"PLO9":88.69,"PLO10":83.33}},{"id":"66109301112","pf":"","fn":"นางสาวอธิชา","ln":"เมฆย้อย","s":{"PLO1":68.97,"PLO2":82.65,"PLO3":88.6,"PLO4":84.26,"PLO5":85.49,"PLO6":88.25,"PLO7":82.59,"PLO8":83.35,"PLO9":80.95,"PLO10":100}},{"id":"66109301113","pf":"","fn":"นางสาวอรกมล","ln":"ขำศรี","s":{"PLO1":68.2,"PLO2":79.23,"PLO3":90.73,"PLO4":80.85,"PLO5":82.75,"PLO6":85.5,"PLO7":79.84,"PLO8":87.79,"PLO9":87.2,"PLO10":83.33}},{"id":"66109301115","pf":"","fn":"นางสาวอรวรรณ","ln":"ใจแข็ง","s":{"PLO1":68.76,"PLO2":79.75,"PLO3":89.58,"PLO4":83.1,"PLO5":82.46,"PLO6":83.71,"PLO7":83.64,"PLO8":79.51,"PLO9":83.04,"PLO10":83.33}},{"id":"66109301116","pf":"","fn":"นางสาวอริศรา","ln":"รัศมีพันธ์","s":{"PLO1":67.04,"PLO2":82.89,"PLO3":86.74,"PLO4":85.25,"PLO5":85.31,"PLO6":91.19,"PLO7":85.52,"PLO8":93.41,"PLO9":91.96,"PLO10":100}},{"id":"66109301117","pf":"","fn":"นางสาวอาทิตญา","ln":"เทียนศรี","s":{"PLO1":64.49,"PLO2":81.52,"PLO3":85.88,"PLO4":79.87,"PLO5":78.38,"PLO6":87.92,"PLO7":78.05,"PLO8":76.89,"PLO9":80.06,"PLO10":91.67}},{"id":"66109301118","pf":"","fn":"นางสาวอารียา","ln":"คำซ้อน","s":{"PLO1":65.39,"PLO2":77.38,"PLO3":85.58,"PLO4":77.52,"PLO5":80.51,"PLO6":82.92,"PLO7":72.48,"PLO8":79.42,"PLO9":80.95,"PLO10":91.67}},{"id":"66109301119","pf":"","fn":"นางสาวอุษณีย์","ln":"บรรพเชิด","s":{"PLO1":66.58,"PLO2":82.04,"PLO3":87.76,"PLO4":80.6,"PLO5":80.02,"PLO6":88.21,"PLO7":80.27,"PLO8":75.43,"PLO9":82.74,"PLO10":100}},{"id":"66109301120","pf":"","fn":"นางสาวเอริยาห์","ln":"เบ็ญจมินทร์","s":{"PLO1":65.34,"PLO2":83.35,"PLO3":92.8,"PLO4":82.65,"PLO5":75.48,"PLO6":90.33,"PLO7":85.37,"PLO8":81.06,"PLO9":88.69,"PLO10":91.67}}]},"4":{"year":4,"run":"รุ่น 45","plos":["PLO1","PLO2","PLO3","PLO4","PLO5","PLO6","PLO7","PLO8","PLO9","PLO10"],"students":[{"id":"65109301001","pf":"นางสาว","fn":"กนกณัฐ","ln":"แสงจันทร์","s":{"PLO1":62.35,"PLO2":88.37,"PLO3":93.05,"PLO4":87.57,"PLO5":85.08,"PLO6":88.07,"PLO7":86.16,"PLO8":89.83,"PLO9":89.88,"PLO10":85.81}},{"id":"65109301002","pf":"นางสาว","fn":"กนกพร","ln":"นครกัณฑ์","s":{"PLO1":62.45,"PLO2":87.62,"PLO3":93.69,"PLO4":85.55,"PLO5":88.69,"PLO6":91.36,"PLO7":92.11,"PLO8":95.83,"PLO9":93.45,"PLO10":89.1}},{"id":"65109301003","pf":"นางสาว","fn":"กนกวรรณ","ln":"รอดสวงค์","s":{"PLO1":64.9,"PLO2":88.28,"PLO3":89.27,"PLO4":86.69,"PLO5":84.39,"PLO6":89.29,"PLO7":91.03,"PLO8":85.17,"PLO9":89.88,"PLO10":94.5}},{"id":"65109301004","pf":"นางสาว","fn":"กมลนัทธ์","ln":"ศุกรเสพย์","s":{"PLO1":65,"PLO2":87.58,"PLO3":89.23,"PLO4":82.92,"PLO5":84.03,"PLO6":86.14,"PLO7":95.89,"PLO8":85.17,"PLO9":85.12,"PLO10":94.37}},{"id":"65109301005","pf":"นางสาว","fn":"กรวรรณ","ln":"แก้วผ่อน","s":{"PLO1":67.1,"PLO2":88.62,"PLO3":84.82,"PLO4":82.24,"PLO5":85.17,"PLO6":86.86,"PLO7":87,"PLO8":87.75,"PLO9":82.74,"PLO10":86.76}},{"id":"65109301006","pf":"นางสาว","fn":"กฤตพร","ln":"เกิดสุขทรัพย์","s":{"PLO1":67.15,"PLO2":91.79,"PLO3":98.56,"PLO4":92.7,"PLO5":86.58,"PLO6":93.21,"PLO7":95.14,"PLO8":89,"PLO9":95.24,"PLO10":97.39}},{"id":"65109301007","pf":"นางสาว","fn":"กฤติยาภรณ์","ln":"ร้อยกรอง","s":{"PLO1":63.5,"PLO2":85.18,"PLO3":86.77,"PLO4":85.97,"PLO5":81.25,"PLO6":87.72,"PLO7":87.28,"PLO8":83.58,"PLO9":83.33,"PLO10":92.03}},{"id":"65109301008","pf":"นางสาว","fn":"กฤษณา","ln":"กาพรม","s":{"PLO1":60.7,"PLO2":86.8,"PLO3":88.57,"PLO4":77.85,"PLO5":84.11,"PLO6":91.14,"PLO7":80.5,"PLO8":84.83,"PLO9":86.91,"PLO10":91.61}},{"id":"65109301009","pf":"นางสาว","fn":"กัญญาณัฐ","ln":"สาระวน","s":{"PLO1":62.8,"PLO2":91.15,"PLO3":83.22,"PLO4":83.52,"PLO5":82.92,"PLO6":89.29,"PLO7":85.41,"PLO8":85.67,"PLO9":86.91,"PLO10":95.74}},{"id":"65109301010","pf":"นางสาว","fn":"กัญญาพัชร","ln":"ศรีศุภวุฒิ","s":{"PLO1":60,"PLO2":86.36,"PLO3":92.56,"PLO4":83.98,"PLO5":91.58,"PLO6":93,"PLO7":94,"PLO8":91.08,"PLO9":99.41,"PLO10":93.13}},{"id":"65109301011","pf":"นางสาว","fn":"กัญญารัตน์","ln":"คล้ายมณีหาญ","s":{"PLO1":60.3,"PLO2":85.83,"PLO3":92.44,"PLO4":83.47,"PLO5":80.94,"PLO6":84.36,"PLO7":84.86,"PLO8":87.5,"PLO9":88.1,"PLO10":86.9}},{"id":"65109301012","pf":"นางสาว","fn":"กาญจนา","ln":"สุมาลัย","s":{"PLO1":61.6,"PLO2":81.38,"PLO3":87.03,"PLO4":76.34,"PLO5":86.58,"PLO6":90.28,"PLO7":81.64,"PLO8":88.92,"PLO9":86.91,"PLO10":91.62}},{"id":"65109301013","pf":"นางสาว","fn":"กานต์ธีรา","ln":"ยนต์พิมาย","s":{"PLO1":69,"PLO2":90.49,"PLO3":97.63,"PLO4":93.05,"PLO5":85.58,"PLO6":88.5,"PLO7":83.66,"PLO8":92.25,"PLO9":89.28,"PLO10":90.93}},{"id":"65109301014","pf":"นางสาว","fn":"กิติยา","ln":"แสงอาทิตย์","s":{"PLO1":60.35,"PLO2":84.99,"PLO3":90,"PLO4":77.45,"PLO5":90.47,"PLO6":95.93,"PLO7":86.28,"PLO8":87.75,"PLO9":91.07,"PLO10":94.37}},{"id":"65109301015","pf":"นางสาว","fn":"เกสรา","ln":"บุรี","s":{"PLO1":64,"PLO2":88.68,"PLO3":86.68,"PLO4":90.89,"PLO5":81.47,"PLO6":90,"PLO7":87.78,"PLO8":87.33,"PLO9":87.5,"PLO10":98.9}},{"id":"65109301016","pf":"นางสาว","fn":"งามศิริ","ln":"โพธิ์ศรี","s":{"PLO1":63.15,"PLO2":84.44,"PLO3":84.16,"PLO4":73.61,"PLO5":78.92,"PLO6":81.78,"PLO7":80.23,"PLO8":87.92,"PLO9":82.14,"PLO10":87.31}},{"id":"65109301017","pf":"นางสาว","fn":"จันจิรา","ln":"ทองดีแท้","s":{"PLO1":60,"PLO2":87.73,"PLO3":88.75,"PLO4":86.53,"PLO5":78.44,"PLO6":88.64,"PLO7":76.78,"PLO8":87.75,"PLO9":86.91,"PLO10":94.77}},{"id":"65109301018","pf":"นางสาว","fn":"จินห์จุฑา","ln":"ภู่เเพร","s":{"PLO1":68.55,"PLO2":87.22,"PLO3":93.03,"PLO4":91.47,"PLO5":91.19,"PLO6":93.86,"PLO7":83.86,"PLO8":87.33,"PLO9":87.5,"PLO10":93.68}},{"id":"65109301019","pf":"นางสาว","fn":"จิราพร","ln":"กลีบเกษร","s":{"PLO1":60,"PLO2":83.6,"PLO3":86.49,"PLO4":85.77,"PLO5":80.61,"PLO6":88.14,"PLO7":76.5,"PLO8":87.75,"PLO9":89.29,"PLO10":95.32}},{"id":"65109301020","pf":"นางสาว","fn":"จิราวรรณ","ln":"คำสิงห์นอก","s":{"PLO1":65,"PLO2":90.71,"PLO3":87.5,"PLO4":86.78,"PLO5":83.03,"PLO6":88.64,"PLO7":81.62,"PLO8":86.83,"PLO9":92.86,"PLO10":95.19}},{"id":"65109301021","pf":"นางสาว","fn":"จีรนันท์","ln":"สังขระชัฏ","s":{"PLO1":61.55,"PLO2":85.57,"PLO3":87.5,"PLO4":89.33,"PLO5":77.03,"PLO6":86.86,"PLO7":78.75,"PLO8":90.83,"PLO9":86.31,"PLO10":92.4}},{"id":"65109301022","pf":"นางสาว","fn":"จุฬารัตน์","ln":"ขุนกอง","s":{"PLO1":60,"PLO2":84.18,"PLO3":86.31,"PLO4":90.28,"PLO5":79.78,"PLO6":83.14,"PLO7":83.5,"PLO8":84,"PLO9":82.14,"PLO10":92.71}},{"id":"65109301023","pf":"นางสาว","fn":"ชญานิษฐ์","ln":"สงวนปรางค์","s":{"PLO1":61.05,"PLO2":85.9,"PLO3":85.59,"PLO4":80.58,"PLO5":83.83,"PLO6":85.14,"PLO7":93.64,"PLO8":86.83,"PLO9":85.71,"PLO10":89.69}},{"id":"65109301024","pf":"นางสาว","fn":"ชนากานต์","ln":"โตยิ่ง","s":{"PLO1":65.2,"PLO2":85.87,"PLO3":86.18,"PLO4":84.11,"PLO5":86.94,"PLO6":89.64,"PLO7":88.02,"PLO8":87.75,"PLO9":92.86,"PLO10":88}},{"id":"65109301025","pf":"นางสาว","fn":"ชนากานต์","ln":"อินมล","s":{"PLO1":60.35,"PLO2":82.64,"PLO3":83.74,"PLO4":88.42,"PLO5":81.83,"PLO6":84.71,"PLO7":82.91,"PLO8":82.75,"PLO9":80.36,"PLO10":86.49}},{"id":"65109301026","pf":"นางสาว","fn":"ชมพูนุช","ln":"ดีเฉย","s":{"PLO1":60,"PLO2":87.22,"PLO3":89.53,"PLO4":82.24,"PLO5":81.28,"PLO6":85.57,"PLO7":78,"PLO8":84.83,"PLO9":91.67,"PLO10":91.06}},{"id":"65109301027","pf":"นางสาว","fn":"ชลดา","ln":"เริงจิตร","s":{"PLO1":63.5,"PLO2":89.05,"PLO3":96.65,"PLO4":84.31,"PLO5":90.17,"PLO6":90.5,"PLO7":83,"PLO8":89.83,"PLO9":88.69,"PLO10":89.51}},{"id":"65109301029","pf":"นางสาว","fn":"โชติกา","ln":"ตาทอง","s":{"PLO1":60.7,"PLO2":85.76,"PLO3":91.08,"PLO4":78.44,"PLO5":84.39,"PLO6":88.86,"PLO7":85.41,"PLO8":86.42,"PLO9":89.29,"PLO10":93.95}},{"id":"65109301030","pf":"นางสาว","fn":"ฐิดาพร","ln":"อรุณบน","s":{"PLO1":60,"PLO2":82.92,"PLO3":91.24,"PLO4":83.33,"PLO5":84.22,"PLO6":84.07,"PLO7":78.38,"PLO8":89.33,"PLO9":83.93,"PLO10":88.04}},{"id":"65109301031","pf":"นางสาว","fn":"ฑิชญา","ln":"อิศาสตร์","s":{"PLO1":60,"PLO2":87.01,"PLO3":95.01,"PLO4":84.48,"PLO5":87.33,"PLO6":93.21,"PLO7":85.86,"PLO8":88.17,"PLO9":91.67,"PLO10":97.67}},{"id":"65109301032","pf":"นางสาว","fn":"ณัชชา","ln":"คำประเทศ","s":{"PLO1":60,"PLO2":86.41,"PLO3":80.66,"PLO4":83.73,"PLO5":78.17,"PLO6":84.64,"PLO7":79,"PLO8":84.83,"PLO9":82.74,"PLO10":91.06}},{"id":"65109301033","pf":"นางสาว","fn":"ณัชชา","ln":"ชุ่มอารมณ์","s":{"PLO1":66.3,"PLO2":87.61,"PLO3":88.86,"PLO4":83.47,"PLO5":90.19,"PLO6":90.36,"PLO7":86.86,"PLO8":86.5,"PLO9":89.28,"PLO10":90.38}},{"id":"65109301034","pf":"นางสาว","fn":"ณัชลิญา","ln":"คงบุตร","s":{"PLO1":60,"PLO2":83.39,"PLO3":85.12,"PLO4":80.83,"PLO5":79.5,"PLO6":82.36,"PLO7":83.48,"PLO8":81.5,"PLO9":85.72,"PLO10":91.89}},{"id":"65109301035","pf":"นางสาว","fn":"ณัฐญากรณ์","ln":"วงศ์ทาถี","s":{"PLO1":60,"PLO2":80.88,"PLO3":87.9,"PLO4":94.82,"PLO5":86.78,"PLO6":93.93,"PLO7":83.12,"PLO8":87.08,"PLO9":92.26,"PLO10":88.55}},{"id":"65109301036","pf":"นางสาว","fn":"ดาราวรรณ","ln":"เเสนหาญ","s":{"PLO1":65.45,"PLO2":86.96,"PLO3":92.73,"PLO4":88.8,"PLO5":80.78,"PLO6":86.57,"PLO7":85.12,"PLO8":87.92,"PLO9":89.29,"PLO10":92.16}},{"id":"65109301037","pf":"นางสาว","fn":"ทิฆัมพร","ln":"มากกล่ำ","s":{"PLO1":62.8,"PLO2":87.61,"PLO3":91.38,"PLO4":87.94,"PLO5":86.06,"PLO6":90.36,"PLO7":81.62,"PLO8":93.75,"PLO9":92.26,"PLO10":91.16}},{"id":"65109301038","pf":"นางสาว","fn":"แทนสุรีย์","ln":"ชัยวงษ์","s":{"PLO1":62.05,"PLO2":83.62,"PLO3":84.82,"PLO4":85.2,"PLO5":84.44,"PLO6":87.07,"PLO7":85.14,"PLO8":87.75,"PLO9":83.93,"PLO10":84.43}},{"id":"65109301039","pf":"นางสาว","fn":"ธราทิพย์","ln":"เนตรวิเศษ","s":{"PLO1":61.4,"PLO2":84.53,"PLO3":92.92,"PLO4":79.53,"PLO5":87.58,"PLO6":91.71,"PLO7":87.66,"PLO8":91.92,"PLO9":85.12,"PLO10":89.24}},{"id":"65109301040","pf":"นางสาว","fn":"ธวัลรัตน์","ln":"รุ่งเรืองศรี","s":{"PLO1":60.7,"PLO2":86.43,"PLO3":88.58,"PLO4":87.11,"PLO5":83.56,"PLO6":86.71,"PLO7":83.48,"PLO8":84,"PLO9":88.1,"PLO10":93.82}},{"id":"65109301041","pf":"นางสาว","fn":"ธัญชนก","ln":"มาตกลาง","s":{"PLO1":61.75,"PLO2":86.77,"PLO3":90.53,"PLO4":83.29,"PLO5":86.58,"PLO6":91,"PLO7":88.77,"PLO8":83.92,"PLO9":91.67,"PLO10":91.61}},{"id":"65109301042","pf":"นางสาว","fn":"ธัญพร","ln":"ทันไธสง","s":{"PLO1":60.7,"PLO2":87.81,"PLO3":93.35,"PLO4":81.93,"PLO5":80.92,"PLO6":84.36,"PLO7":84.86,"PLO8":86.5,"PLO9":87.5,"PLO10":86.63}},{"id":"65109301044","pf":"นางสาว","fn":"ธัญสุดา","ln":"ตรู่จันทร์","s":{"PLO1":64.75,"PLO2":84.13,"PLO3":82.68,"PLO4":85.97,"PLO5":83.03,"PLO6":83.14,"PLO7":81.62,"PLO8":86.83,"PLO9":82.14,"PLO10":90.25}},{"id":"65109301045","pf":"นางสาว","fn":"ธิดารัตน์","ln":"มีสัจ","s":{"PLO1":61.4,"PLO2":81.39,"PLO3":83.76,"PLO4":80.42,"PLO5":86.36,"PLO6":88.29,"PLO7":79.77,"PLO8":88.92,"PLO9":84.52,"PLO10":93}},{"id":"65109301046","pf":"นาย","fn":"ธีรวัฒน์","ln":"ทองประสานพันธุ์","s":{"PLO1":61.95,"PLO2":85.74,"PLO3":86.78,"PLO4":90.33,"PLO5":83.31,"PLO6":90,"PLO7":75.77,"PLO8":84.42,"PLO9":88.1,"PLO10":91.57}},{"id":"65109301047","pf":"นางสาว","fn":"นันท์นภัส","ln":"เรียนพิษ","s":{"PLO1":60,"PLO2":83.39,"PLO3":85.52,"PLO4":88.05,"PLO5":80.06,"PLO6":85.57,"PLO7":79.25,"PLO8":87.5,"PLO9":84.53,"PLO10":90.2}},{"id":"65109301048","pf":"นางสาว","fn":"นันทนัช","ln":"พิมมะ","s":{"PLO1":65.35,"PLO2":86.67,"PLO3":88.63,"PLO4":91.34,"PLO5":91.42,"PLO6":89.79,"PLO7":85.36,"PLO8":91.25,"PLO9":84.52,"PLO10":84.98}},{"id":"65109301049","pf":"นางสาว","fn":"นันทิกานต์","ln":"ช่วยชู","s":{"PLO1":60,"PLO2":85.35,"PLO3":88.62,"PLO4":89.61,"PLO5":82.72,"PLO6":86,"PLO7":91.5,"PLO8":90.83,"PLO9":90.48,"PLO10":87.17}},{"id":"65109301050","pf":"นางสาว","fn":"นารินทร์","ln":"ดวงแข","s":{"PLO1":64.9,"PLO2":87.58,"PLO3":88.35,"PLO4":87.45,"PLO5":81.11,"PLO6":89.78,"PLO7":89.28,"PLO8":87.33,"PLO9":85.12,"PLO10":96.56}},{"id":"65109301051","pf":"นางสาว","fn":"นารีรัตน์","ln":"นิลกรณ์","s":{"PLO1":67,"PLO2":89.42,"PLO3":89.83,"PLO4":84.75,"PLO5":91.64,"PLO6":94.29,"PLO7":90.23,"PLO8":93.75,"PLO9":92.26,"PLO10":87.59}},{"id":"65109301052","pf":"นางสาว","fn":"บุตรตรี","ln":"บุตรนิล","s":{"PLO1":62.4,"PLO2":86.6,"PLO3":91.24,"PLO4":91.65,"PLO5":83.22,"PLO6":90.93,"PLO7":85.78,"PLO8":86.5,"PLO9":89.88,"PLO10":95.19}},{"id":"65109301053","pf":"นางสาว","fn":"เบญจมาศ","ln":"ตอเงิน","s":{"PLO1":60,"PLO2":84.07,"PLO3":84.57,"PLO4":83.25,"PLO5":85.64,"PLO6":81.57,"PLO7":92.28,"PLO8":89.42,"PLO9":75.59,"PLO10":88.19}},{"id":"65109301054","pf":"นางสาว","fn":"ประภาศิริ","ln":"ยี่ภู่","s":{"PLO1":62.1,"PLO2":85.65,"PLO3":90.52,"PLO4":78.31,"PLO5":84.19,"PLO6":87.36,"PLO7":79.48,"PLO8":84.75,"PLO9":88.69,"PLO10":94.78}},{"id":"65109301056","pf":"นางสาว","fn":"ปรีดา","ln":"ช้างแก้ว","s":{"PLO1":68.95,"PLO2":87.15,"PLO3":90.29,"PLO4":85.2,"PLO5":84.06,"PLO6":88.93,"PLO7":78.16,"PLO8":88.17,"PLO9":83.33,"PLO10":91.61}},{"id":"65109301057","pf":"นางสาว","fn":"ปรีดาวรรณ","ln":"ผันผ่อน","s":{"PLO1":60.35,"PLO2":86.29,"PLO3":92.57,"PLO4":74.46,"PLO5":85.72,"PLO6":88.29,"PLO7":82.5,"PLO8":86.5,"PLO9":85.12,"PLO10":87.77}},{"id":"65109301058","pf":"นางสาว","fn":"ปวัลรัตน์","ln":"วงษ์เทศ","s":{"PLO1":67.05,"PLO2":86.16,"PLO3":88.23,"PLO4":79.4,"PLO5":86.56,"PLO6":87.14,"PLO7":84.36,"PLO8":88.58,"PLO9":88.09,"PLO10":88.32}},{"id":"65109301059","pf":"นางสาว","fn":"ปวีณ์ญาดา","ln":"ชาทองยศ","s":{"PLO1":60,"PLO2":83.2,"PLO3":91.67,"PLO4":80.75,"PLO5":81.14,"PLO6":85.28,"PLO7":85.73,"PLO8":89.58,"PLO9":82.74,"PLO10":86.49}},{"id":"65109301060","pf":"นางสาว","fn":"ปัญญาพร","ln":"ชนะใหม่","s":{"PLO1":62.8,"PLO2":85.49,"PLO3":84.48,"PLO4":74.41,"PLO5":81.28,"PLO6":78.57,"PLO7":86.28,"PLO8":87.33,"PLO9":76.78,"PLO10":87.36}},{"id":"65109301061","pf":"นางสาว","fn":"ปัทมพร","ln":"คำแสน","s":{"PLO1":63.15,"PLO2":86.83,"PLO3":88.05,"PLO4":88.03,"PLO5":87.31,"PLO6":94.07,"PLO7":86.98,"PLO8":90.42,"PLO9":94.05,"PLO10":91.89}},{"id":"65109301062","pf":"นางสาว","fn":"ปันฐิตา","ln":"เเย้มทอง","s":{"PLO1":60.7,"PLO2":84.35,"PLO3":87.19,"PLO4":81.47,"PLO5":82.25,"PLO6":82.93,"PLO7":79.48,"PLO8":87.5,"PLO9":76.78,"PLO10":83.47}},{"id":"65109301063","pf":"นางสาว","fn":"ปาณิศา","ln":"กุระมัชชะ","s":{"PLO1":62.8,"PLO2":84.48,"PLO3":96.26,"PLO4":75.64,"PLO5":85.11,"PLO6":90.71,"PLO7":86.53,"PLO8":92.08,"PLO9":87.5,"PLO10":85.39}},{"id":"65109301064","pf":"นางสาว","fn":"ปาริชาติ","ln":"ด่านสุขณรงค์","s":{"PLO1":60,"PLO2":86.06,"PLO3":95.42,"PLO4":79.4,"PLO5":91.56,"PLO6":95.07,"PLO7":93.66,"PLO8":91.92,"PLO9":83.93,"PLO10":88.59}},{"id":"65109301065","pf":"นางสาว","fn":"ปาริชาติ","ln":"ทาเผือก","s":{"PLO1":63.15,"PLO2":87.22,"PLO3":90.61,"PLO4":82.38,"PLO5":86.36,"PLO6":87.36,"PLO7":82.38,"PLO8":88.92,"PLO9":91.07,"PLO10":93.41}},{"id":"65109301066","pf":"นางสาว","fn":"ปิยธิดา","ln":"สระแก้ว","s":{"PLO1":61.05,"PLO2":87.81,"PLO3":87.93,"PLO4":83.17,"PLO5":86.06,"PLO6":89.29,"PLO7":84.98,"PLO8":84.75,"PLO9":92.86,"PLO10":94.37}},{"id":"65109301067","pf":"นางสาว","fn":"ปิยมน","ln":"อินทะพุฒ","s":{"PLO1":61.75,"PLO2":90.03,"PLO3":90.37,"PLO4":83.26,"PLO5":80.42,"PLO6":87.86,"PLO7":89.48,"PLO8":84.83,"PLO9":89.88,"PLO10":96.02}},{"id":"65109301068","pf":"นางสาว","fn":"ปิยะดา","ln":"สายรักษา","s":{"PLO1":60,"PLO2":89.72,"PLO3":95.82,"PLO4":85.76,"PLO5":84.75,"PLO6":90.07,"PLO7":84.5,"PLO8":88.92,"PLO9":90.48,"PLO10":95.19}},{"id":"65109301069","pf":"นางสาว","fn":"เปรมฤทัย","ln":"ด่านสวัสดิ์","s":{"PLO1":60.35,"PLO2":89.71,"PLO3":89.7,"PLO4":82.5,"PLO5":86.67,"PLO6":91.78,"PLO7":92.16,"PLO8":86.92,"PLO9":90.48,"PLO10":95.33}},{"id":"65109301070","pf":"นางสาว","fn":"พรรณพษา","ln":"กระจายศรี","s":{"PLO1":60.95,"PLO2":87.61,"PLO3":88.02,"PLO4":84.64,"PLO5":87.14,"PLO6":91.93,"PLO7":90.62,"PLO8":83.58,"PLO9":92.26,"PLO10":88.27}},{"id":"65109301071","pf":"นาย","fn":"พรรษกร","ln":"บุญแจ่ม","s":{"PLO1":65.85,"PLO2":89.6,"PLO3":94.27,"PLO4":92.58,"PLO5":90.11,"PLO6":94,"PLO7":81.62,"PLO8":89.58,"PLO9":90.48,"PLO10":91.99}},{"id":"65109301072","pf":"นางสาว","fn":"พราวนภางค์","ln":"มูลทอง","s":{"PLO1":62.8,"PLO2":83.9,"PLO3":93.26,"PLO4":73.95,"PLO5":89.64,"PLO6":90.57,"PLO7":82.36,"PLO8":88.17,"PLO9":85.12,"PLO10":92.31}},{"id":"65109301073","pf":"นางสาว","fn":"พลอยไพลิน","ln":"ทับสกุล","s":{"PLO1":62.45,"PLO2":83.69,"PLO3":90,"PLO4":78,"PLO5":83.14,"PLO6":90.28,"PLO7":86.61,"PLO8":95,"PLO9":89.28,"PLO10":85.11}},{"id":"65109301074","pf":"นางสาว","fn":"พิชานันท์","ln":"จันทร์มณี","s":{"PLO1":62.1,"PLO2":88.22,"PLO3":87.5,"PLO4":84.82,"PLO5":81.94,"PLO6":88.36,"PLO7":77.41,"PLO8":85.58,"PLO9":86.31,"PLO10":94.09}},{"id":"65109301075","pf":"นางสาว","fn":"พิชารัตน์","ln":"ราชสีห์","s":{"PLO1":62.05,"PLO2":86.27,"PLO3":90.96,"PLO4":91.31,"PLO5":80.56,"PLO6":88.14,"PLO7":78.5,"PLO8":86.92,"PLO9":84.53,"PLO10":91.2}},{"id":"65109301076","pf":"นางสาว","fn":"พิมพกา","ln":"อัตเนย์","s":{"PLO1":61.65,"PLO2":87.95,"PLO3":88.44,"PLO4":78.09,"PLO5":81.19,"PLO6":87.5,"PLO7":76.5,"PLO8":86.92,"PLO9":84.53,"PLO10":92.3}},{"id":"65109301077","pf":"นางสาว","fn":"พิมลพรรณ","ln":"ชุมกว้าง","s":{"PLO1":60,"PLO2":86.27,"PLO3":84.45,"PLO4":81.06,"PLO5":80.06,"PLO6":84.36,"PLO7":83.11,"PLO8":87.5,"PLO9":83.33,"PLO10":92.03}},{"id":"65109301078","pf":"นาย","fn":"ภัคพล","ln":"สุภาพักตร์","s":{"PLO1":62.6,"PLO2":84.45,"PLO3":91.14,"PLO4":83.21,"PLO5":84.81,"PLO6":85.14,"PLO7":79.14,"PLO8":87.92,"PLO9":85.72,"PLO10":86.77}},{"id":"65109301079","pf":"นางสาว","fn":"ภัทรนันท์","ln":"นิ่มนวลเกตุ","s":{"PLO1":62.4,"PLO2":88.38,"PLO3":91.24,"PLO4":84.74,"PLO5":86.08,"PLO6":92.36,"PLO7":84,"PLO8":91.67,"PLO9":85.72,"PLO10":90.89}},{"id":"65109301080","pf":"นางสาว","fn":"ภัทรวดี","ln":"จันทร์กระจ่าง","s":{"PLO1":61.4,"PLO2":81.4,"PLO3":83.28,"PLO4":81.52,"PLO5":79.33,"PLO6":78.14,"PLO7":79.48,"PLO8":86.25,"PLO9":74.4,"PLO10":85.25}},{"id":"65109301081","pf":"นางสาว","fn":"มณฑิรา","ln":"ศรีสอาด","s":{"PLO1":60.6,"PLO2":83.28,"PLO3":83.33,"PLO4":80.67,"PLO5":76.92,"PLO6":86.86,"PLO7":82.75,"PLO8":90,"PLO9":88.69,"PLO10":93.26}},{"id":"65109301082","pf":"นางสาว","fn":"มนัสนันท์","ln":"ปัญญา","s":{"PLO1":60.35,"PLO2":86.82,"PLO3":95.67,"PLO4":87.19,"PLO5":88.64,"PLO6":94.36,"PLO7":83.48,"PLO8":89.58,"PLO9":93.45,"PLO10":90.89}},{"id":"65109301083","pf":"นางสาว","fn":"มินตรา","ln":"สังข์นาค","s":{"PLO1":63.85,"PLO2":87.35,"PLO3":90.17,"PLO4":79.53,"PLO5":85.06,"PLO6":88.64,"PLO7":85.12,"PLO8":86.92,"PLO9":86.91,"PLO10":87.72}},{"id":"65109301084","pf":"นางสาว","fn":"ยุพารัตน์","ln":"ทับทิมทอง","s":{"PLO1":65.2,"PLO2":91.88,"PLO3":97.21,"PLO4":91.39,"PLO5":88.08,"PLO6":92.93,"PLO7":82.86,"PLO8":84.42,"PLO9":94.05,"PLO10":92.4}},{"id":"65109301087","pf":"นางสาว","fn":"รัทยากรณ์","ln":"รวดเร็ว","s":{"PLO1":62.45,"PLO2":88.35,"PLO3":86.07,"PLO4":83.39,"PLO5":84.14,"PLO6":89.5,"PLO7":85.48,"PLO8":87.5,"PLO9":89.88,"PLO10":90.88}},{"id":"65109301088","pf":"นางสาว","fn":"วรรณวิสา","ln":"ตรีวิสูตร","s":{"PLO1":60,"PLO2":86.15,"PLO3":94.57,"PLO4":75,"PLO5":81.72,"PLO6":85.5,"PLO7":82.53,"PLO8":91.42,"PLO9":82.74,"PLO10":89.97}},{"id":"65109301089","pf":"นางสาว","fn":"วริศสกุล","ln":"อุมิสา","s":{"PLO1":63.05,"PLO2":88.88,"PLO3":87.99,"PLO4":84.37,"PLO5":89.75,"PLO6":92.64,"PLO7":89.88,"PLO8":89.42,"PLO9":91.67,"PLO10":88.27}},{"id":"65109301090","pf":"นางสาว","fn":"วัจนาภรณ์","ln":"บัวแก้ว","s":{"PLO1":65.4,"PLO2":90.04,"PLO3":92.86,"PLO4":91.74,"PLO5":93.44,"PLO6":94.36,"PLO7":90.86,"PLO8":92.33,"PLO9":93.45,"PLO10":92.44}},{"id":"65109301091","pf":"นางสาว","fn":"วิภาวดี","ln":"วิทสระน้อย","s":{"PLO1":60.35,"PLO2":79.7,"PLO3":83.87,"PLO4":77.36,"PLO5":85.17,"PLO6":81.71,"PLO7":80.36,"PLO8":86.92,"PLO9":78.57,"PLO10":87.91}},{"id":"65109301092","pf":"นางสาว","fn":"ศศิกานต์","ln":"คอนแหวน","s":{"PLO1":60,"PLO2":83.99,"PLO3":88.45,"PLO4":82.44,"PLO5":83.56,"PLO6":84.93,"PLO7":79.78,"PLO8":88.92,"PLO9":87.5,"PLO10":90.94}},{"id":"65109301093","pf":"นางสาว","fn":"ศศิประภา","ln":"พระบำรุง","s":{"PLO1":63.85,"PLO2":82.54,"PLO3":84.94,"PLO4":91.65,"PLO5":80.17,"PLO6":85.86,"PLO7":78,"PLO8":86.67,"PLO9":81.55,"PLO10":90.75}},{"id":"65109301094","pf":"นางสาว","fn":"ศศิวิมล","ln":"ชมวะนา","s":{"PLO1":62.1,"PLO2":88.58,"PLO3":89.3,"PLO4":93.64,"PLO5":86.67,"PLO6":93.07,"PLO7":81.62,"PLO8":86.83,"PLO9":95.24,"PLO10":96.7}},{"id":"65109301095","pf":"นางสาว","fn":"ศุภกาญจน์","ln":"ซ้อนเขียว","s":{"PLO1":63.6,"PLO2":88.24,"PLO3":87.61,"PLO4":78.89,"PLO5":90,"PLO6":90.07,"PLO7":87.62,"PLO8":86.08,"PLO9":89.28,"PLO10":90.66}},{"id":"65109301096","pf":"นางสาว","fn":"ศุภธิดา","ln":"รุ่งเรืองกลาง","s":{"PLO1":61.75,"PLO2":84.51,"PLO3":85.79,"PLO4":86.05,"PLO5":82.06,"PLO6":86.5,"PLO7":79.12,"PLO8":83.75,"PLO9":88.69,"PLO10":88.69}},{"id":"65109301097","pf":"นางสาว","fn":"สกาวรัตน์","ln":"แช่มปรุง","s":{"PLO1":65.1,"PLO2":88.95,"PLO3":91.07,"PLO4":87.28,"PLO5":86.47,"PLO6":88.79,"PLO7":86.25,"PLO8":92.5,"PLO9":86.31,"PLO10":90.51}},{"id":"65109301098","pf":"นางสาว","fn":"สิริลักษณ์","ln":"เมี้ยนมิตร","s":{"PLO1":62.45,"PLO2":86.01,"PLO3":93.41,"PLO4":79.62,"PLO5":87.53,"PLO6":93.86,"PLO7":83,"PLO8":84.83,"PLO9":86.91,"PLO10":91.34}},{"id":"65109301099","pf":"นางสาว","fn":"สุกัญญา","ln":"เพิ่มสวัสดิ์","s":{"PLO1":60,"PLO2":86.11,"PLO3":87.19,"PLO4":85.03,"PLO5":80.36,"PLO6":87.93,"PLO7":79.5,"PLO8":84.83,"PLO9":79.76,"PLO10":93.26}},{"id":"65109301100","pf":"นางสาว","fn":"สุจมาศ","ln":"ยอดยิ่ง","s":{"PLO1":67.35,"PLO2":92.63,"PLO3":91.26,"PLO4":94.11,"PLO5":89.08,"PLO6":96.36,"PLO7":90.98,"PLO8":81.92,"PLO9":95.24,"PLO10":98.08}},{"id":"65109301101","pf":"นางสาว","fn":"สุดาทิพย์","ln":"วงศ์ประทุม","s":{"PLO1":60.35,"PLO2":80.28,"PLO3":80.23,"PLO4":82.78,"PLO5":80.94,"PLO6":85.36,"PLO7":75.48,"PLO8":77.75,"PLO9":75.59,"PLO10":90.24}},{"id":"65109301102","pf":"นางสาว","fn":"สุธาสินี","ln":"คล้ายปัญโญ","s":{"PLO1":65.25,"PLO2":90.43,"PLO3":92.19,"PLO4":83.89,"PLO5":89.06,"PLO6":94.21,"PLO7":82.78,"PLO8":89.83,"PLO9":92.26,"PLO10":94.36}},{"id":"65109301103","pf":"นางสาว","fn":"สุนิสา","ln":"มั่งนิมิตร","s":{"PLO1":63.05,"PLO2":87.65,"PLO3":84.54,"PLO4":82.92,"PLO5":79.75,"PLO6":81.5,"PLO7":77.62,"PLO8":86.25,"PLO9":76.19,"PLO10":86.21}},{"id":"65109301104","pf":"นางสาว","fn":"สุพัตรา","ln":"ประสมสุข","s":{"PLO1":61.4,"PLO2":87.57,"PLO3":85.19,"PLO4":84.31,"PLO5":85.67,"PLO6":88.28,"PLO7":83.28,"PLO8":86.5,"PLO9":88.1,"PLO10":94.78}},{"id":"65109301105","pf":"นางสาว","fn":"สุพัตรา","ln":"อินทรักษา","s":{"PLO1":60,"PLO2":80.62,"PLO3":88.75,"PLO4":70.72,"PLO5":83.83,"PLO6":80.22,"PLO7":78.75,"PLO8":86.92,"PLO9":80.95,"PLO10":82.1}},{"id":"65109301106","pf":"นางสาว","fn":"สุภัสสร","ln":"เดสันเทียะ","s":{"PLO1":60.7,"PLO2":85.28,"PLO3":85.06,"PLO4":93.94,"PLO5":84.19,"PLO6":88,"PLO7":81.25,"PLO8":90,"PLO9":89.28,"PLO10":93.55}},{"id":"65109301107","pf":"นางสาว","fn":"สุริสา","ln":"ปลีแย้ม","s":{"PLO1":60,"PLO2":91.94,"PLO3":93.75,"PLO4":92.03,"PLO5":87.06,"PLO6":91.93,"PLO7":86.78,"PLO8":91,"PLO9":95.24,"PLO10":96.56}},{"id":"65109301108","pf":"นางสาว","fn":"โสภิดา","ln":"ทองรอด","s":{"PLO1":60.7,"PLO2":87.3,"PLO3":88.74,"PLO4":78.73,"PLO5":85.36,"PLO6":87.93,"PLO7":92.78,"PLO8":86.5,"PLO9":83.93,"PLO10":92.86}},{"id":"65109301109","pf":"นาย","fn":"โสฬส","ln":"พิรักษา","s":{"PLO1":63.35,"PLO2":85.11,"PLO3":87.73,"PLO4":80.18,"PLO5":81.11,"PLO6":84,"PLO7":78.75,"PLO8":86.92,"PLO9":87.5,"PLO10":91.2}},{"id":"65109301111","pf":"นางสาว","fn":"อมรา","ln":"พิมพ์อักษร","s":{"PLO1":68.3,"PLO2":85.7,"PLO3":94.57,"PLO4":72.92,"PLO5":90.58,"PLO6":94.43,"PLO7":86.5,"PLO8":88.17,"PLO9":88.69,"PLO10":86.95}},{"id":"65109301112","pf":"นางสาว","fn":"อรทัย","ln":"คำซ้อน","s":{"PLO1":60,"PLO2":86.36,"PLO3":87.13,"PLO4":77.8,"PLO5":88.83,"PLO6":90.64,"PLO7":94.03,"PLO8":86.83,"PLO9":88.69,"PLO10":91.61}},{"id":"65109301113","pf":"นางสาว","fn":"อรพิมพ์","ln":"สีปัตถา","s":{"PLO1":69.65,"PLO2":86.81,"PLO3":92.92,"PLO4":78.98,"PLO5":88.11,"PLO6":92.57,"PLO7":80.5,"PLO8":88.58,"PLO9":94.64,"PLO10":92.44}},{"id":"65109301114","pf":"นางสาว","fn":"อรลักษณ์","ln":"แก้วสุข","s":{"PLO1":60.7,"PLO2":87.44,"PLO3":94.71,"PLO4":87.55,"PLO5":86.67,"PLO6":92.07,"PLO7":82.86,"PLO8":88.75,"PLO9":94.05,"PLO10":92.54}},{"id":"65109301115","pf":"นางสาว","fn":"อัญชรี","ln":"พากเพียร","s":{"PLO1":62.55,"PLO2":88.3,"PLO3":92.61,"PLO4":85.55,"PLO5":87.94,"PLO6":87.36,"PLO7":92.53,"PLO8":89.33,"PLO9":85.12,"PLO10":92.58}},{"id":"65109301116","pf":"นางสาว","fn":"อารยา","ln":"โพธิผล","s":{"PLO1":60.9,"PLO2":84.27,"PLO3":87.74,"PLO4":83.19,"PLO5":86.36,"PLO6":93.14,"PLO7":81.62,"PLO8":93.75,"PLO9":92.26,"PLO10":93.54}},{"id":"65109301117","pf":"นางสาว","fn":"อารียา","ln":"นกยาง","s":{"PLO1":71.9,"PLO2":89.18,"PLO3":95.42,"PLO4":76.52,"PLO5":92.39,"PLO6":94.43,"PLO7":91.73,"PLO8":91.92,"PLO9":93.45,"PLO10":89.55}},{"id":"65109301118","pf":"นางสาว","fn":"อิศรา","ln":"อยู่ญาติมาก","s":{"PLO1":60.9,"PLO2":84.6,"PLO3":83.17,"PLO4":84.1,"PLO5":82.14,"PLO6":81.64,"PLO7":85.12,"PLO8":85.67,"PLO9":79.76,"PLO10":86.62}},{"id":"65109301119","pf":"นางสาว","fn":"อุดมพร","ln":"พ่วงมาก","s":{"PLO1":67.4,"PLO2":90.36,"PLO3":93.22,"PLO4":85.71,"PLO5":84.56,"PLO6":87.43,"PLO7":82.38,"PLO8":91,"PLO9":82.14,"PLO10":90.65}},{"id":"65109301120","pf":"นางสาว","fn":"อุปสรา","ln":"มีสมบัติ","s":{"PLO1":61.25,"PLO2":89.03,"PLO3":88.33,"PLO4":81.33,"PLO5":87.81,"PLO6":96.21,"PLO7":82.75,"PLO8":90.25,"PLO9":89.29,"PLO10":94.5}}]}},"stats":{"1":{"PLO1":{"n":130,"avg":63.6,"min":50,"max":86.7,"thr":[70,75,80],"n_stretch":7,"n_target":16,"n_min":16,"n_below":91,"pass_min":30.0,"pass_target":17.7,"pass_stretch":5.4},"PLO3":{"n":131,"avg":88.1,"min":74.2,"max":95.8,"thr":[75,85,90],"n_stretch":47,"n_target":58,"n_min":25,"n_below":1,"pass_min":99.2,"pass_target":80.2,"pass_stretch":35.9},"PLO4":{"n":131,"avg":87.4,"min":78.3,"max":96.7,"thr":[65,70,75],"n_stretch":131,"n_target":0,"n_min":0,"n_below":0,"pass_min":100.0,"pass_target":100.0,"pass_stretch":100.0},"PLO6":{"n":131,"avg":86.2,"min":80.3,"max":96.2,"thr":[70,75,80],"n_stretch":131,"n_target":0,"n_min":0,"n_below":0,"pass_min":100.0,"pass_target":100.0,"pass_stretch":100.0},"PLO7":{"n":131,"avg":77.8,"min":61.5,"max":92.8,"thr":[70,75,80],"n_stretch":55,"n_target":24,"n_min":28,"n_below":24,"pass_min":81.7,"pass_target":60.3,"pass_stretch":42.0},"PLO8":{"n":130,"avg":85.5,"min":67.6,"max":100,"thr":[70,75,80],"n_stretch":111,"n_target":11,"n_min":5,"n_below":3,"pass_min":97.7,"pass_target":93.8,"pass_stretch":85.4},"PLO9":{"n":131,"avg":86.0,"min":73.4,"max":93.4,"thr":[70,75,80],"n_stretch":115,"n_target":0,"n_min":16,"n_below":0,"pass_min":100.0,"pass_target":87.8,"pass_stretch":87.8},"PLO10":{"n":131,"avg":86.8,"min":68.4,"max":100,"thr":[65,70,75],"n_stretch":119,"n_target":6,"n_min":6,"n_below":0,"pass_min":100.0,"pass_target":95.4,"pass_stretch":90.8}},"2":{"PLO1":{"n":121,"avg":70.7,"min":59.4,"max":82.3,"thr":[70,75,80],"n_stretch":7,"n_target":18,"n_min":38,"n_below":58,"pass_min":52.1,"pass_target":20.7,"pass_stretch":5.8},"PLO2":{"n":121,"avg":82.8,"min":69.8,"max":97.9,"thr":[70,75,80],"n_stretch":81,"n_target":33,"n_min":6,"n_below":1,"pass_min":99.2,"pass_target":94.2,"pass_stretch":66.9},"PLO3":{"n":121,"avg":79.9,"min":70.7,"max":89.0,"thr":[80,85,90],"n_stretch":0,"n_target":17,"n_min":38,"n_below":66,"pass_min":45.5,"pass_target":14.0,"pass_stretch":0.0},"PLO4":{"n":121,"avg":77.2,"min":68.8,"max":86.7,"thr":[70,75,80],"n_stretch":34,"n_target":51,"n_min":31,"n_below":5,"pass_min":95.9,"pass_target":70.2,"pass_stretch":28.1},"PLO5":{"n":121,"avg":87.0,"min":68.8,"max":100,"thr":[65,70,75],"n_stretch":116,"n_target":0,"n_min":5,"n_below":0,"pass_min":100.0,"pass_target":95.9,"pass_stretch":95.9},"PLO6":{"n":121,"avg":89.0,"min":77.8,"max":99.8,"thr":[70,75,80],"n_stretch":115,"n_target":6,"n_min":0,"n_below":0,"pass_min":100.0,"pass_target":100.0,"pass_stretch":95.0},"PLO7":{"n":121,"avg":72.7,"min":55.8,"max":100,"thr":[70,75,80],"n_stretch":28,"n_target":14,"n_min":24,"n_below":55,"pass_min":54.5,"pass_target":34.7,"pass_stretch":23.1},"PLO8":{"n":121,"avg":87.0,"min":67.7,"max":102.1,"thr":[70,75,80],"n_stretch":109,"n_target":10,"n_min":0,"n_below":2,"pass_min":98.3,"pass_target":98.3,"pass_stretch":90.1},"PLO9":{"n":121,"avg":82.2,"min":72.9,"max":93.8,"thr":[75,80,85],"n_stretch":40,"n_target":37,"n_min":43,"n_below":1,"pass_min":99.2,"pass_target":63.6,"pass_stretch":33.1},"PLO10":{"n":121,"avg":82.3,"min":79.2,"max":87.6,"thr":[65,70,75],"n_stretch":121,"n_target":0,"n_min":0,"n_below":0,"pass_min":100.0,"pass_target":100.0,"pass_stretch":100.0}},"3":{"PLO1":{"n":118,"avg":67.0,"min":58.9,"max":76.1,"thr":[70,75,80],"n_stretch":0,"n_target":2,"n_min":13,"n_below":103,"pass_min":12.7,"pass_target":1.7,"pass_stretch":0.0},"PLO2":{"n":118,"avg":81.0,"min":75.7,"max":88.9,"thr":[75,80,85],"n_stretch":5,"n_target":68,"n_min":45,"n_below":0,"pass_min":100.0,"pass_target":61.9,"pass_stretch":4.2},"PLO3":{"n":118,"avg":87.7,"min":80.0,"max":95.1,"thr":[80,85,90],"n_stretch":21,"n_target":76,"n_min":21,"n_below":0,"pass_min":100.0,"pass_target":82.2,"pass_stretch":17.8},"PLO4":{"n":118,"avg":80.3,"min":74.4,"max":87.5,"thr":[70,75,80],"n_stretch":64,"n_target":53,"n_min":1,"n_below":0,"pass_min":100.0,"pass_target":99.2,"pass_stretch":54.2},"PLO5":{"n":118,"avg":79.5,"min":71.2,"max":87.3,"thr":[80,85,90],"n_stretch":0,"n_target":10,"n_min":43,"n_below":65,"pass_min":44.9,"pass_target":8.5,"pass_stretch":0.0},"PLO6":{"n":118,"avg":87.9,"min":77.2,"max":100.2,"thr":[75,80,85],"n_stretch":91,"n_target":25,"n_min":2,"n_below":0,"pass_min":100.0,"pass_target":98.3,"pass_stretch":77.1},"PLO7":{"n":118,"avg":83.7,"min":72.5,"max":95.6,"thr":[70,75,80],"n_stretch":94,"n_target":19,"n_min":5,"n_below":0,"pass_min":100.0,"pass_target":95.8,"pass_stretch":79.7},"PLO8":{"n":118,"avg":81.2,"min":71.3,"max":94.0,"thr":[75,80,85],"n_stretch":24,"n_target":48,"n_min":41,"n_below":5,"pass_min":95.8,"pass_target":61.0,"pass_stretch":20.3},"PLO9":{"n":118,"avg":86.4,"min":75,"max":100,"thr":[75,80,85],"n_stretch":64,"n_target":44,"n_min":10,"n_below":0,"pass_min":100.0,"pass_target":91.5,"pass_stretch":54.2},"PLO10":{"n":118,"avg":88.1,"min":66.7,"max":100,"thr":[70,75,80],"n_stretch":105,"n_target":8,"n_min":0,"n_below":5,"pass_min":95.8,"pass_target":95.8,"pass_stretch":89.0}},"4":{"PLO1":{"n":114,"avg":62.6,"min":60,"max":71.9,"thr":[80,85,90],"n_stretch":0,"n_target":0,"n_min":0,"n_below":114,"pass_min":0.0,"pass_target":0.0,"pass_stretch":0.0},"PLO2":{"n":114,"avg":86.5,"min":79.7,"max":92.6,"thr":[80,85,90],"n_stretch":11,"n_target":72,"n_min":30,"n_below":1,"pass_min":99.1,"pass_target":72.8,"pass_stretch":9.6},"PLO3":{"n":114,"avg":89.3,"min":80.2,"max":98.6,"thr":[85,90,95],"n_stretch":10,"n_target":39,"n_min":47,"n_below":18,"pass_min":84.2,"pass_target":43.0,"pass_stretch":8.8},"PLO4":{"n":114,"avg":83.9,"min":70.7,"max":94.8,"thr":[80,85,90],"n_stretch":18,"n_target":27,"n_min":43,"n_below":26,"pass_min":77.2,"pass_target":39.5,"pass_stretch":15.8},"PLO5":{"n":114,"avg":84.8,"min":76.9,"max":93.4,"thr":[80,85,90],"n_stretch":13,"n_target":43,"n_min":49,"n_below":9,"pass_min":92.1,"pass_target":49.1,"pass_stretch":11.4},"PLO6":{"n":114,"avg":88.7,"min":78.1,"max":96.4,"thr":[80,85,90],"n_stretch":45,"n_target":49,"n_min":18,"n_below":2,"pass_min":98.2,"pass_target":82.5,"pass_stretch":39.5},"PLO7":{"n":114,"avg":84.4,"min":75.5,"max":95.9,"thr":[70,75,80],"n_stretch":89,"n_target":25,"n_min":0,"n_below":0,"pass_min":100.0,"pass_target":100.0,"pass_stretch":78.1},"PLO8":{"n":114,"avg":87.8,"min":77.8,"max":95.8,"thr":[80,85,90],"n_stretch":24,"n_target":70,"n_min":19,"n_below":1,"pass_min":99.1,"pass_target":82.5,"pass_stretch":21.1},"PLO9":{"n":114,"avg":87.4,"min":74.4,"max":99.4,"thr":[80,85,90],"n_stretch":32,"n_target":50,"n_min":23,"n_below":9,"pass_min":92.1,"pass_target":71.9,"pass_stretch":28.1},"PLO10":{"n":114,"avg":91.1,"min":82.1,"max":98.9,"thr":[80,85,90],"n_stretch":75,"n_target":35,"n_min":4,"n_below":0,"pass_min":100.0,"pass_target":96.5,"pass_stretch":65.8}}},"MS":{"PLO1":{"1":[70,75,80],"2":[70,75,80],"3":[70,75,80],"4":[80,85,90]},"PLO2":{"2":[70,75,80],"3":[75,80,85],"4":[80,85,90]},"PLO3":{"1":[75,85,90],"2":[80,85,90],"3":[80,85,90],"4":[85,90,95]},"PLO4":{"1":[65,70,75],"2":[70,75,80],"3":[70,75,80],"4":[80,85,90]},"PLO5":{"2":[65,70,75],"3":[80,85,90],"4":[80,85,90]},"PLO6":{"1":[70,75,80],"2":[70,75,80],"3":[75,80,85],"4":[80,85,90]},"PLO7":{"1":[70,75,80],"2":[70,75,80],"3":[70,75,80],"4":[70,75,80]},"PLO8":{"1":[70,75,80],"2":[70,75,80],"3":[75,80,85],"4":[80,85,90]},"PLO9":{"1":[70,75,80],"2":[75,80,85],"3":[75,80,85],"4":[80,85,90]},"PLO10":{"1":[65,70,75],"2":[65,70,75],"3":[70,75,80],"4":[80,85,90]}},"PROG_W":{"PLO1":15,"PLO2":15,"PLO3":10,"PLO4":12,"PLO5":10,"PLO6":10,"PLO7":8,"PLO8":8,"PLO9":7,"PLO10":5},"IRM":{"1":{"PLO1":{"level":"R","pw":15,"courses":[{"c":"GE 101","n":"ภาษาไทยเชิงวิชาการ","w":10,"l":"R"},{"c":"GE 102","n":"ภาษาอังกฤษเพื่อการสื่อสาร","w":10,"l":"R"},{"c":"GE 201","n":"เราคือสบช.","w":6,"l":"I"},{"c":"GE 209","n":"พลเมืองวิวัฒน์","w":5,"l":"I"},{"c":"GE 301","n":"ผู้ประกอบการในยุคดิจิทัล","w":6,"l":"I"},{"c":"GE 302","n":"การรู้ดิจิทัล","w":10,"l":"R"},{"c":"GE 305","n":"วิทยาศาสตร์และคณิตศาสตร์ในชีวิ","w":10,"l":"R"},{"c":"0109300101","n":"จุลชีววิทยาและปรสิตวิทยา","w":10,"l":"I"},{"c":"0109300102","n":"กายวิภาคศาสตร์และสรีรวิทยา","w":10,"l":"I"},{"c":"0109300103","n":"ชีวเคมีและโภชนศาสตร์","w":10,"l":"I"},{"c":"0109300104","n":"จิตวิทยาพัฒนาการและกระบวนการคิ","w":10,"l":"I"}]},"PLO2":null,"PLO3":{"level":"R","pw":10,"courses":[{"c":"GE 201","n":"เราคือสบช.","w":15,"l":"I"},{"c":"GE 209","n":"พลเมืองวิวัฒน์","w":30,"l":"R"},{"c":"0109300102","n":"กายวิภาคศาสตร์และสรีรวิทยา","w":35,"l":"R"}]},"PLO4":{"level":"R","pw":12,"courses":[{"c":"GE 301","n":"ผู้ประกอบการในยุคดิจิทัล","w":20,"l":"I"},{"c":"GE 305","n":"วิทยาศาสตร์และคณิตศาสตร์ในชีวิ","w":30,"l":"R"},{"c":"0109300104","n":"จิตวิทยาพัฒนาการและกระบวนการคิ","w":50,"l":"I"}]},"PLO5":null,"PLO6":{"level":"I","pw":10,"courses":[{"c":"GE 201","n":"เราคือสบช.","w":50,"l":"I"},{"c":"GE 209","n":"พลเมืองวิวัฒน์","w":50,"l":"I"}]},"PLO7":{"level":"M","pw":8,"courses":[{"c":"GE 101","n":"ภาษาไทยเชิงวิชาการ","w":50,"l":"R"},{"c":"GE 102","n":"ภาษาอังกฤษเพื่อการสื่อสาร","w":50,"l":"M"}]},"PLO8":{"level":"R","pw":8,"courses":[{"c":"GE 301","n":"ผู้ประกอบการในยุคดิจิทัล","w":10,"l":"I"},{"c":"GE 302","n":"การรู้ดิจิทัล","w":10,"l":"I"},{"c":"GE 305","n":"วิทยาศาสตร์และคณิตศาสตร์ในชีวิ","w":20,"l":"R"},{"c":"0109300101","n":"จุลชีววิทยาและปรสิตวิทยา","w":20,"l":"R"},{"c":"0109300102","n":"กายวิภาคศาสตร์และสรีรวิทยา","w":20,"l":"R"},{"c":"0109300103","n":"ชีวเคมีและโภชนศาสตร์","w":20,"l":"R"}]},"PLO9":{"level":"R","pw":7,"courses":[{"c":"GE 201","n":"เราคือสบช.","w":27,"l":"R"},{"c":"GE 209","n":"พลเมืองวิวัฒน์","w":19,"l":"I"},{"c":"0109300104","n":"จิตวิทยาพัฒนาการและกระบวนการคิ","w":27,"l":"R"}]},"PLO10":{"level":"R","pw":5,"courses":[{"c":"GE 301","n":"ผู้ประกอบการในยุคดิจิทัล","w":40,"l":"I"},{"c":"GE 305","n":"วิทยาศาสตร์และคณิตศาสตร์ในชีวิ","w":60,"l":"R"}]}},"2":{"PLO1":{"level":"M","pw":15,"courses":[{"c":"GE 103","n":"ภาษาอังกฤษเชิงวิชาการ","w":7,"l":"R"},{"c":"GE 104","n":"ภาษาอังกฤษเพื่อการอ่านและการเข","w":15,"l":"M"},{"c":"0109300206","n":"พยาธิสรีรวิทยา","w":10,"l":"R"},{"c":"0109300205","n":"เภสัชวิทยา","w":3,"l":"I"},{"c":"0109300207","n":"กฎหมาย จริยศาสตร์และจรรยาบรรณว","w":6,"l":"I"},{"c":"0109300208","n":"มโนมติ ทฤษฎี และกระบวนการพยาบา","w":6,"l":"I"},{"c":"0109300209","n":"การพยาบาลขั้นพื้นฐาน","w":6,"l":"I"},{"c":"0109300210","n":"การพยาบาลผู้ใหญ่และผู้สูงอายุ ","w":10,"l":"R"},{"c":"0109300211","n":"การพยาบาลผู้สูงอายุ","w":15,"l":"M"},{"c":"0109300212","n":"การพยาบาลเด็กและวัยรุ่น","w":15,"l":"M"}]},"PLO2":{"level":"P","pw":15,"courses":[{"c":"0109300222","n":"ปฏิบัติการพยาบาลขั้นพื้นฐาน","w":30,"l":"P"},{"c":"0109300223","n":"ปฏิบัติการพยาบาลผู้ใหญ่และผู้ส","w":40,"l":"P"},{"c":"0109300224","n":"ปฏิบัติการพยาบาลเด็กและวัยรุ่น","w":30,"l":"P"}]},"PLO3":{"level":"P","pw":10,"courses":[{"c":"0109300208","n":"มโนมติ ทฤษฎี และกระบวนการพยาบา","w":10,"l":"I"},{"c":"0109300209","n":"การพยาบาลขั้นพื้นฐาน","w":15,"l":"R"},{"c":"0109300210","n":"การพยาบาลผู้ใหญ่และผู้สูงอายุ ","w":15,"l":"R"},{"c":"0109300212","n":"การพยาบาลเด็กและวัยรุ่น","w":15,"l":"R"},{"c":"0109300222","n":"ปฏิบัติการพยาบาลขั้นพื้นฐาน","w":15,"l":"P"},{"c":"0109300223","n":"ปฏิบัติการพยาบาลผู้ใหญ่และผู้ส","w":15,"l":"P"},{"c":"0109300224","n":"ปฏิบัติการพยาบาลเด็กและวัยรุ่น","w":15,"l":"P"}]},"PLO4":{"level":"P","pw":12,"courses":[{"c":"0109300207","n":"กฎหมาย จริยศาสตร์และจรรยาบรรณว","w":10,"l":"R"},{"c":"0109300208","n":"มโนมติ ทฤษฎี และกระบวนการพยาบา","w":10,"l":"R"},{"c":"0109300210","n":"การพยาบาลผู้ใหญ่และผู้สูงอายุ ","w":15,"l":"R"},{"c":"0109300211","n":"การพยาบาลผู้สูงอายุ","w":15,"l":"R"},{"c":"0109300212","n":"การพยาบาลเด็กและวัยรุ่น","w":15,"l":"R"},{"c":"0109300223","n":"ปฏิบัติการพยาบาลผู้ใหญ่และผู้ส","w":25,"l":"P"},{"c":"0109300224","n":"ปฏิบัติการพยาบาลเด็กและวัยรุ่น","w":10,"l":"P"}]},"PLO5":{"level":"P","pw":10,"courses":[{"c":"0109300223","n":"ปฏิบัติการพยาบาลผู้ใหญ่และผู้ส","w":60,"l":"P"},{"c":"0109300224","n":"ปฏิบัติการพยาบาลเด็กและวัยรุ่น","w":40,"l":"P"}]},"PLO6":{"level":"P","pw":10,"courses":[{"c":"0109300207","n":"กฎหมาย จริยศาสตร์และจรรยาบรรณว","w":40,"l":"R"},{"c":"0109300222","n":"ปฏิบัติการพยาบาลขั้นพื้นฐาน","w":20,"l":"P"},{"c":"0109300223","n":"ปฏิบัติการพยาบาลผู้ใหญ่และผู้ส","w":20,"l":"P"},{"c":"0109300224","n":"ปฏิบัติการพยาบาลเด็กและวัยรุ่น","w":20,"l":"P"}]},"PLO7":{"level":"P","pw":8,"courses":[{"c":"GE 103","n":"ภาษาอังกฤษเชิงวิชาการ","w":20,"l":"R"},{"c":"GE 104","n":"ภาษาอังกฤษเพื่อการอ่านและการเข","w":20,"l":"R"},{"c":"0109300208","n":"มโนมติ ทฤษฎี และกระบวนการพยาบา","w":20,"l":"R"},{"c":"0109300209","n":"การพยาบาลขั้นพื้นฐาน","w":20,"l":"R"},{"c":"0109300222","n":"ปฏิบัติการพยาบาลขั้นพื้นฐาน","w":20,"l":"P"}]},"PLO8":{"level":"P","pw":8,"courses":[{"c":"GE 103","n":"ภาษาอังกฤษเชิงวิชาการ","w":7,"l":"R"},{"c":"GE 104","n":"ภาษาอังกฤษเพื่อการอ่านและการเข","w":7,"l":"R"},{"c":"0109300206","n":"พยาธิสรีรวิทยา","w":7,"l":"R"},{"c":"0109300205","n":"เภสัชวิทยา","w":7,"l":"R"},{"c":"0109300208","n":"มโนมติ ทฤษฎี และกระบวนการพยาบา","w":8,"l":"R"},{"c":"0109300210","n":"การพยาบาลผู้ใหญ่และผู้สูงอายุ ","w":8,"l":"R"},{"c":"0109300211","n":"การพยาบาลผู้สูงอายุ","w":8,"l":"R"},{"c":"0109300222","n":"ปฏิบัติการพยาบาลขั้นพื้นฐาน","w":16,"l":"P"},{"c":"0109300223","n":"ปฏิบัติการพยาบาลผู้ใหญ่และผู้ส","w":16,"l":"P"},{"c":"0109300224","n":"ปฏิบัติการพยาบาลเด็กและวัยรุ่น","w":16,"l":"P"}]},"PLO9":{"level":"P","pw":7,"courses":[{"c":"GE 103","n":"ภาษาอังกฤษเชิงวิชาการ","w":20,"l":"R"},{"c":"GE 104","n":"ภาษาอังกฤษเพื่อการอ่านและการเข","w":20,"l":"R"},{"c":"0109300222","n":"ปฏิบัติการพยาบาลขั้นพื้นฐาน","w":30,"l":"R"},{"c":"0109300224","n":"ปฏิบัติการพยาบาลเด็กและวัยรุ่น","w":20,"l":"P"}]},"PLO10":{"level":"R","pw":5,"courses":[{"c":"0109300207","n":"กฎหมาย จริยศาสตร์และจรรยาบรรณว","w":100,"l":"R"}]}},"3":{"PLO1":{"level":"M","pw":15,"courses":[{"c":"0109300313","n":"การพยาบาลสุขภาพชุมชน","w":13,"l":"R"},{"c":"0109300314","n":"การพยาบาลผู้ใหญ่และผู้สูงอายุ ","w":20,"l":"M"},{"c":"0109300315","n":"วิจัยและนวัตกรรมทางการพยาบาล","w":20,"l":"M"},{"c":"0109300316","n":"การพยาบาลมารดา ทารก และการผดุง","w":17,"l":"R"},{"c":"0109300317","n":"การพยาบาลสุขภาพจิตและจิตเวช","w":20,"l":"M"}]},"PLO2":{"level":"P","pw":15,"courses":[{"c":"0109300326","n":"ปฏิบัติการพยาบาลสุขภาพชุมชน","w":10,"l":"P"},{"c":"0109300325","n":"ปฏิบัติการพยาบาลเด็กและวัยรุ่น","w":20,"l":"M"},{"c":"0109300327","n":"ปฏิบัติการพยาบาลผู้ใหญ่และผู้ส","w":20,"l":"M"},{"c":"0109300328","n":"ปฏิบัติการพยาบาลผู้สูงอายุ","w":20,"l":"M"},{"c":"0109300329","n":"ปฏิบัติการพยาบาลมารดา ทารก และ","w":10,"l":"P"},{"c":"0109300330","n":"ปฏิบัติการพยาบาลสุขภาพจิตและจิ","w":20,"l":"M"}]},"PLO3":{"level":"P","pw":10,"courses":[{"c":"0109300315","n":"วิจัยและนวัตกรรมทางการพยาบาล","w":20,"l":"M"},{"c":"0109300326","n":"ปฏิบัติการพยาบาลสุขภาพชุมชน","w":10,"l":"P"},{"c":"0109300325","n":"ปฏิบัติการพยาบาลเด็กและวัยรุ่น","w":10,"l":"P"},{"c":"0109300327","n":"ปฏิบัติการพยาบาลผู้ใหญ่และผู้ส","w":20,"l":"M"},{"c":"0109300328","n":"ปฏิบัติการพยาบาลผู้สูงอายุ","w":20,"l":"M"},{"c":"0109300329","n":"ปฏิบัติการพยาบาลมารดา ทารก และ","w":10,"l":"P"},{"c":"0109300330","n":"ปฏิบัติการพยาบาลสุขภาพจิตและจิ","w":10,"l":"P"}]},"PLO4":{"level":"P","pw":12,"courses":[{"c":"0109300313","n":"การพยาบาลสุขภาพชุมชน","w":5,"l":"R"},{"c":"0109300314","n":"การพยาบาลผู้ใหญ่และผู้สูงอายุ ","w":6,"l":"R"},{"c":"0109300315","n":"วิจัยและนวัตกรรมทางการพยาบาล","w":15,"l":"M"},{"c":"0109300316","n":"การพยาบาลมารดา ทารก และการผดุง","w":6,"l":"R"},{"c":"0109300317","n":"การพยาบาลสุขภาพจิตและจิตเวช","w":5,"l":"R"},{"c":"0109300326","n":"ปฏิบัติการพยาบาลสุขภาพชุมชน","w":9,"l":"P"},{"c":"0109300325","n":"ปฏิบัติการพยาบาลเด็กและวัยรุ่น","w":9,"l":"P"},{"c":"0109300327","n":"ปฏิบัติการพยาบาลผู้ใหญ่และผู้ส","w":9,"l":"P"},{"c":"0109300328","n":"ปฏิบัติการพยาบาลผู้สูงอายุ","w":18,"l":"P"},{"c":"0109300329","n":"ปฏิบัติการพยาบาลมารดา ทารก และ","w":9,"l":"P"},{"c":"0109300330","n":"ปฏิบัติการพยาบาลสุขภาพจิตและจิ","w":9,"l":"P"}]},"PLO5":{"level":"P","pw":10,"courses":[{"c":"0109300315","n":"วิจัยและนวัตกรรมทางการพยาบาล","w":40,"l":"M"},{"c":"0109300326","n":"ปฏิบัติการพยาบาลสุขภาพชุมชน","w":10,"l":"P"},{"c":"0109300325","n":"ปฏิบัติการพยาบาลเด็กและวัยรุ่น","w":15,"l":"M"},{"c":"0109300327","n":"ปฏิบัติการพยาบาลผู้ใหญ่และผู้ส","w":10,"l":"P"},{"c":"0109300328","n":"ปฏิบัติการพยาบาลผู้สูงอายุ","w":15,"l":"M"},{"c":"0109300330","n":"ปฏิบัติการพยาบาลสุขภาพจิตและจิ","w":10,"l":"P"}]},"PLO6":{"level":"P","pw":10,"courses":[{"c":"0109300326","n":"ปฏิบัติการพยาบาลสุขภาพชุมชน","w":10,"l":"P"},{"c":"0109300325","n":"ปฏิบัติการพยาบาลเด็กและวัยรุ่น","w":20,"l":"P"},{"c":"0109300327","n":"ปฏิบัติการพยาบาลผู้ใหญ่และผู้ส","w":20,"l":"P"},{"c":"0109300328","n":"ปฏิบัติการพยาบาลผู้สูงอายุ","w":10,"l":"P"},{"c":"0109300329","n":"ปฏิบัติการพยาบาลมารดา ทารก และ","w":20,"l":"P"},{"c":"0109300330","n":"ปฏิบัติการพยาบาลสุขภาพจิตและจิ","w":20,"l":"P"}]},"PLO7":{"level":"R","pw":8,"courses":[{"c":"0109300313","n":"การพยาบาลสุขภาพชุมชน","w":15,"l":"R"},{"c":"0109300315","n":"วิจัยและนวัตกรรมทางการพยาบาล","w":15,"l":"R"},{"c":"0109300317","n":"การพยาบาลสุขภาพจิตและจิตเวช","w":35,"l":"R"},{"c":"0109300328","n":"ปฏิบัติการพยาบาลผู้สูงอายุ","w":15,"l":"R"},{"c":"0109300330","n":"ปฏิบัติการพยาบาลสุขภาพจิตและจิ","w":20,"l":"R"}]},"PLO8":{"level":"P","pw":8,"courses":[{"c":"0109300313","n":"การพยาบาลสุขภาพชุมชน","w":8,"l":"R"},{"c":"0109300314","n":"การพยาบาลผู้ใหญ่และผู้สูงอายุ ","w":8,"l":"R"},{"c":"0109300315","n":"วิจัยและนวัตกรรมทางการพยาบาล","w":14,"l":"M"},{"c":"0109300316","n":"การพยาบาลมารดา ทารก และการผดุง","w":5,"l":"R"},{"c":"0109300317","n":"การพยาบาลสุขภาพจิตและจิตเวช","w":5,"l":"R"},{"c":"0109300326","n":"ปฏิบัติการพยาบาลสุขภาพชุมชน","w":8,"l":"P"},{"c":"0109300325","n":"ปฏิบัติการพยาบาลเด็กและวัยรุ่น","w":8,"l":"P"},{"c":"0109300327","n":"ปฏิบัติการพยาบาลผู้ใหญ่และผู้ส","w":8,"l":"P"},{"c":"0109300328","n":"ปฏิบัติการพยาบาลผู้สูงอายุ","w":14,"l":"M"},{"c":"0109300329","n":"ปฏิบัติการพยาบาลมารดา ทารก และ","w":8,"l":"P"},{"c":"0109300330","n":"ปฏิบัติการพยาบาลสุขภาพจิตและจิ","w":14,"l":"M"}]},"PLO9":{"level":"P","pw":7,"courses":[{"c":"0109300326","n":"ปฏิบัติการพยาบาลสุขภาพชุมชน","w":30,"l":"P"},{"c":"0109300329","n":"ปฏิบัติการพยาบาลมารดา ทารก และ","w":10,"l":"P"},{"c":"0109300330","n":"ปฏิบัติการพยาบาลสุขภาพจิตและจิ","w":30,"l":"M"}]},"PLO10":{"level":"R","pw":5,"courses":[{"c":"0109300315","n":"วิจัยและนวัตกรรมทางการพยาบาล","w":100,"l":"R"}]}},"4":{"PLO1":{"level":"M","pw":15,"courses":[{"c":"GE 105","n":"ภาษาอังกฤษก้าวหน้า","w":10,"l":"M"},{"c":"0109300418","n":"การพยาบาลมารดา ทารก และการผดุง","w":30,"l":"M"},{"c":"0109300419","n":"การพยาบาลและการบริหารจัดการสุข","w":20,"l":"?"},{"c":"0109300420","n":"การรักษาโรคเบื้องต้นสำหรับพยาบ","w":20,"l":"?"},{"c":"0109300421","n":"การบริหารและการจัดการคุณภาพทาง","w":20,"l":"M"}]},"PLO2":{"level":"M","pw":15,"courses":[{"c":"0109300431","n":"ปฏิบัติการพยาบาลมารดา ทารกและก","w":30,"l":"M"},{"c":"0109300432","n":"ปฏิบัติการพยาบาลและการบริหารจั","w":25,"l":"M"},{"c":"0109300433","n":"ปฏิบัติการรักษาโรคเบื้องต้นสำห","w":25,"l":"M"},{"c":"0109300434","n":"ปฏิบัติการบริหารและการจัดการคุ","w":20,"l":"M"}]},"PLO3":{"level":"M","pw":10,"courses":[{"c":"0109300419","n":"การพยาบาลและการบริหารจัดการสุข","w":12,"l":"?"},{"c":"0109300420","n":"การรักษาโรคเบื้องต้นสำหรับพยาบ","w":12,"l":"?"},{"c":"0109300421","n":"การบริหารและการจัดการคุณภาพทาง","w":12,"l":"R"},{"c":"0109300431","n":"ปฏิบัติการพยาบาลมารดา ทารกและก","w":16,"l":"M"},{"c":"0109300432","n":"ปฏิบัติการพยาบาลและการบริหารจั","w":16,"l":"M"},{"c":"0109300433","n":"ปฏิบัติการรักษาโรคเบื้องต้นสำห","w":16,"l":"M"},{"c":"0109300434","n":"ปฏิบัติการบริหารและการจัดการคุ","w":16,"l":"M"}]},"PLO4":{"level":"M","pw":12,"courses":[{"c":"0109300418","n":"การพยาบาลมารดา ทารก และการผดุง","w":7,"l":"R"},{"c":"0109300419","n":"การพยาบาลและการบริหารจัดการสุข","w":7,"l":"?"},{"c":"0109300420","n":"การรักษาโรคเบื้องต้นสำหรับพยาบ","w":7,"l":"?"},{"c":"0109300421","n":"การบริหารและการจัดการคุณภาพทาง","w":7,"l":"R"},{"c":"0109300431","n":"ปฏิบัติการพยาบาลมารดา ทารกและก","w":14,"l":"M"},{"c":"0109300432","n":"ปฏิบัติการพยาบาลและการบริหารจั","w":14,"l":"M"},{"c":"0109300433","n":"ปฏิบัติการรักษาโรคเบื้องต้นสำห","w":14,"l":"M"},{"c":"0109300434","n":"ปฏิบัติการบริหารและการจัดการคุ","w":30,"l":"M"}]},"PLO5":{"level":"M","pw":10,"courses":[{"c":"0109300431","n":"ปฏิบัติการพยาบาลมารดา ทารกและก","w":60,"l":"M"},{"c":"0109300432","n":"ปฏิบัติการพยาบาลและการบริหารจั","w":40,"l":"M"}]},"PLO6":{"level":"M","pw":10,"courses":[{"c":"0109300432","n":"ปฏิบัติการพยาบาลและการบริหารจั","w":45,"l":"M"},{"c":"0109300433","n":"ปฏิบัติการรักษาโรคเบื้องต้นสำห","w":25,"l":"M"},{"c":"0109300434","n":"ปฏิบัติการบริหารและการจัดการคุ","w":30,"l":"M"}]},"PLO7":{"level":"M","pw":8,"courses":[{"c":"GE 105","n":"ภาษาอังกฤษก้าวหน้า","w":20,"l":"M"},{"c":"0109300419","n":"การพยาบาลและการบริหารจัดการสุข","w":10,"l":"?"},{"c":"0109300420","n":"การรักษาโรคเบื้องต้นสำหรับพยาบ","w":10,"l":"?"},{"c":"0109300432","n":"ปฏิบัติการพยาบาลและการบริหารจั","w":20,"l":"M"},{"c":"0109300433","n":"ปฏิบัติการรักษาโรคเบื้องต้นสำห","w":20,"l":"M"},{"c":"0109300434","n":"ปฏิบัติการบริหารและการจัดการคุ","w":20,"l":"M"}]},"PLO8":{"level":"P","pw":8,"courses":[{"c":"GE 105","n":"ภาษาอังกฤษก้าวหน้า","w":12,"l":"M"},{"c":"0109300418","n":"การพยาบาลมารดา ทารก และการผดุง","w":12,"l":"M"},{"c":"0109300420","n":"การรักษาโรคเบื้องต้นสำหรับพยาบ","w":12,"l":"?"},{"c":"0109300421","n":"การบริหารและการจัดการคุณภาพทาง","w":18,"l":"R"},{"c":"0109300431","n":"ปฏิบัติการพยาบาลมารดา ทารกและก","w":10,"l":"P"},{"c":"0109300432","n":"ปฏิบัติการพยาบาลและการบริหารจั","w":12,"l":"M"},{"c":"0109300433","n":"ปฏิบัติการรักษาโรคเบื้องต้นสำห","w":12,"l":"M"},{"c":"0109300434","n":"ปฏิบัติการบริหารและการจัดการคุ","w":12,"l":"M"}]},"PLO9":{"level":"M","pw":7,"courses":[{"c":"0109300432","n":"ปฏิบัติการพยาบาลและการบริหารจั","w":50,"l":"M"},{"c":"0109300434","n":"ปฏิบัติการบริหารและการจัดการคุ","w":50,"l":"M"}]},"PLO10":{"level":"M","pw":5,"courses":[{"c":"0109300419","n":"การพยาบาลและการบริหารจัดการสุข","w":20,"l":"?"},{"c":"0109300421","n":"การบริหารและการจัดการคุณภาพทาง","w":40,"l":"M"},{"c":"0109300434","n":"ปฏิบัติการบริหารและการจัดการคุ","w":40,"l":"M"}]}}},"RUN":{"1":"รุ่น 48","2":"รุ่น 47","3":"รุ่น 46","4":"รุ่น 45"}};
+/* ===== ACTUAL RESULTS RENDER (485 students) ===== */
+const PMETA={
+ PLO1:{name:'ความรู้พยาบาล/ผดุงครรภ์',ksa:'K'},PLO2:{name:'ปฏิบัติการพยาบาลองค์รวม',ksa:'S'},
+ PLO3:{name:'คุณธรรม-จริยธรรม',ksa:'A'},PLO4:{name:'การคิดขั้นสูง',ksa:'K+S'},
+ PLO5:{name:'วิจัยและนวัตกรรม',ksa:'K+S'},PLO6:{name:'ภาวะผู้นำ-บริหาร',ksa:'S+A'},
+ PLO7:{name:'ภาษาสื่อสาร',ksa:'S'},PLO8:{name:'เทคโนโลยีดิจิทัล',ksa:'S'},
+ PLO9:{name:'ทักษะชีวิต-พอเพียง',ksa:'A'},PLO10:{name:'ผู้ประกอบการสุขภาพ',ksa:'K+S'}
+};
+function ksaC(k){if(k==='K')return'var(--k)';if(k==='S')return'var(--s)';if(k==='A')return'var(--a)';return'var(--primary)';}
+const LVLBG={I:'#2563eb',R:'#0891b2',M:'#1e3a8a',P:'#7c3aed','?':'#94a3b8'};
+let curYr={results:4,warning:4,irm:4};
+
+function vbClass(pm){return pm>=90?'vb-stretch':pm>=85?'vb-target':pm>=80?'vb-min':'vb-below';}
+function vbText(pm){return pm>=90?'ท้าทาย ✓':pm>=85?'เป้าหมาย ✓':pm>=80?'ขั้นต่ำ ✓':'ต้องพัฒนา ✗';}
+function statusOf(v,thr){if(v==null)return'na';const[mn,tg,st]=thr;if(v>=st)return'stretch';if(v>=tg)return'target';if(v>=mn)return'min';return'below';}
+
+function yrSeg(containerId,view){
+  const el=$('#'+containerId);
+  el.innerHTML=[1,2,3,4].map(y=>{
+    const run=ACTUAL.RUN[y];
+    return `<button class="${curYr[view]===y?'on':''}" onclick="setYr('${view}',${y})">ชั้นปีที่ ${y} · ${run}</button>`;
+  }).join('');
+}
+function setYr(view,y){curYr[view]=y;if(view==='results')renderResults();else if(view==='warning')renderWarning();else renderIRM();}
+
+// RESULTS tab — verdict per PLO + class stats
+function renderResults(){
+  const y=curYr.results;yrSeg('resultYrSeg','results');
+  const co=ACTUAL.cohorts[y];const st=ACTUAL.stats[y];
+  const n=co.students.length;
+  // KPIs
+  const plosWithStat=co.plos.filter(p=>st[p]);
+  const nStretch=plosWithStat.filter(p=>st[p].pass_min>=90).length;
+  const nPass=plosWithStat.filter(p=>st[p].pass_min>=80).length;
+  const nDev=plosWithStat.filter(p=>st[p].pass_min<80).length;
+  const overallAvg=(plosWithStat.reduce((a,p)=>a+st[p].avg,0)/plosWithStat.length).toFixed(1);
+  $('#resultKpis').innerHTML=`
+    <div class="kpi"><div class="n">${n}</div><div class="l">นักศึกษา (${co.run})</div></div>
+    <div class="kpi"><div class="n">${nPass}/${plosWithStat.length}</div><div class="l">PLO ผ่านเกณฑ์กลุ่ม (≥80%)</div></div>
+    <div class="kpi" style="border-top-color:var(--tier1)"><div class="n" style="color:var(--tier1)">${nDev}</div><div class="l">PLO ต้องพัฒนา</div></div>
+    <div class="kpi" style="border-top-color:var(--threshold)"><div class="n" style="color:var(--threshold)">${overallAvg}%</div><div class="l">ค่าเฉลี่ยรวมทุก PLO</div></div>`;
+  // Table
+  let rows='';
+  ['PLO1','PLO2','PLO3','PLO4','PLO5','PLO6','PLO7','PLO8','PLO9','PLO10'].forEach((p,i)=>{
+    if(!st[p]){rows+=`<tr class="${i%2?'zebra':''}"><td class="l"><span class="plo-tag" style="color:${ksaC(PMETA[p].ksa)}">${p}</span> ${PMETA[p].name}</td><td colspan="7" style="color:#9aa7bd">– ไม่มีการประเมินในชั้นปีนี้</td></tr>`;return;}
+    const s=st[p];const bar=s.avg>=s.thr[1]?'var(--threshold)':s.avg>=s.thr[0]?'var(--primary)':'var(--tier1)';
+    rows+=`<tr class="${i%2?'zebra':''}">
+      <td class="l"><span class="plo-tag" style="color:${ksaC(PMETA[p].ksa)}">${p}</span> ${PMETA[p].name}</td>
+      <td><b>${s.avg}%</b><div class="mini-bar" style="margin-top:4px"><i style="width:${s.avg}%;background:${bar}"></i></div></td>
+      <td>${s.min}–${s.max}</td>
+      <td>${s.thr[0]}/${s.thr[1]}/${s.thr[2]}</td>
+      <td style="color:var(--threshold);font-weight:700">${s.pass_min}%</td>
+      <td>${s.pass_target}%</td>
+      <td>${s.n_below}</td>
+      <td><span class="verdict-badge ${vbClass(s.pass_min)}">${vbText(s.pass_min)}</span></td>
+    </tr>`;
+  });
+  $('#resultTable').innerHTML=`<div style="overflow-x:auto;margin-top:6px"><table class="rtbl">
+    <thead><tr><th class="l">PLO</th><th>ค่าเฉลี่ย</th><th>ต่ำสุด–สูงสุด</th><th>เกณฑ์ ①/②/③</th><th>% ผ่านขั้นต่ำ</th><th>% ผ่านเป้าหมาย</th><th>ไม่ผ่าน(คน)</th><th>ผลตัดสิน (SAR 8.4)</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>`;
+}
+
+// WARNING tab
+function tierOf(s,plos,y){
+  let fail=0,low=0;
+  plos.forEach(p=>{const thr=ACTUAL.MS[p]&&ACTUAL.MS[p][y];if(!thr)return;const v=s.s[p];if(v==null)return;
+    const st=statusOf(v,thr);if(st==='below')fail++;else if(st==='min')low++;});
+  if(fail>0)return 1;if(low>0)return 2;return 3;
+}
+function renderWarning(){
+  const y=curYr.warning;yrSeg('warnYrSeg','warning');
+  const co=ACTUAL.cohorts[y];const plos=co.plos;
+  const st=ACTUAL.stats[y];
+  // detect cohort-wide systemic gaps (a PLO where >=90% of students are below min)
+  const systemic=plos.filter(p=>st[p]&&st[p].n_below/st[p].n>=0.9);
+  const rows=co.students.map(s=>({s,t:tierOf(s,plos,y)})).filter(x=>x.t<=2).sort((a,b)=>a.t-b.t);
+  const t1=rows.filter(x=>x.t===1).length,t2=rows.filter(x=>x.t===2).length;
+  let sysBanner='';
+  if(systemic.length){
+    sysBanner=`<div class="stu-detail" style="border-left-color:var(--tier1);margin-top:0;margin-bottom:14px">
+      <div style="font-weight:700;color:#b91c1c;margin-bottom:6px">⚠️ พบช่องว่างระดับรุ่น (Systemic Gap)</div>
+      <div style="font-size:13px;line-height:1.6">${systemic.map(p=>`<b>${p} · ${PMETA[p].name}</b> — นักศึกษาเกือบทั้งรุ่น (${st[p].n_below}/${st[p].n} คน) ต่ำกว่าเกณฑ์ขั้นต่ำ ${st[p].thr[0]}% (ค่าเฉลี่ย ${st[p].avg}%)`).join('<br>')}</div>
+      <div style="margin-top:10px;font-size:12.5px;background:#fff;padding:9px 12px;border-radius:8px;color:#991b1b">
+        ✦ เป็นประเด็นเชิงระบบที่ต้องแก้ที่ <b>การจัดการเรียนการสอน/ข้อสอบรวบยอด</b> ระดับหลักสูตร (CQI) ไม่ใช่การช่วยเหลือรายบุคคล — ดูแท็บ "ผลจริงรายรุ่น" ประกอบ</div>
+    </div>`;
+  }
+  $('#warnSummary').innerHTML=sysBanner+`<div class="warn-pills">
+    <span class="wp wp-t1">🔴 Tier 1 เร่งด่วน: ${t1} คน</span>
+    <span class="wp wp-t2">🟡 Tier 2 พัฒนา: ${t2} คน</span>
+    <span class="wp wp-ok">🟢 ปกติ: ${co.students.length-t1-t2} คน</span></div>`;
+  if(!rows.length){$('#warnTable').innerHTML=`<div class="stu-detail" style="border-left-color:var(--tier3)">✅ ไม่มีนักศึกษ ากลุ่มเสี่ยงในชั้นปีนี้</div>`;$('#warnDetail').innerHTML='';return;}
+  const heads=plos.map(p=>`<th>${p.replace('PLO','P')}</th>`).join('');
+  let body='';
+  rows.forEach(({s,t})=>{
+    const cells=plos.map(p=>{const v=s.s[p];const thr=ACTUAL.MS[p]&&ACTUAL.MS[p][y];
+      if(v==null)return`<td>–</td>`;const stt=thr?statusOf(v,thr):'';
+      const cls=stt==='below'?'cell-below':stt==='min'?'cell-low':'';
+      return`<td class="${cls}">${v.toFixed(1)}</td>`;}).join('');
+    body+=`<tr onclick="showStu(${y},'${s.id}')"><td class="l">${s.pf}${s.fn} ${s.ln}</td>${cells}<td><span class="tchip tchip-${t}">T${t}</span></td></tr>`;
+  });
+  $('#warnTable').innerHTML=`<div style="overflow-x:auto"><table class="wtbl">
+    <thead><tr><th class="l">ชื่อ-นามสกุล</th>${heads}<th>Tier</th></tr></thead><tbody>${body}</tbody></table></div>`;
+  $('#warnDetail').innerHTML='';
+}
+function showStu(y,id){
+  const co=ACTUAL.cohorts[y];const s=co.students.find(x=>x.id===id);if(!s)return;
+  const cards=co.plos.map(p=>{const v=s.s[p];const thr=ACTUAL.MS[p]&&ACTUAL.MS[p][y];
+    if(v==null)return'';const stt=thr?statusOf(v,thr):'';
+    const col=stt==='below'?'var(--tier1)':stt==='min'?'var(--tier2)':stt==='target'?'var(--target-ink)':'var(--threshold)';
+    return`<div class="stu-plo"><div class="pn">${p} · ${PMETA[p].name}</div><div class="pv" style="color:${col}">${v.toFixed(1)}%</div><div style="font-size:10px;color:var(--muted)">เกณฑ์ขั้นต่ำ ${thr?thr[0]:'–'}%</div></div>`;
+  }).join('');
+  const t=tierOf(s,co.plos,y);
+  const fails=co.plos.filter(p=>{const thr=ACTUAL.MS[p]&&ACTUAL.MS[p][y];const v=s.s[p];return thr&&v!=null&&statusOf(v,thr)==='below';});
+  const plan=t===1?'🔴 Tier 1: พบอาจารย์ที่ปรึกษาทันที → IDP → ติวเสริมตาม Level → สอบซ้ำ ภายใน 2 สัปดาห์':t===2?'🟡 Tier 2: Workshop เสริม + Peer-assisted learning + ติดตามรายเดือน':'🟢 Tier 3: ส่งเสริมศักยภาพพิเศษ';
+  $('#warnDetail').innerHTML=`<div class="stu-detail" style="border-left-color:${t===1?'var(--tier1)':t===2?'var(--tier2)':'var(--tier3)'}">
+    <h4>${s.pf}${s.fn} ${s.ln}</h4><div class="sid">${s.id} · ${co.run} · ชั้นปีที่ ${y}</div>
+    <div class="stu-plos">${cards}</div>
+    ${fails.length?`<div style="margin-top:14px;font-size:13px;color:#b91c1c"><b>PLO ต่ำกว่าขั้นต่ำ:</b> ${fails.join(', ')}</div>`:''}
+    <div style="margin-top:10px;font-size:13px;background:#f6f9fa;padding:10px 13px;border-radius:9px"><b>แผนช่วยเหลือ:</b> ${plan}</div>
+  </div>`;
+  $('#warnDetail').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+// IRM tab
+function renderIRM(){
+  const y=curYr.irm;yrSeg('irmYrSeg','irm');
+  const irm=ACTUAL.IRM[y];const st=ACTUAL.stats[y];
+  let rows='';
+  ['PLO1','PLO2','PLO3','PLO4','PLO5','PLO6','PLO7','PLO8','PLO9','PLO10'].forEach((p,i)=>{
+    const cfg=irm[p];
+    if(!cfg){rows+=`<tr class="${i%2?'zebra':''}"><td class="l"><b style="color:${ksaC(PMETA[p].ksa)}">${p}</b> ${PMETA[p].name}</td><td colspan="4" style="color:#9aa7bd">– ไม่มีการประเมินในชั้นปีนี้</td></tr>`;return;}
+    const av=st[p]?st[p].avg:null;
+    const courses=cfg.courses.map(c=>`<span class="irm-course" style="background:${LVLBG[c.l]}22;color:${LVLBG[c.l]}">${c.c} · ${c.l} · ${c.w}%</span>`).join('');
+    rows+=`<tr class="${i%2?'zebra':''}">
+      <td class="l"><b style="color:${ksaC(PMETA[p].ksa)}">${p}</b> ${PMETA[p].name}</td>
+      <td><b style="font-size:15px;color:var(--primary)">${cfg.pw}%</b></td>
+      <td><span class="irm-lvl" style="background:${LVLBG[cfg.level]}">${cfg.level}</span></td>
+      <td class="l">${courses}</td>
+      <td><b style="color:${av==null?'#9aa7bd':av>=(st[p].thr[1])?'var(--threshold)':av>=st[p].thr[0]?'var(--primary)':'var(--tier1)'}">${av==null?'–':av+'%'}</b></td>
+    </tr>`;
+  });
+  $('#irmTable').innerHTML=`<div style="overflow-x:auto"><table class="rtbl">
+    <thead><tr><th class="l">PLO</th><th>น้ำหนักหลักสูตร</th><th>Level สูงสุด</th><th class="l">รายวิชาที่วัด (รหัส · Level · น้ำหนัก%)</th><th>เฉลี่ยชั้นปี</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>`;
+}
+
+// hook into existing switchView
+const _origSwitch=switchView;
+switchView=function(v){_origSwitch(v);if(v==='results')renderResults();else if(v==='warning')renderWarning();else if(v==='irm')renderIRM();};
+
+</script>
+</body>
+</html>
